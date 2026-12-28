@@ -8,8 +8,8 @@
 
 | 设备 | 怎么装 |
 |---|---|
-| 安卓手机 | 在 Releases 下载 APK 打开安装。系统提示“未知来源”时允许一次 |
-| Windows | 下载 `Milo-Setup.exe` 双击。Windows 拦的话点“更多信息”→“仍要运行” |
+| 安卓手机 | 从[魔搭](https://modelscope.cn/models/xijie233333/milo)（国内）或 [Releases](https://github.com/xijie-su/milo/releases)（国外）下载 `Milo-Android.apk`，打开安装。系统提示“未知来源”时允许一次 |
+| Windows | 从同样的地方下载 `Milo-Setup.exe` 双击。Windows 拦的话点“更多信息”→“仍要运行” |
 | Mac | 目前自己编译：`cd mac && make dmg`，打开 `dist/Milo.dmg` 拖进“应用程序” |
 | 苹果手机 | 用 Xcode 打开 `ios/Milo.xcodeproj`，选自己的签名，装到手机 |
 

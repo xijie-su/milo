@@ -8,7 +8,7 @@ Install it, allow what it needs, connect an AI, ask for a first job. Four steps,
 
 | Device | How |
 |---|---|
-| Android | Download the APK from Releases and open it. Allow "unknown sources" once if Android asks |
+| Android | Download the APK from [Releases](https://github.com/xijie-su/milo/releases) ([ModelScope](https://modelscope.cn/models/xijie233333/milo) in mainland China) and open it. Allow "unknown sources" once if Android asks |
 | Windows | Download `Milo-Setup.exe` and open it. If Windows stops you: More info → Run anyway |
 | Mac | Build it for now: `cd mac && make dmg`, open `dist/Milo.dmg`, drag Milo to Applications |
 | iPhone | Open `ios/Milo.xcodeproj` in Xcode, pick your own signing team, run it on the phone |

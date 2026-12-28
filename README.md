@@ -86,7 +86,7 @@ In medicine the details decide, and here too, so updates will not come fast. Can
 
 Milo is 100% open source and free for personal use. Because it can see your screen and press buttons, **never download unofficial or third-party repacked builds** — they carry severe risks of trojans, viruses, and malicious plugins.
 
-- Download it only from [this project's releases](https://github.com/xijie-su/milo/releases). Other download sites and shared files are not ours.
+- Download it only from [this project's releases](https://github.com/xijie-su/milo/releases), or [ModelScope](https://modelscope.cn/models/xijie233333/milo) in mainland China. Other download sites and shared files are not ours.
 - Check it first: run `shasum -a 256 FILE` (on Windows `certutil -hashfile FILE SHA256`) and compare with the release page.
 - Milo never asks for a bank PIN or a one-time code, and costs nothing for individuals and small teams.
 

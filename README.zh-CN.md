@@ -33,9 +33,11 @@
 
 ## 安装
 
-- **安卓：** 在 Releases 里下载 APK，打开安装，再到“无障碍”里打开米洛。Google Play 的规则不允许这类应用，所以那里没有。
+国内从[魔搭](https://modelscope.cn/models/xijie233333/milo)下载，国外从 [Releases](https://github.com/xijie-su/milo/releases) 下载，两边是同一批文件。
+
+- **安卓：** 下载 `Milo-Android.apk`，打开安装，再到“无障碍”里打开米洛。Google Play 的规则不允许这类应用，所以那里没有。
 - **Mac：** 目前要自己从源码编译，见下面。以后会放出经过苹果公证的安装包。
-- **Windows：** 在 Releases 里下载 `Milo-Setup.exe`，双击安装，不需要管理员权限。它没有微软签名，Windows 会拦一下：点“更多信息”→“仍要运行”。
+- **Windows：** 下载 `Milo-Setup.exe`，双击安装，不需要管理员权限。它没有微软签名，Windows 会拦一下：点“更多信息”→“仍要运行”。
 - 然后[接上一个 AI](docs/connect-ai.zh-CN.md)。米洛自己不带。
 
 ## 用之前请知道
@@ -85,8 +87,8 @@ open ios/Milo.xcodeproj
 
 米洛纯开源、纯免费（个人与小团队），能看屏幕、能点按钮。**切勿下载任何非正版或第三方二次打包版本**，极易遭遇木马病毒、恶意插件与窃密远控风险！
 
-- 只从[本项目的发布页](https://github.com/xijie-su/milo/releases)下载。网盘、群文件、别人的下载站，都不是我们放的。
-- 装之前核对一下：在终端运行 `shasum -a 256 文件名`（Windows 用 `certutil -hashfile 文件名 SHA256`），和发布页上写的一样再装。
+- 只从[魔搭](https://modelscope.cn/models/xijie233333/milo)或[本项目的发布页](https://github.com/xijie-su/milo/releases)下载。网盘、群文件、别人的下载站，都不是我们放的。
+- 装之前核对一下：在终端运行 `shasum -a 256 文件名`（Windows 用 `certutil -hashfile 文件名 SHA256`），和 `SHA256SUMS.txt` 里写的一样再装。
 - 米洛不会找你要银行卡密码、验证码，个人使用永久免费。
 
 ## 留言与合作
