@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Milo</string>
+    <string name="settings_name">Ajustes de Milo</string>
+    <string name="accessibility_service_description">Milo es un asistente de IA que lee la pantalla y toca y escribe en las aplicaciones solo para hacer las tareas que le pides. Mientras trabaja en una tarea, el contenido de la pantalla de esa tarea se envía al proveedor de IA que hayas conectado. Puedes detenerlo en cualquier momento, y siempre pregunta antes de pagar y antes de enviar o borrar algo que no hayas pedido.</string>
+</resources>

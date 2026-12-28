@@ -1,0 +1,81 @@
+Milo Open Source & Commercial License (Personal & Small-Team Free; >$1M Revenue Commercial)
+
+Copyright (c) 2026 Xijie (Milo contributors)
+Copyright (c) 2026 Freefall contributors (upstream mac/ — MIT License, see mac/LICENSE)
+Copyright (c) 2026 joungminsung (upstream android/ — MIT License, see android/LICENSE)
+
+========================================================================
+ENGLISH
+========================================================================
+
+1. Personal & Small-Team Free Open-Source Grant
+Permission is hereby granted, free of charge, to any individual, non-profit
+organization, academic/research institution, or commercial entity whose
+annual gross revenue (together with its parent, subsidiary, and affiliated
+entities in the preceding 12 months) does NOT exceed USD $1,000,000, to use,
+copy, modify, merge, publish, and distribute this software, its source code,
+documentation, and bundled 3D secretary assets (the "Software"), subject to
+the following conditions:
+  (a) All copyright notices, this license notice, and upstream MIT notices
+      (mac/LICENSE, android/LICENSE, THIRD_PARTY.md) must remain intact.
+  (b) Unofficial or tampered builds must not impersonate official Milo
+      releases or inject malware, trojans, or malicious plugins.
+
+2. Commercial License Requirement (Annual Revenue > USD $1,000,000)
+Any company, enterprise, or commercial entity (including affiliated group
+entities) with annual gross revenue exceeding USD $1,000,000 must obtain a
+separate written Commercial License from the author (negotiated via email)
+prior to production, internal commercial, or redistributive use of Milo.
+To request the commercial licensing email address and negotiate terms, please
+contact the author through:
+  - In-app: Settings > About > Write to the developer
+  - GitHub: https://github.com/xijie-su/milo
+
+3. Upstream MIT Components
+Milo is built upon Freefall (mac/) and OpenPhoneUse (android/), both of which
+remain licensed under the MIT License (see mac/LICENSE, android/LICENSE, and
+THIRD_PARTY.md). Nothing in this license restricts rights granted by upstream
+MIT licenses for their original code.
+
+4. Official Source & Security Notice
+Milo is 100% open source and free for personal use. Official installers are
+published ONLY at https://github.com/xijie-su/milo/releases. Never download
+unofficial copies — screen-control apps tampered by third parties pose severe
+risks of trojans, viruses, spyware, and malicious plugins.
+
+5. Disclaimer of Warranty
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+========================================================================
+简体中文说明（与英文条款具有同等效力）
+========================================================================
+
+1. 个人与小团队纯开源、纯免费许可
+   凡个人、非营利组织、科研教学机构，以及近 12 个月总营收（含关联公司合并
+   口径）不超过 100 万美元的团队或企业，均可完全免费地使用、复制、修改、
+   合并、发布和分发米洛（Milo）全部源码、文档及内置三维头像素材，只需保
+   留版权声明、本许可协议及上游 MIT 许可声明（mac/LICENSE、android/LICENSE）。
+
+2. 商业授权条款（年营收超过 100 万美元）
+   年营收超过 100 万美元的商业机构（含母子公司及关联实体）如需在商业或企
+   业环境中使用、部署或分发米洛，须先联系作者通过邮件协商取得书面商业授权。
+   获取商业授权联系邮箱方式：
+   - 应用内：设置 › 关于 › 留言给开发者（留下联系方式即可）
+   - GitHub：https://github.com/xijie-su/milo
+
+3. 上游开源致敬
+   米洛基于 MIT 许可的 Freefall（电脑端）与 OpenPhoneUse（安卓端）改造，
+   上游原始代码部分继续遵循各自 MIT 许可协议（见 mac/LICENSE、android/LICENSE
+   与 THIRD_PARTY.md）。
+
+4. 官方正版与防病毒安全提示
+   米洛纯开源、纯免费（个人与小团队），唯一官方下载渠道为
+   https://github.com/xijie-su/milo/releases。
+   切勿从第三方网站、网盘或群文件下载非正版安装包，极易遭遇木马病毒、恶意
+   插件与窃密远控风险；安装前请务必核对 SHA-256 校验值。

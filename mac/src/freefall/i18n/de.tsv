@@ -1,0 +1,44 @@
+任务：{0}\n用户后来说：{1}\n你最后这样做成的：\n{2}	Aufgabe: {0}\nDanach sagte der Nutzer: {1}\nSo hast du es am Ende geschafft:\n{2}
+没看懂这是在做什么，没记下来。换个说法再教一遍？	Ich konnte nicht erkennen, was du machst, und habe es nicht gespeichert. Willst du es anders erklären?
+用户说：{0}	Nutzer sagt: {0}
+（没看内容）	(kein Inhalt erkannt)
+在「{0}」里输入{1}	Gib {1} in {0} ein
+输入{0}	Gib {0} ein
+经过（图是动手之前那一刻的画面，红圈是点的地方，对比下一张就知道点完变成什么样）：	Ablauf (das Bild zeigt den Moment vor dem Tippen; der rote Kreis markiert die Tippestelle — vergleiche das nächste Bild, um zu sehen, wie es danach aussieht):
+到了「{0}」	Jetzt bei {0}
+红圈的地方	Die Stelle im roten Kreis
+看不出是哪里	Kann nicht erkennen, wo das ist
+用户说要教的是：{0}	Was der Nutzer lehren möchte: {0}
+做法：\n{0}\n\n用户的更正：{1}	Anleitung:\n{0}\n\nKorrektur des Nutzers: {1}
+模型没有回应，这次没记下来。	Das Modell hat nicht geantwortet, also wurde nichts gespeichert.
+{0}（图{1}）	{0} (Bild {1})
+没看到你动手，这次没学。	Ich habe nicht gesehen, wie du es gemacht hast, also wurde nichts gelernt.
+看完了，我记一下。	Verstanden, ich merke mir das.
+滚动	Scrollen
+做完时的画面	Bildschirm am Ende
+好，不学了，刚才看到的都没有留下。	Okay, wir hören auf zu lernen. Nichts von eben wurde gespeichert.
+这个版本的软件还不能看你操作，学不了。	Diese Version kann deine Bedienung noch nicht sehen — sie kann nichts lernen.
+好，学{0}，你做一遍，边做边说，做完说“教完了”。	Okay, wir lernen {0}. Mach es einmal und sag dabei, was du tust. Sag "fertig gelehrt", wenn du fertig bist.
+好，你做一遍，边做边说，做完说“教完了”。	Okay, mach es einmal und sag dabei, was du tust. Sag "fertig gelehrt", wenn du fertig bist.
+按 {0}	Drücke {0}
+改好了，{0}，一共{1}步。	Erledigt, {0} — {1} Schritte insgesamt.
+学会了，{0}，一共{1}步。哪里不对现在告诉我。	Alles gelernt, {0} — {1} Schritte insgesamt. Sag mir jetzt, wenn etwas nicht stimmt.
+在	Ja
+这台电脑没装 {0}，请先装好并登录。	{0} ist auf diesem Computer nicht installiert. Bitte zuerst installieren und anmelden.
+请先打开 WorkBuddy 国际版登录。	Bitte zuerst die App WorkBuddy AI öffnen und anmelden.
+你的 WorkBuddy 账号用不了“{0}”这个模型，请换一个。	Dein WorkBuddy-Konto kann das Modell „{0}“ nicht nutzen. Bitte ein anderes wählen.
+WorkBuddy 还没登录：在 设置 › 模型 里点“登录 WorkBuddy”。	WorkBuddy ist noch nicht angemeldet: Öffne Einstellungen › Modelle und klicke auf „Bei WorkBuddy anmelden“.
+登录超时，请再点一次。	Die Anmeldung hat zu lange gedauert. Bitte noch einmal versuchen.
+没登录成功，请再点一次。	Die Anmeldung hat nicht geklappt. Bitte noch einmal versuchen.
+没有叫“{0}”的设备，现在能派活的有：{1}	Kein Gerät heißt "{0}". Gerade zur Verfügung stehen: {1}
+没有	Nein
+传话程序没有在运行	Die Messenger-App läuft nicht
+传话中断了，那边做没做完不清楚	Die Übertragung ist abgebrochen — ob die andere Seite fertig ist, weiß ich nicht
+传话程序没有回话	Die Messenger-App hat nicht geantwortet
+这一步要你点一下允许，我等着。	Hier musst du auf Erlauben tippen. Ich warte.
+这件事没做完，原因写在屏幕上。	Diese Aufgabe ist nicht fertig geworden. Der Grund steht auf dem Bildschirm.
+这件事有好几步，我先理一理。	Das sind mehrere Schritte, ich ordne sie kurz.
+点{0}	Tippe auf {0}
+双击{0}	Doppelklicke auf {0}
+右键点{0}	Rechtsklicke auf {0}
+拖到{0}	Zieh es zu {0}

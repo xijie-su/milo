@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<key>CFBundleDisplayName</key>
+	<string>Milo</string>
+	<key>CFBundleExecutable</key>
+	<string>Freefall</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>io.github.milo.assistant</string>
+	<key>CFBundleInfoDictionaryVersion</key>
+	<string>6.0</string>
+	<key>CFBundleName</key>
+	<string>Milo</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.productivity</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>NSScreenCaptureUsageDescription</key>
+	<string>Milo looks at the screen to know what you mean and to check its own work.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Milo listens while you hold to talk, or while live mode is on.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>When the speech recognition you chose is unavailable, this Mac’s own is used instead; your voice does not leave the Mac.</string>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>When you ask Milo to work in an app, this is how it controls that app.</string>
+	<key>NSAccessibilityUsageDescription</key>
+	<string>Milo uses this to click and type for you. Touch the mouse or keyboard and it stops.</string>
+	<key>NSHumanReadableCopyright</key>
+	<string>MIT License. Grown out of Freefall, Copyright (c) 2026 Freefall contributors</string>
+</dict>
+</plist>

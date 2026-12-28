@@ -1,0 +1,9 @@
+name: An idea / 有个主意
+description: Something Milo should do / 希望它会做的事
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to say to Milo, and what should it do? / 你想对米洛说什么，它该怎么做？
+    validations: { required: true }

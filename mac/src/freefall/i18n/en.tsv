@@ -1,0 +1,44 @@
+任务：{0}\n用户后来说：{1}\n你最后这样做成的：\n{2}	Task: {0}\nThe user then said: {1}\nHere's how you got it done:\n{2}
+没看懂这是在做什么，没记下来。换个说法再教一遍？	I couldn't tell what you were doing, so I didn't save it. Want to show me another way?
+用户说：{0}	User said: {0}
+（没看内容）	(no content seen)
+在「{0}」里输入{1}	Type {1} in {0}
+输入{0}	Type {0}
+经过（图是动手之前那一刻的画面，红圈是点的地方，对比下一张就知道点完变成什么样）：	What happened (the image shows the moment before the tap; the red circle marks where to tap — compare with the next image to see the result):
+到了「{0}」	Now at {0}
+红圈的地方	The spot in the red circle
+看不出是哪里	Can't tell where that is
+用户说要教的是：{0}	What the user wants to teach: {0}
+做法：\n{0}\n\n用户的更正：{1}	How-to:\n{0}\n\nUser's correction: {1}
+模型没有回应，这次没记下来。	The model didn't respond, so this wasn't saved.
+{0}（图{1}）	{0} (image {1})
+没看到你动手，这次没学。	Didn't see you do anything, so nothing was learned this time.
+看完了，我记一下。	Got it, let me note that down.
+滚动	Scroll
+做完时的画面	Screen when it's done
+好，不学了，刚才看到的都没有留下。	Okay, we'll stop learning. Nothing from just now was saved.
+这个版本的软件还不能看你操作，学不了。	This version can't watch what you do yet, so I can't learn it.
+好，学{0}，你做一遍，边做边说，做完说“教完了”。	Okay, let's learn {0}. Do it once and talk me through it, then say "done teaching" when you're finished.
+好，你做一遍，边做边说，做完说“教完了”。	Okay, do it once and talk me through it, then say "done teaching" when you're finished.
+按 {0}	Press {0}
+改好了，{0}，一共{1}步。	Done, {0} — {1} steps total.
+学会了，{0}，一共{1}步。哪里不对现在告诉我。	Got it, {0} — {1} steps total. Tell me now if anything's wrong.
+在	Yes
+这台电脑没装 {0}，请先装好并登录。	{0} is not installed on this computer. Please install it and sign in first.
+请先打开 WorkBuddy 国际版登录。	Please open the WorkBuddy AI app and sign in first.
+你的 WorkBuddy 账号用不了“{0}”这个模型，请换一个。	Your WorkBuddy account cannot use the model "{0}". Please pick another.
+WorkBuddy 还没登录：在 设置 › 模型 里点“登录 WorkBuddy”。	WorkBuddy is not signed in yet: open Settings › Models and click “Sign in to WorkBuddy”.
+登录超时，请再点一次。	Sign-in took too long. Please try again.
+没登录成功，请再点一次。	Sign-in did not work. Please try again.
+没有叫“{0}”的设备，现在能派活的有：{1}	No device named "{0}". Devices you can hand a task to right now: {1}
+没有	No
+传话程序没有在运行	The messenger app isn't running
+传话中断了，那边做没做完不清楚	The message got cut off — not sure if they finished on their end
+传话程序没有回话	The messenger app didn't reply.
+这一步要你点一下允许，我等着。	This step needs you to tap Allow. I'll wait.
+这件事没做完，原因写在屏幕上。	This task didn't finish. The reason is on the screen.
+这件事有好几步，我先理一理。	This takes several steps; let me sort them out first.
+点{0}	Tap {0}
+双击{0}	Double-click {0}
+右键点{0}	Right-click {0}
+拖到{0}	Drag to {0}

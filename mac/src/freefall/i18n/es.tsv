@@ -1,0 +1,44 @@
+任务：{0}\n用户后来说：{1}\n你最后这样做成的：\n{2}	Tarea: {0}\nLuego el usuario dijo: {1}\nAsí es como lo lograste:\n{2}
+没看懂这是在做什么，没记下来。换个说法再教一遍？	No entendí qué estabas haciendo, así que no lo guardé. ¿Me lo enseñas de otra manera?
+用户说：{0}	El usuario dijo: {0}
+（没看内容）	(sin contenido visible)
+在「{0}」里输入{1}	Escribe {1} en «{0}»
+输入{0}	Escribe {0}
+经过（图是动手之前那一刻的画面，红圈是点的地方，对比下一张就知道点完变成什么样）：	Lo que pasó (la imagen muestra el momento antes de tocar; el círculo rojo marca dónde tocar — compara con la siguiente imagen para ver el resultado):
+到了「{0}」	Ya estamos en «{0}»
+红圈的地方	El punto marcado con el círculo rojo
+看不出是哪里	No se distingue dónde es
+用户说要教的是：{0}	Lo que el usuario quiere enseñarte: {0}
+做法：\n{0}\n\n用户的更正：{1}	Procedimiento:\n{0}\n\nCorrección del usuario: {1}
+模型没有回应，这次没记下来。	El modelo no respondió, así que esta vez no se guardó.
+{0}（图{1}）	{0} (imagen {1})
+没看到你动手，这次没学。	No te vi hacer nada, así que esta vez no aprendí nada.
+看完了，我记一下。	Entendido, lo apunto.
+滚动	Desplazarse
+做完时的画面	Pantalla al terminar
+好，不学了，刚才看到的都没有留下。	Vale, dejamos de aprender. No guardé nada de lo que acabo de ver.
+这个版本的软件还不能看你操作，学不了。	Esta versión de la app aún no puede ver lo que haces, así que no puedo aprenderlo.
+好，学{0}，你做一遍，边做边说，做完说“教完了”。	Vale, aprendamos {0}. Hazlo una vez y cuéntamelo mientras lo haces; al terminar di «ya terminé de enseñar».
+好，你做一遍，边做边说，做完说“教完了”。	Vale, hazlo una vez y cuéntamelo mientras lo haces; al terminar di «ya terminé de enseñar».
+按 {0}	Pulsa {0}
+改好了，{0}，一共{1}步。	Listo, {0}, {1} pasos en total.
+学会了，{0}，一共{1}步。哪里不对现在告诉我。	Aprendido, {0}, {1} pasos en total. Dime ahora si algo no está bien.
+在	Sí
+这台电脑没装 {0}，请先装好并登录。	{0} no está instalado en este ordenador. Instálalo e inicia sesión primero.
+请先打开 WorkBuddy 国际版登录。	Abre primero la app WorkBuddy AI e inicia sesión.
+你的 WorkBuddy 账号用不了“{0}”这个模型，请换一个。	Tu cuenta de WorkBuddy no puede usar el modelo «{0}». Elige otro.
+WorkBuddy 还没登录：在 设置 › 模型 里点“登录 WorkBuddy”。	Aún no has iniciado sesión en WorkBuddy: abre Ajustes › Modelos y pulsa «Iniciar sesión en WorkBuddy».
+登录超时，请再点一次。	El inicio de sesión tardó demasiado. Inténtalo de nuevo.
+没登录成功，请再点一次。	No se pudo iniciar sesión. Inténtalo de nuevo.
+没有叫“{0}”的设备，现在能派活的有：{1}	No hay ningún dispositivo llamado «{0}». Dispositivos disponibles ahora: {1}
+没有	No
+传话程序没有在运行	La app de mensajería no se está ejecutando
+传话中断了，那边做没做完不清楚	El mensaje se cortó, no sé si terminó del otro lado
+传话程序没有回话	La app de mensajería no respondió
+这一步要你点一下允许，我等着。	Aquí tienes que tocar «Permitir». Te espero.
+这件事没做完，原因写在屏幕上。	Esta tarea no se completó. El motivo está en la pantalla.
+这件事有好几步，我先理一理。	Son varios pasos; primero los ordeno.
+点{0}	Toca {0}
+双击{0}	Haz doble clic en {0}
+右键点{0}	Haz clic derecho en {0}
+拖到{0}	Arrastra hasta {0}

@@ -1,0 +1,2 @@
+"CFBundleDisplayName" = "Milo";
+"NSMicrophoneUsageDescription" = "Чтобы говорить с Milo. Голос отправляется только на ваш собственный сервер, где он превращается в текст.";

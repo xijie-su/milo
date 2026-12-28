@@ -1,0 +1,44 @@
+任务：{0}\n用户后来说：{1}\n你最后这样做成的：\n{2}	Tâche : {0}\nL'utilisateur a ensuite dit : {1}\nVoici comment vous avez fini par y arriver :\n{2}
+没看懂这是在做什么，没记下来。换个说法再教一遍？	Je n'ai pas compris ce que vous faisiez, je n'ai rien noté. Voulez-vous me l'expliquer autrement ?
+用户说：{0}	L'utilisateur a dit : {0}
+（没看内容）	(aucun contenu vu)
+在「{0}」里输入{1}	Saisissez {1} dans « {0} »
+输入{0}	Saisissez {0}
+经过（图是动手之前那一刻的画面，红圈是点的地方，对比下一张就知道点完变成什么样）：	Ce qui s'est passé (l'image montre l'instant avant l'action, le cercle rouge indique où appuyer — comparez avec l'image suivante pour voir le résultat) :
+到了「{0}」	Vous êtes maintenant dans « {0} »
+红圈的地方	L'endroit entouré en rouge
+看不出是哪里	Impossible de savoir où c'est
+用户说要教的是：{0}	Ce que l'utilisateur veut vous apprendre : {0}
+做法：\n{0}\n\n用户的更正：{1}	Méthode :\n{0}\n\nCorrection de l'utilisateur : {1}
+模型没有回应，这次没记下来。	Le modèle n'a pas répondu, rien n'a été enregistré cette fois.
+{0}（图{1}）	{0} (image {1})
+没看到你动手，这次没学。	Je ne vous ai pas vu agir, rien n'a été appris cette fois.
+看完了，我记一下。	Compris, je note ça.
+滚动	Faire défiler
+做完时的画面	Écran une fois terminé
+好，不学了，刚才看到的都没有留下。	D'accord, on arrête d'apprendre. Rien de ce que vous venez de voir n'a été enregistré.
+这个版本的软件还不能看你操作，学不了。	Cette version ne peut pas encore observer vos actions, donc je ne peux pas apprendre.
+好，学{0}，你做一遍，边做边说，做完说“教完了”。	D'accord, apprenons {0}. Faites-le une fois en expliquant à voix haute, puis dites « j'ai fini de vous apprendre ».
+好，你做一遍，边做边说，做完说“教完了”。	D'accord, faites-le une fois en expliquant à voix haute, puis dites « j'ai fini de vous apprendre ».
+按 {0}	Appuyez sur {0}
+改好了，{0}，一共{1}步。	Corrigé, {0}, {1} étapes au total.
+学会了，{0}，一共{1}步。哪里不对现在告诉我。	C'est appris, {0}, {1} étapes au total. Dites-moi maintenant si quelque chose ne va pas.
+在	Oui
+这台电脑没装 {0}，请先装好并登录。	{0} n'est pas installé sur cet ordinateur. Installez-le et connectez-vous d'abord.
+请先打开 WorkBuddy 国际版登录。	Ouvrez d'abord l'app WorkBuddy AI et connectez-vous.
+你的 WorkBuddy 账号用不了“{0}”这个模型，请换一个。	Votre compte WorkBuddy ne peut pas utiliser le modèle « {0} ». Choisissez-en un autre.
+WorkBuddy 还没登录：在 设置 › 模型 里点“登录 WorkBuddy”。	WorkBuddy n’est pas encore connecté : ouvrez Réglages › Modèles et cliquez sur « Se connecter à WorkBuddy ».
+登录超时，请再点一次。	La connexion a pris trop de temps. Réessayez.
+没登录成功，请再点一次。	La connexion a échoué. Réessayez.
+没有叫“{0}”的设备，现在能派活的有：{1}	Aucun appareil ne s'appelle « {0} ». Voici ceux qui peuvent travailler maintenant : {1}
+没有	Non
+传话程序没有在运行	L'appli de messagerie ne fonctionne pas
+传话中断了，那边做没做完不清楚	La transmission a été coupée, impossible de savoir si c'est terminé de l'autre côté
+传话程序没有回话	L'appli de messagerie n'a pas répondu.
+这一步要你点一下允许，我等着。	Cette étape demande que vous appuyiez sur « Autoriser ». J'attends.
+这件事没做完，原因写在屏幕上。	Cette tâche n'est pas terminée. La raison est affichée à l'écran.
+这件事有好几步，我先理一理。	Il y a plusieurs étapes ; je les organise d'abord.
+点{0}	Touchez {0}
+双击{0}	Double-cliquez sur {0}
+右键点{0}	Cliquez avec le bouton droit sur {0}
+拖到{0}	Faites glisser vers {0}

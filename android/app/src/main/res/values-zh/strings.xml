@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">米洛</string>
+    <string name="settings_name">米洛设置</string>
+    <string name="accessibility_service_description">米洛是一个 AI 助手，只在执行你交代的任务时读取屏幕，并在应用里点按、输入文字。执行任务期间，屏幕内容会发送给你自己接入的 AI 模型。你随时可以停止它；付款前，以及发送或删除你没有要求的内容前，它都会先问你。</string>
+</resources>

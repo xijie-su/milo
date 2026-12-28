@@ -1,0 +1,4 @@
+"和${applicationName}说话" = "${applicationName}와 말하기";
+"叫${applicationName}" = "${applicationName} 불러 줘";
+"交代${applicationName}一件事" = "${applicationName}에게 일 맡기기";
+"让${applicationName}做件事" = "${applicationName}에게 부탁하기";

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Milo</string>
+    <string name="settings_name">Miloの設定</string>
+    <string name="accessibility_service_description">MiloはAIアシスタントです。あなたが頼んだ作業のためだけに画面を読み取り、アプリ内でタップや文字入力を行います。作業中は、その作業に関係する画面の内容が、あなたが接続したAIプロバイダーに送信されます。いつでも停止できます。支払いの前と、頼まれていない送信や削除の前には必ず確認します。</string>
+</resources>

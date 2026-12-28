@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- “米洛”图标：一笔 M 托着一颗星光。形状和电脑版 Mark.swift 一样。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <group android:translateX="31.0" android:translateY="31.92" android:scaleX="0.46" android:scaleY="0.46">
+        <path android:strokeColor="#FBF6EA" android:strokeWidth="11" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M14,84 L14,34 Q50,100 86,34 L86,84" />
+        <path android:fillColor="#F0CE82" android:pathData="M50.00,8.00 L54.39,26.61 L73.00,31.00 L54.39,35.39 L50.00,54.00 L45.61,35.39 L27.00,31.00 L45.61,26.61z" />
+    </group>
+</vector>

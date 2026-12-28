@@ -1,0 +1,2 @@
+"CFBundleDisplayName" = "Milo";
+"NSMicrophoneUsageDescription" = "Miloに話しかけるために使います。声は文字にするために、あなたのサーバーにだけ送られます。";

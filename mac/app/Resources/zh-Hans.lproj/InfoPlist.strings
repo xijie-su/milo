@@ -1,0 +1,7 @@
+"CFBundleDisplayName" = "米洛";
+"CFBundleName" = "米洛";
+"NSScreenCaptureUsageDescription" = "米洛要看屏幕，才知道你说的是什么，也才能核对自己做得对不对。";
+"NSMicrophoneUsageDescription" = "米洛听你说话：按住说话时，或者你打开实时模式时。";
+"NSSpeechRecognitionUsageDescription" = "选用的语音识别不能用时，改用这台 Mac 自带的语音识别，不会把声音发出去。";
+"NSAppleEventsUsageDescription" = "你让米洛操作某个应用时，用它来控制那个应用。";
+"NSAccessibilityUsageDescription" = "米洛靠它替你点按钮、打字；你一碰鼠标键盘，它就停。";

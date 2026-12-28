@@ -1,0 +1,31 @@
+name: Something went wrong / 出毛病了
+description: Milo did the wrong thing, or nothing / 它做错了，或者没反应
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please leave out keys, private chats and other people's names.
+        请不要贴密钥、私人聊天和别人的名字。
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device / 设备
+      options: [Android, Mac, Windows, iPhone]
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: System and Milo version / 系统和米洛的版本
+      placeholder: Android 16, Milo 1.0.0
+    validations: { required: true }
+  - type: input
+    id: ai
+    attributes:
+      label: Which AI is connected / 接的哪个 AI
+      placeholder: Gemini key, gemini-…
+  - type: textarea
+    id: what
+    attributes:
+      label: What you asked, and what happened / 你说了什么，结果怎样
+    validations: { required: true }

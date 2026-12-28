@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 状态栏图标：透明底的白色标志，由系统上色。 -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <group android:translateX="1.5" android:translateY="1.9" android:scaleX="0.21" android:scaleY="0.21">
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="12" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M14,84 L14,34 Q50,100 86,34 L86,84" />
+        <path android:fillColor="#FFFFFFFF" android:pathData="M50.00,4.00 L55.15,25.85 L77.00,31.00 L55.15,36.15 L50.00,58.00 L44.85,36.15 L23.00,31.00 L44.85,25.85z" />
+    </group>
+</vector>

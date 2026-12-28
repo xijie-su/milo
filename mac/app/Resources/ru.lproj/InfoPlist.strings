@@ -1,0 +1,7 @@
+"CFBundleDisplayName" = "Milo";
+"CFBundleName" = "Milo";
+"NSScreenCaptureUsageDescription" = "Milo смотрит на экран, чтобы понять, о чём речь, и проверить, правильно ли всё сделано.";
+"NSMicrophoneUsageDescription" = "Milo слушает, пока вы удерживаете кнопку разговора или пока включён живой режим.";
+"NSSpeechRecognitionUsageDescription" = "Если выбранное распознавание речи недоступно, используется встроенное в этот Mac; голос не покидает Mac.";
+"NSAppleEventsUsageDescription" = "Когда вы просите Milo поработать в приложении, так он управляет этим приложением.";
+"NSAccessibilityUsageDescription" = "Так Milo нажимает и печатает за вас. Стоит коснуться мыши или клавиатуры, и он остановится.";

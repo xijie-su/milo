@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Milo</string>
+    <string name="settings_name">Milo-Einstellungen</string>
+    <string name="accessibility_service_description">Milo ist ein KI-Assistent, der den Bildschirm liest und in Apps tippt und schreibt, und zwar nur für die Aufgaben, die du ihm gibst. Während einer Aufgabe wird der zugehörige Bildschirminhalt an den von dir verbundenen KI-Anbieter gesendet. Du kannst ihn jederzeit stoppen. Vor Zahlungen und bevor er etwas sendet oder löscht, das du nicht verlangt hast, fragt er immer nach.</string>
+</resources>

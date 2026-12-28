@@ -1,0 +1,7 @@
+"CFBundleDisplayName" = "밀로";
+"CFBundleName" = "밀로";
+"NSScreenCaptureUsageDescription" = "밀로가 화면을 보고 무슨 말인지 이해하고, 일이 제대로 됐는지 확인해요.";
+"NSMicrophoneUsageDescription" = "길게 눌러 말할 때나 실시간 모드가 켜져 있을 때만 밀로가 들어요.";
+"NSSpeechRecognitionUsageDescription" = "선택한 음성 인식을 쓸 수 없으면 이 Mac의 음성 인식을 써요. 목소리는 Mac 밖으로 나가지 않아요.";
+"NSAppleEventsUsageDescription" = "앱 조작을 부탁하면 그 앱을 움직이는 데 써요.";
+"NSAccessibilityUsageDescription" = "밀로가 대신 클릭하고 입력하는 데 써요. 마우스나 키보드를 만지면 멈춰요.";

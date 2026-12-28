@@ -1,0 +1,138 @@
+OpenAI 格式的都行：DeepSeek、Kimi、GLM、OpenRouter，或者你自己的。	Any OpenAI-style server: DeepSeek, Kimi, GLM, OpenRouter or your own.
+{0}待命中	{0} is on standby
+一模一样的	exact copies
+不请教	Don't ask
+今天已经写过了，明天再来。	You already wrote today. Please come back tomorrow.
+从容优雅	Composed and elegant
+以后都不问你了？	Stop asking from now on?
+伊森	Ethan
+低沉磁性男声	Deep male voice
+你好，我是{0}，以后就用这个声音跟你说话。	Hi, I'm {0}. I'll talk to you in this voice from now on.
+停下了。	Stopped.
+儒雅管家	Refined butler
+儒雅细致	Refined and attentive
+先允许使用麦克风，再点米洛	Allow microphone access first, then tap Milo
+先打开无障碍服务，再点米洛	Turn on the accessibility service first, then tap Milo
+先把这件事拆成几步	Breaking this into steps first
+克拉拉	Clara
+关闭	Turn off
+军师	Expert
+发送	Send
+另外一台服务器	Another server
+另外一台服务器…	Another server…
+只在需要时问。会把你的问题发给它，有时还有当时屏幕上的文字；用外面的 AI 会花那边的额度。ChatGPT、Claude、Gemini 先在上面连好，这里就能选。	Asked only when needed. Your question goes to it, sometimes with the text on the screen; an outside AI uses that account's quota. Connect ChatGPT, Claude or Gemini above first and they appear here.
+各个模型	By model
+名字太短，容易听不准。两三个字最好。	This name is so short that it is easily misheard. Two syllables or more work best.
+哪里好用，哪里不好用，还想要什么	What works, what doesn't, what is missing
+喊“{0}”就答应，喊“米洛”也行。换了人，就喊那个人的名字。	Answers to "{0}"; "Milo" works too. When you pick someone else, call them by their name.
+喊“{0}”才会接话	Say "{0}" to get a reply
+地址要以 https:// 开头，例如 https://api.deepseek.com/v1	The address must start with https://, e.g. https://api.deepseek.com/v1
+奥斯卡	Oscar
+好	OK
+好用不好用、想要什么，直接告诉做它的人	Tell the person who makes it what works and what is missing
+好，你做一遍给我看，边做边说。教完说学完了	OK, show me and talk as you go. Say "all done" when you're finished.
+好，我改一下	OK, I'll update it.
+好，我改一下。	OK, I'll update it.
+好，我记一下	OK, let me save that.
+好，换成{0}了，你听听怎么样？	OK, this is {0}. How does it sound?
+好，有事喊{0}	Got it. Just say {0} when you need me.
+好，这次不记	OK, I won't remember this one.
+好，这次不记。	OK, I won't remember this one.
+学习模式：你做一遍，边做边说更好。教完说“学完了”，或者点一下球。	Learning mode: show me, and talk as you go. Say "all done" or tap the bubble when you're finished.
+学会了，{0}，一共{1}步。哪里不对现在告诉我	Learned "{0}" — {1} steps total. Tell me now if anything's off.
+安娜	Anna
+完全放手	Hands-off
+家里的专家	your home expert
+干练利落	Sharp and efficient
+平均 {0} 秒一次	{0} s each on average
+年轻男声	Young male voice
+待命中，喊“{0}”叫我	On standby. Say "{0}" to call me.
+怎么称呼	Name
+想要回复就留一个，微信、邮箱都行，可以不填	Email or anything else, if you want an answer. Optional
+我在	I'm here.
+我在听。	I'm listening.
+我有这些声音：{0}。想换就说，换成哪一个。	I have these voices: {0}. Just say which one to use.
+我没看明白，再做一遍，边做边说好吗？	I couldn't follow that. Could you do it again and talk as you go?
+我记一下，稍等。	Let me save that — one moment.
+手机上停下了	Stopped on the phone
+手机没能开始，请再派一次	The phone couldn't start. Please send it again
+手机的无障碍服务没开	The accessibility service isn't on for your phone.
+手机的米洛正在忙别的事	Milo on your phone is busy with something else.
+手机的米洛正在跟用户学东西	Milo on your phone is learning from you.
+手机自带	Phone voice
+手机自带 · 低沉	Phone voice · deep
+手机自带 · 原声	Phone voice · as it is
+手机自带 · 清亮	Phone voice · bright
+手机自带 · 稍低	Phone voice · lower
+手机锁着屏，解锁后再派	Your phone is locked. Unlock it, then hand over the task.
+手机黑着屏，点亮后再派	Hand it over after the phone lights up.
+打开	Turn on
+打开以后，发消息、打电话、删东西、改设置、装应用、登录退出，米洛都直接做，语音和自动任务里也一样。它听错或看错时，没有人替你拦一下。	When this is on, Milo sends messages, calls, deletes, changes settings, installs apps and signs in or out right away, also by voice and in routines. If it mishears or misreads something, nobody stops it for you.
+打开语音助理	Open voice assistant
+把 {0} 张照片移到回收站，30 天内能找回	Move {0} photos to the trash (can be restored for 30 days)
+播音男声	Announcer male voice
+收到了，谢谢你。明天可以再写一条。	It arrived, thank you. You can write again tomorrow.
+明快开朗	Bright and cheerful
+模型名	Model name
+正在发…	Sending…
+正在学，教完点一下球	Learning — tap the bubble when you're done teaching.
+沉稳可靠	Calm and reliable
+沉稳男声	Calm male voice
+没发出去。检查一下网络，再点一次“发送”。	It was not sent. Check your connection and press Send again.
+没用的截图	useless screenshots
+没看到你动手，这次没学	I didn't see you do anything, so I didn't learn it this time.
+没看到你动手，这次没学。	I didn't see you do anything, so I didn't learn it this time.
+没能开始，请再说一次。	Couldn't start. Please try again.
+没连上模型，这次没记住，再教一遍好吗？	Couldn't reach the model, so I didn't save it. Mind teaching me again?
+清爽女声	Fresh female voice
+温婉周到	Gentle and thoughtful
+温暖男声	Warm male voice
+温柔女声	Gentle female voice
+点一个就能听到，听着好就留下	Tap one to hear it; the one you leave on stays
+现在可以直接说。以后先喊“{0}”，比如“{0}，打开计算器”。	You can just talk now. Later, say "{0}" first, like "{0}, open the calculator."
+电脑派来：{0}	Handed over from the computer: {0}
+留言	Message
+直接送到开发者的服务器，一起带上的只有设备种类、版本号和界面语言。每天一条，最多 500 字。别写密码和病情。	Goes straight to the developer's server, with only the kind of device, the version and the language. One a day, up to 500 characters. Please leave out passwords and health details.
+看屏幕、动手	Sees and acts
+稳重绅士	Steady and gentlemanly
+糊的、黑的、误拍的	blurred, black or accidental
+联系方式	How to reach you
+自动：自己服务器上的专家	Automatic: the expert on your own server
+艾琳	Erin
+芙蕾雅	Freya
+菲利克斯	Felix
+要发出去吗？	Send it?
+让{0}	On {0}: 
+记下了：下次“{0}”照你说的来。	Got it: next time, I'll do "{0}" your way.
+记忆关着，先到设置里打开“使用记忆”。	Memory is off. Turn on "Use memory" in Settings first.
+语音助理	Voice assistant
+说书大叔	Middle-aged storyteller
+请教更聪明的 AI	Ask a smarter AI
+读入 {0} · 写出 {1} · {2} 次	read {0} · wrote {1} · {2} requests
+跟着秘书	Match the assistant
+还会停下来等你的只有两样：花真钱（付款、转账、充值）和输密码。随时能在这里关掉。	Only two things still wait for you: spending real money (payments, transfers, top-ups) and typing passwords. You can turn this off here any time.
+还没填模型名	Enter the model name
+这一步要你在屏幕上点一下确认	Tap the screen to confirm this step.
+这一步要你自己来，弄好了点一下完成	You'll need to do this one yourself. Tap Done when it's finished.
+这件事有好几步，我先理一理。	This takes several steps; let me sort them out first.
+这是平时常说的词，聊天时说到它也会答应。	This is an everyday word: it will also answer when you say it in conversation.
+连不上语音识别服务，请看看网络。	Can't reach speech recognition. Check your network.
+连拍里多余的	extra burst shots
+选中的	chosen
+遇到想不明白的、好几步的事，先问它再动手	For hard or many-step tasks, it asks first and then acts
+里昂	Leon
+里面有密码或卡号一类的内容，没敢存。	There was a password or card number in there, so I didn't save it.
+除了花真钱，别的都直接做，不再一个个问你。游戏里的金币、元宝、点券不算花钱	Does everything without asking, except spending real money. In-game coins and gems don't count
+随和温暖	Easygoing and warm
+难题问谁	Who to ask when it's hard
+音色	Voice
+麦克风关了，点一下球再打开。	Mic is off. Tap the bubble to turn it back on.
+麦克风已关，点球打开	Mic is off — tap the bubble to turn it on.
+麦克风开了，喊“{0}”叫我。	Mic is on. Say "{0}" to call me.
+麦克风没开起来，关掉再点一次米洛。	The mic didn't turn on. Turn it off and tap Milo again.
+纯开源 · 纯免费 · 安装使用前请确认	Open Source · Free · Read Before Using
+米洛纯开源、纯免费，具备看屏与操作手机的能力。切勿从第三方网站、网盘或群文件下载非正版安装包，极易遭遇木马病毒、恶意插件与窃密远控风险！	Milo is 100% open source and free, and can see and control your phone. Never download unofficial APKs from third-party sites or chats — high risk of trojans, viruses, and malicious plugins!
+唯一官方下载渠道：github.com/xijie-su/milo/releases（安装前请核对 SHA-256 校验值）。	Official source ONLY: github.com/xijie-su/milo/releases (verify SHA-256 before installing).
+许可协议：个人及年营收 100 万美元以下团队免费开源；年营收超过 100 万美元的商业机构须通过邮件协商商业授权（在「设置 › 关于 › 留言给开发者」或 GitHub 联系获取授权邮箱）。上游 OpenPhoneUse 保留 MIT 许可。	License: Free & open source for individuals and entities up to USD $1M annual revenue; entities over $1M require a commercial license via email (contact via Settings > About > Write to the developer or GitHub). Upstream OpenPhoneUse remains MIT.
+我已确认米洛来自官方正版渠道，并同意上述许可协议	I confirm Milo is from the official source and agree to the license terms
+同意并开始使用	Agree & Start

@@ -1,0 +1,22 @@
+[Unit]
+Description=Milo daily counter and letter box
+After=network.target
+
+[Service]
+DynamicUser=yes
+StateDirectory=milo-stats
+StateDirectoryMode=0700
+Environment=MILO_DB=/var/lib/milo-stats/counts.sqlite3
+ExecStart=/usr/bin/python3 -I /opt/milo-stats/server.py
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+MemoryMax=80M
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

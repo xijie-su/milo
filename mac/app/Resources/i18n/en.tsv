@@ -1,0 +1,1134 @@
+大脑没有回应。请稍后再试。	The brain did not answer. Try again in a moment.
+无法连接（{0}）	unreachable ({0})
+报告已复制	Report copied
+复制失败	Could not copy
+已停止：模式改变了。	Stopped: the mode changed.
+你好，我是{0}。按住说话键，告诉我你要做什么。	Hi, I'm {0}. Hold the talk keys and tell me what to do.
+未收到麦克风音频	No microphone audio
+{0} 需要密钥。请在「设置 > 模型」中粘贴。	{0} needs a key. Paste it in Settings > Models.
+请在「设置 > 大脑」里填写有效的 ws:// 或 wss:// 地址。	Enter a valid ws:// or wss:// address in Settings > Brain.
+首次体验需要米洛在本机启动自己的大脑（设置 > 大脑）。	The first look needs Milo to start its own brain on this Mac (Settings > Brain).
+正在启动大脑	Starting the brain
+没有可对话的大脑：实时模式已关闭	No brain to talk to: Live is off
+{0} · {1} 帧/秒	{0} · {1} fps
+ 或者返回并选择演示模型。	 Or go back and pick the Demo model.
+找出屏幕上最显眼的按钮，并说明它的作用。预演：不要改动任何东西。	Find the most obvious button on screen and say what it does. Dry run: do not change anything.
+向下滚动	scroll down
+首次体验在完成前停止了。	The first look stopped before it finished.
+预演在完成前停止了。	The dry run stopped before it finished.
+在完成前停止了。	Stopped before it finished.
+正在听：先叫“{0}”，再说要做的事	Listening: say "{0}" first, then what you need
+麦克风已停止：实时模式已关闭	Microphone stopped: live mode is off
+麦克风已停止：没有声音	Microphone stopped: no sound
+麦克风不可用	Microphone unavailable
+正在启动	Starting
+已复制	Copied
+未连接大脑。	Not connected to the brain.
+正在插入	Inserting
+没有可插入的内容	Nothing to insert
+插入没有执行	Insert did not run
+预演：已规划，未输入任何内容	Dry run: planned, nothing typed
+已插入	Inserted
+教完了	Done teaching
+学习模式	Learning mode
+输入了“{0}”	Typed "{0}"
+已点击	Clicked
+双击了	Double-clicked
+按下了 {0}	Pressed {0}
+已滚动	Scrolled
+已拖动	Dragged
+已移动	Moved
+等待了 {0} 毫秒	Waited {0} ms
+说了“{0}”	Said "{0}"
+完成	Done
+凑近看了看	Looked closer
+已按下	Pressed
+已聚焦	Focused
+已打开 {0}	Opened {0}
+已指向	Pointed
+指向了“{0}”	Pointed at "{0}"
+已清除标注	Cleared the drawings
+未安装 Codex CLI。请安装（github.com/openai/codex），然后在这里登录。	Codex CLI isn't installed. Install it (github.com/openai/codex), then sign in here.
+登录已取消。	Sign-in cancelled.
+使用 ChatGPT 订阅	Use my ChatGPT plan
+重新检查	Check again
+请在 Codex 打开的浏览器页面完成登录。	Finish signing in on the page Codex opened in your browser.
+取消	Cancel
+打开登录页	No page opened? Open the sign-in page
+重试	Try again
+使用 ChatGPT 登录	Sign in with ChatGPT
+为你运行 codex 登录，然后把米洛切换到你的 ChatGPT 订阅。Codex 会打开自己的登录页并保存自己的登录状态；米洛永远看不到。	Runs codex login for you, then switches Milo to your ChatGPT plan. Codex opens its sign-in page and keeps its own sign-in; Milo never sees it.
+米洛	Milo
+米洛命令框	Milo command bar
+怎么称呼	Name
+用回原名	Use original
+喊“{0}”就答应，喊“米洛”也行。换了人，就喊那个人的名字。	Answers to "{0}"; "Milo" works too. When you pick someone else, call them by their name.
+名字太短，容易听不准。两三个字最好。	This name is so short that it is easily misheard. Two syllables or more work best.
+这是平时常说的词，聊天时说到它也会答应。	This is an everyday word: it will also answer when you say it in conversation.
+请先在设置中打开「允许接管模式」	Turn on Allow Drive mode in Settings first
+预演	Dry-run
+后台	Background
+接管	Drive
+指导	Guide
+展示它会怎么做。什么都不点。	Shows what it would do. Nothing is clicked.
+在你继续工作时替你操作应用，鼠标指针不会动。	Acts in your apps while you keep working. Your pointer stays put.
+使用你真实的鼠标和键盘。移动鼠标即可接管。	Uses your real mouse and keyboard. Move to take over.
+讲解、指点、标注。由你来点，它从不动手。	Explains, points and draws. You do the clicking; it never acts.
+%.1f 秒	%.1f s
+%.0f 秒	%.0f s
+%.0f 分钟	%.0f min
+%.0f 小时	%.0f h
+小	Small
+中	Medium
+大	Large
+正在看你做，做完点我一下	Watching you — tap me when you're done
+正在记下来…	Writing it down…
+点一下打开输入框，按住说话，右键有菜单。	Tap to open the input box, hold to talk, right-click for a menu.
+请教更聪明的 AI	Ask a smarter AI
+不请教	Don't ask
+另外一台服务器…	Another server…
+难题问谁	Who to ask when it's hard
+遇到想不明白的、好几步的事，先问它再动手	For hard or many-step tasks, it asks first and then acts
+地址	Address
+地址要以 https:// 开头，例如 https://api.deepseek.com/v1	The address must start with https://, e.g. https://api.deepseek.com/v1
+模型名	Model name
+粘贴密钥	Paste the key
+保存	Save
+未能写入钥匙串，请重试。	Could not save to Keychain. Try again.
+只在需要时问。会把你的问题发给它，有时还有当时屏幕上的文字，不发画面；用外面的 AI 会花那边的额度。	Asked only when needed. Your question goes to it, sometimes with the text on the screen, never the picture; an outside AI uses that account's quota.
+外接工具（MCP）	Connected tools (MCP)
+删除	Delete
+名字	Name
+命令，或者 https 地址	A command or an https address
+添加	Add note
+添加工具	Add tools
+没存上，请再试一次。	Not saved. Please try again.
+接上以后，有合适的工具它会直接用，不用去屏幕上点。会改东西的工具先问你一声。命令会在你的电脑上运行，只加你信得过的。	Once connected, Milo uses a fitting tool directly instead of clicking on the screen. Tools that change something ask you first. Commands run on your computer, so add only ones you trust.
+今天	Today
+昨天	Yesterday
+更早	Earlier
+搜索任务	Search tasks
+还没有任务	No tasks yet
+没有匹配的任务	No tasks match your search
+以预演模式重放	Replay in Dry-run
+复制日志	Copy log
+{0} {1} · {2} · {3} 个动作 · {4}	{0} {1} · {2} · {3} actions · {4}
+，其中 %.1f 秒在等你	, %.1f s of it waiting for you
+查看	See
+发送	Send
+思考	Think
+操作	Act
+应用	App
+检查	Check
+等你确认	Waited for you
+等了你 %.1f 秒	waited %.1f s for you
+%.2f 秒	%.2f s
+动作 {0}，{1}，{2} 秒：思考 {3} 毫秒，执行 {4} 毫秒	Action {0}, {1}, {2} seconds: think {3} milliseconds, act {4}
+连不上 {0}。看看那台机器和模型服务开着没有。	Can't connect to {0}. Check that the machine and the model service are running.
+{0} 一直没卸下来	{0} still hasn't unloaded
+{0} 正在给别的程序干活，等它忙完再换	{0} is busy with another app — it'll switch once it's done
+没换成：{0}。还是用原来的模型。	Couldn't switch: {0}. Still using the old model.
+它正在干活，等忙完再卸	It's busy — will unload once it's done
+没卸下来：{0}	Couldn't unload: {0}
+现在用的	In use
+模型库	Model library
+模型放在哪	Where models live
+重新看一遍	Scan again
+刷新	Refresh
+添加一处	Add a location
+移除这一处（不会删模型）	Remove this one (model won't be deleted)
+移除这一处	Remove this one
+这里还没有模型。	No models here yet.
+一次只放一个模型：换的时候先把别的卸掉，再加载新的。加载成功才会换过去。	Only one model at a time: switching unloads the current one first, then loads the new one. It switches only if the load succeeds.
+正在看有哪些模型…	Checking available models…
+名字，比如：家里的显卡机	Name, e.g. GPU box at home
+支持 oMLX、Ollama、LM Studio 这类服务。别的机器要用 https 地址，或者先转到本机端口：没加密的外部地址会把屏幕画面明文传出去，所以不让加。	Works with oMLX, Ollama, LM Studio and similar. Remote machines need an https address, or forward the port locally: a plain-http address sends the screen unencrypted, so it can't be added.
+{0} 秒	{0} s
+，约需 {0} 秒	, about {0} s
+卸载	Unload
+正在用	In use
+加载并使用	Load and use
+使用	Use
+火山 Agent 套餐	Volcengine Agent Plan
+百炼 Token 套餐	Alibaba Bailian Token Plan
+仅在本机处理	Data stays on this Mac
+数据发送至 {0}	Data goes to {0}
+演示模型在本机运行，从不真正操作。它只展示计划和将要操作的位置。选一个真正的模型才能干活。	Demo runs on this Mac and never acts. It shows a plan and where it would act. Pick a real model to get work done.
+不用模型、不用密钥、不用权限的预演：米洛会把这句话变成一次滚动，并展示出来。什么都不动，不截取任何画面，什么都不会离开这台 Mac。	A dry run with no model, no key and no permission: Milo turns the words into a scroll and shows it. Nothing moves, nothing is captured and nothing leaves this Mac.
+正在这台 Mac 上启动米洛	Starting Milo on this Mac
+，用时 {0} 毫秒	 in {0} ms
+完成{0}：“{1}”变成了一次滚动，没用到模型。预演，什么都没动。	Done{0}: “{1}” became a scroll, with no model. Dry run, nothing moved.
+先看看效果：试试“{0}”	See it work first: try “{0}”
+再试一次“{0}”	Try “{0}” again
+先看看效果：试试 {0}	See it work first: try {0}
+演示模型	Demo model
+只是看看？用演示模型	Just looking? Use the Demo model
+无需密钥、无需联网的脚本演示模型，供初次体验	A scripted model with no key and no network, for a first look
+本机账号	Signed in on this Mac
+重新询问 Codex、Claude 和 Antigravity 命令行工具是否已登录	Asks the Codex, Claude and Antigravity command line tools again whether they are signed in
+正在查找本机已登录的代理	Looking for agents signed in on this Mac
+没有找到本机已登录的代理，可以在下方配置。	No signed-in agent found on this Mac. Set one up below.
+本机装有 Codex，但尚未用 ChatGPT 登录。登录后即可使用你的 ChatGPT 订阅，无需 API 密钥。	Codex is on this Mac but not signed in with ChatGPT. Sign in to use your ChatGPT plan, with no API key.
+米洛只询问各工具是否已登录，从不打开它们的登录文件。	Milo only asks each tool whether it is signed in. It never opens their sign-in files.
+已选择	Selected
+已选 {0}	{0}: selected
+手动配置	Configure manually
+保存在钥匙串里的 API 密钥，或运行在本机的模型	An API key, kept in the Keychain, or a model running on this Mac
+打开	Turn on
+已关闭	Closed
+服务商	Provider
+ChatGPT 订阅：{0}	ChatGPT plan: {0}
+已保存，未验证	Key saved, not verified
+已存入钥匙串	Key saved in Keychain
+替换	Replace
+更换密钥	Replace key
+粘贴新的 {0} 密钥	Paste a new {0} key
+粘贴你的 {0} 密钥	Paste your {0} key
+{0} API 密钥	{0} API key
+已向 {0} 验证，并存入登录钥匙串，绝不写入文件。按 Return 执行。	Checked with {0}, then saved to the login Keychain, never to a file. Return does this.
+正在检查	Checking
+验证并保存	Check and save
+验证并保存密钥	Check and save key
+向 {0} 验证密钥是否可用（免费请求，不含截图），然后存入登录钥匙串	Asks {0} whether the key works (a free request, no screenshot), then saves it to the login Keychain
+不验证，直接保存	Save without checking
+不询问 {0}，直接把密钥存入登录钥匙串	Saves the key to the login Keychain without asking {0}
+可在此获取：{0}。将作为 {1} 保存在登录钥匙串中。	Get one at {0}. Kept as {1} in your login Keychain.
+模型	Model
+模型名称	Model name
+{0} 的模型 ID。用默认的就行。	The model id for {0}. The default is fine.
+仅 {0}	Only {0}
+你的屏幕	Your screen
+仅本机	This Mac only
+听	Hear
+林小满	Jev
+Jev 的结果：Jev Lindqvist	Results for Jev: Jev Lindqvist
+还没有搜索记录	No search yet
+练习：Directory	Practice: Directory
+搜索联系人	Search people
+搜索	Search
+“搜索通讯录里的 Jev”	“Search the directory for Jev”
+按钮文字	button text
+未选择	Not selected
+为 {0} 选择 {1}	Choose {1} for {0}
+开	On
+关	Off
+我知道了	I understand
+继续	Continue
+确认发送的内容和接收方后继续。此前不会发送任何东西。	Agrees to what is sent and to whom, then goes on. Nothing is sent before this.
+完成设置。这些都可以在「设置」里更改。	Finishes setup. You can change all of this in Settings.
+前往「语音」	Goes to Voice
+前往 {0}	Goes to {0}
+前往下一步	Goes to the next step
+三步都已完成。练习是可选的。	All three steps done. Practice, optional.
+第 {0} 步，共 {1} 步：{2}	Step {0} of {1}: {2}
+，发送的内容	, what is sent
+返回	Back
+回到上一步，也可按 Esc。	Goes to the previous step. Esc also goes back.
+跳过	Skip
+。按 Return 也可以。	. Return also does this.
+保留默认值并前往 {0}	Keeps the defaults and goes to {0}
+保留默认值并完成设置	Keeps the defaults and finishes setup
+已授权 {0}/3	{0} of 3 allowed
+先确认要发送的内容	Agree to what is sent first
+选择你的代理	Pick your agent
+它规划每一步。可以用本机已有账号，也可以现在配置。	It plans every step. Use an account already on this Mac, or set one up.
+发送什么，发给谁	What is sent, and to whom
+在你同意之前，什么都不会离开你的 Mac。	Nothing leaves your Mac until you agree.
+全部已授权	All allowed
+米洛已能看、听和操作，这里没有别的事了。	Milo can see, hear and act. Nothing more to do here.
+让米洛看、听和操作	Let Milo see, hear and act
+已授权的会自动折叠。每个按钮都会打开「系统设置」的对应页面。	Allowed ones fold away. Each button opens the right page in System Settings.
+和它说话	Talk to it
+选一个语音模型，让语音留在本机。回答会以文字显示在屏幕上。	Pick a speech model to keep your voice on this Mac. Answers appear written on screen.
+安全地试一试	Try it safely
+可选。就在这里的练习应用，不会碰你 Mac 上的任何东西。	Optional. A practice app, right here; nothing on your Mac is touched.
+共享	Share
+整个屏幕	Whole screen
+仅一个应用	Private mode: one app
+ 现在打开，或稍后在「设置 > 隐私」中打开。	 Turn it on here or later in Settings > Privacy.
+共享应用	App to share
+选择应用	Pick an app
+选择仅共享的应用	App to share in Private mode
+仅发送这个应用的窗口，其他内容遮黑。	Only this app's windows are sent. The rest is blacked out.
+替你按按钮、打字。你一碰鼠标就会停止。	Press buttons and type for you. Stops the moment you touch the mouse.
+屏幕录制	Screen Recording
+看到你的屏幕，才能知道点哪里。	See your screen, so it knows where to click.
+麦克风	Microphone
+按住说话键时听到你的声音。	Hear you while you hold the talk keys.
+现在不？可以继续，稍后在「设置 > 隐私」中打开。如果 macOS 要求退出并重新打开，设置会回到这里。	Not now? Continue, and turn them on later in Settings > Privacy. If macOS asks to quit and reopen, setup comes back here.
+已允许	Allowed
+{0}，已授权	{0}: allowed
+允许	Allow
+打开设置	Open Settings
+下一个	Next
+未开启	Not yet
+{0}，未授权	{0}: not allowed yet
+允许{0}	Allow {0}
+打开{0}系统设置	Open System Settings for {0}
+系统将询问是否允许。	macOS asks you once
+打开「隐私与安全性 > {0}」，在那里打开米洛。	Opens Privacy & Security > {0}. Turn on Milo there.
+在「隐私与安全性 > 麦克风」中打开米洛。	Turn on Milo in Privacy & Security > Microphone.
+这台 Mac 限制了麦克风访问。	Your Mac restricts microphone access.
+演示给我看	Show me
+重新打开	Run again
+米洛在上图的练习目录里搜索，不会碰你 Mac 上的任何东西。	Milo searches a practice directory in the picture above. Nothing on your Mac is touched.
+练习：{0}	Practice: {0}
+或者在自己的屏幕上试试预演	Or try a dry run on your own screen
+或者在你的屏幕上试试“{0}”	Or try “{0}” on your screen
+在自己的屏幕上试试预演	Try a dry run on your own screen
+在你的屏幕上试试 {0}	Try {0} on your screen
+预演：米洛在你真实的屏幕上观察和规划，什么都不点。使用你选的模型。	Dry run: Milo looks and plans on your real screen, and clicks nothing. Uses the model you picked.
+模式	Mode
+后台：替你操作	Background: acts for you
+指导：指给你看，你来点	Guide: points, you click
+任何时候连按两次 Esc 都可以停止一切。	Press Esc twice to stop everything, any time.
+任何时候连按两次 Escape 都可以停止一切。	Press Escape twice to stop everything, any time.
+发送、删除、购买、付款和密码前都会先询问。	It asks first before sends, deletes, purchases, payments and passwords.
+确认已关闭。可在「设置 > 安全」里打开。	Asking first is off. Turn it on in Settings > Safety.
+登录时打开米洛	Open Milo at login
+登录时启动米洛	Starts Milo when you log in
+记住我最近的任务	Remember my recent tasks
+保存在本机。每次请求会附带一段简短摘要。	Kept on this Mac. A short summary goes with each request.
+记住你最近的任务和说过的偏好	Memory of your recent tasks and stated preferences
+随时可以通过菜单栏图标打开米洛，或从访达再次打开应用。	Open Milo any time from its menu-bar icon, or open the app again from Finder.
+在任何应用中打开米洛，即使菜单栏图标被隐藏。	opens Milo from any app, even when its menu-bar icon is hidden.
+在任何应用中按 {0} 打开米洛，即使菜单栏图标被隐藏也可以。	Press {0} to open Milo from any app, even when its menu-bar icon is hidden.
+正在你的屏幕上规划	Planning on your screen
+即时执行。预演，什么都没动。	Ran instantly. Dry run, nothing moved.
+已规划 {0} 步{1}。没有点击任何东西。	Planned {0} steps{1}. Nothing was clicked.
+找到一条结果：Jev Lindqvist。	Found one result: Jev Lindqvist.
+看它在练习应用里搜索。	Watch it search a practice app.
+你说：在通讯录里搜索 Jev。	You said: search the directory for Jev.
+正在点击搜索框	Clicking the search field
+正在输入 Jev	Typing Jev
+正在按 Search	Pressing Search
+完成。你的鼠标指针从未移动。	Done. Your pointer never moved.
+按住	Hold
+在任何应用中说话。	to talk, in any app.
+在任何应用中按住 {0} 即可说话。可在「设置 > 快捷键」中更改。	Hold {0} to talk, in any app. Change it in Settings > Shortcuts.
+同时朗读回复	Also speak replies
+默认关闭。回答始终显示在屏幕上；打开后会同时朗读。	Off by default. Answers are always written on screen; this reads them out loud too.
+打开或关闭朗读回复。无论怎样，回答都会以文字显示在屏幕上。	Turns spoken replies on or off. Answers stay written on screen either way.
+回复语音	Reply voice
+自己的服务	Your server
+苹果自带	Apple built-in
+播放测试回复	Play a test reply
+用所选声音朗读一句示例。无需麦克风。	Speaks one sample line in the chosen voice. No microphone needed.
+由你自己的语音服务生成（127.0.0.1:8179），文字不上公网。	Made by your own voice server (127.0.0.1:8179). The text doesn't go to the internet.
+每条回复的文字都会发送给 OpenAI。	Each reply's text goes to OpenAI.
+在本机朗读。什么都不会离开这里。	Read aloud on this device. Nothing leaves here.
+需要 OpenAI 密钥。在那之前会在本机朗读。	Needs an OpenAI key. Until then it speaks on this Mac.
+语音转文字	Speech to text
+本机语音识别需要大脑使用 Python 3.12 或 3.13。你仍可使用云端，或稍后在「设置 > 语音」中设置。	On-device speech needs Python 3.12 or 3.13 in this brain. You can still use the cloud, or set it up later in Settings > Voice.
+这个大脑不包含本机语音识别。安装包版自带该功能。你仍可使用云端。	On-device speech is not part of this brain. Milo.dmg includes it. You can still use the cloud.
+选择模型后才会下载。也可以先跳过，稍后在「设置 > 语音」中选择。	Nothing downloads until you pick a model. You can continue without one and pick it later in Settings > Voice.
+语音留在本机，连续语音关闭，转写的文字仍会发送给所选模型。	Your voice stays on this Mac, so Live mode stays off. The text of what you say still goes to your model.
+推荐 · {0}	Recommended · {0}
+正在下载 {0}%	Downloading {0}%
+下载	Download
+下载 {0}	Download {0}
+从 Hugging Face 下载一次 {0}，逐个校验文件，之后你的语音就留在本机	Downloads {0} once from Hugging Face, checks every file, then keeps your voice on this Mac
+取消下载	Cancel download
+停止 {0} 的下载。下载到一半的文件不会保留。	Stops the {0} download. Nothing half-downloaded is kept.
+使用中	In use
+{0}：使用中	{0}: in use
+使用 {0}	Use {0}
+已在本机。在本机把语音转成文字。	Already on this Mac. Turns your speech into text here.
+云端	Cloud
+无需下载。你的声音会随请求发送给你已同意的公司。	No download. Your voice goes with your request, to the companies you agreed to.
+云端语音识别：使用中	Cloud speech to text: in use
+使用云端语音识别	Use cloud speech to text
+把你的声音随请求一起发送，而不是留在本机	Sends your voice with your request instead of keeping it on this Mac
+下载进度	Download progress
+注意：官方写明套餐只能用在他们列出的工具里，米洛不在名单上，有被停用套餐的风险。	Note: the provider says the plan may only be used in the tools it lists. Milo is not on that list, so the plan could be suspended.
+已保存到钥匙串	Saved in Keychain
+夜深了	It's late
+早上好	Good morning
+中午好	Good afternoon
+下午好	Good afternoon
+晚上好	Good evening
+，要我做什么？	, what should I do?
+未连接	Not connected
+连接中	Connecting
+无法连接	Not reachable
+就绪	Ready
+其他模型	Other models
+设置	Settings
+停止聆听	Stop listening
+说话	Talk
+说话：按住 {0}	Talk: hold {0}
+交代一件事	Ask Milo to do something
+在任何应用中说话	to talk from any app
+即时：“向下滚动”	Instant: “scroll down”
+即时命令无需模型：	Instant commands need no model: 
+说话快捷键：在任何应用中按住 {0}	Talk shortcut: hold {0}, from any app
+好	OK
+更改	Change
+下载…	Download…
+稍后	Later
+实时	Live
+正在倾听并观看	Listening and watching
+不用按键：说“{0}，打开计算器”	No buttons needed: say "{0}, open the calculator"
+一边看一边操作，同时听你说话	Watches and acts on screen while listening to you
+实时模式	Live mode
+演示模型始终以预演（或指导）模式运行：只规划，不点击。	The Demo model always runs as a dry run (or Guide): it plans and clicks nothing.
+发生了什么	What happened
+回答	Answer
+关闭	Dismiss
+复制	Copy
+插入	Insert
+通过安全检查，在当前模式下把答案输入到你刚才所在的输入框。	Types the answer into the field you were in, through the safety checks, in the current mode.
+复制诊断报告	Copy a report
+现在	Now
+停止	Stop
+停止任务	Stop task
+{0} 秒后	in {0} s
+{0}, {1} 秒	{0}, {1} seconds
+最近	Recent
+查看全部	See all
+还没有。在上面说点什么吧。	Nothing yet. Ask for something above.
+今天 {0} token	{0} tokens today
+看用量	See usage
+历史	History
+退出	Quit
+{0} 分钟	{0} m
+{0} 小时	{0} h
+通用	General
+语音	Voice
+用量	Usage
+安全	Safety
+快捷键	Shortcuts
+隐私	Privacy
+关于	About
+只算这台电脑问模型用掉的，记在本机的 ~/.freefall/usage.json，只有数字，没有说过的话。	Counts only what this computer has used to ask the model. Saved locally in ~/.freefall/usage.json — numbers only, no conversation.
+行为	Behaviour
+输入模式	Input mode
+速度	Speed
+仔细	Careful
+快	Fast
+「仔细」会在每一步后等待屏幕稳定。	Careful waits for the screen to settle after every step.
+你的秘书	Your secretary
+选谁就用谁的模样和声音；声音之后还能在「语音」里单独换。	Whoever you pick gives you their look and voice; you can change just the voice later in "Voice."
+桌面头像	Desktop avatar
+会说话、有表情。点一下打开输入框，按住说话，右键有菜单。拖到屏幕左右边上，闲着时会缩进去半张脸。	Talks and shows expressions. Click to open the input box, hold to talk, right-click for a menu. Drag it to the left or right edge of the screen and it tucks away, showing half its face when idle.
+头像大小	Avatar size
+显示小助手	Show the helper
+空闲时跟随我的光标	Follow my cursor when idle
+在屏幕上标注	Drawing on screen
+允许米洛在我的屏幕上标注	Let Milo draw on my screen
+方框、箭头、编号步骤、备注和文字回答。按 Esc 清除；点击可关闭单个标注。	Boxes, arrows, numbered steps, notes and written answers. Esc clears them; click one to dismiss it.
+让模型看到它的标注	Let the model see its drawings
+开启：标注会出现在截图中，模型可以核对自己画在哪里。隐私模式从不包含标注。	On: the drawings are in the screenshots, so the model can check where it drew. Private mode never includes them.
+指针速度	Pointer speed
+慢	Slow
+正常	Normal
+首次设置	Onboarding
+重新运行首次设置	Run onboarding again
+从头开始运行首次设置。你的设置和同意记录会保留。	Opens the first-run setup from the start. Your settings and consent stay.
+完全放手	Hands-off
+除了花真钱，别的都直接做，不再一个个问你。游戏里的金币、元宝、点券不算花钱	Does everything without asking, except spending real money. In-game coins and gems don't count
+以后都不问你了？	Stop asking from now on?
+打开以后，发消息、删东西、改设置、退出应用，米洛都直接做，用声音说的和别的设备派来的也一样。它听错或看错时，没有人替你拦一下。	When this is on, Milo sends messages, deletes, changes settings and quits apps right away, also for spoken requests and tasks from your other devices. If it mishears or misreads something, nobody stops it for you.
+还会停下来等你的只有花真钱（付款、转账、充值）。随时能在这里关掉，连按两次 Esc 能马上停住它。	Only spending real money (payments, transfers, top-ups) still waits for you. You can turn this off here any time, and pressing Esc twice stops Milo at once.
+确认倒计时	Countdown
+确认等待多久。如果不点「现在」，米洛就不会执行。	How long a confirmation waits. If you don't choose Now, Milo does not do it.
+允许接管模式	Allow Drive mode
+「接管」会使用你真实的鼠标和键盘。连按两次 Esc 停止。	Drive uses your real mouse and keyboard. Press Esc twice to stop.
+连按两次 Esc，始终开启	Esc twice, always on
+指针灵敏度	Pointer tolerance
+ 用于「接管」和「预演」模式。	 Used in Drive and Dry-run.
+大脑	Brain
+自动启动大脑	Start the brain automatically
+当本机的大脑地址没有响应时，米洛会用你的模型和密钥启动一个。	When nothing answers at a local brain URL, Milo starts one with your model and keys.
+服务商和模型	Provider and model
+已连接	Connected
+密钥	Key
+什么会离开你的 Mac	What leaves your Mac
+米洛运行时，你正在用的显示器上的所有窗口都会发送给模型，连同你的声音和你正在用的应用的文字。	Every window on the display you are using streams to the model while Milo runs, plus your voice and the text of the app you are using.
+只发送该应用的窗口，其余全部遮黑；米洛也只在该应用里读取和操作。	Only that app's windows are sent; everything else is blacked out, and Milo reads and acts in that app only.
+请教 {0} 时，会把问题和当时屏幕上的文字发给它，不发画面。	When Milo asks {0}, it sends the question and the text on the screen, not the picture.
+使用人数	Active users
+把我算进今天的使用人数	Count me in today's active users
+用到米洛的那天，向开发者报一次数，只有三样：是 Mac 还是手机、版本号、界面语言。不带任何编号，看不出是谁，也不含你说的话和屏幕内容。	On days you use Milo, sends one daily count with just three fields: Mac or phone, app version, and interface language. No user ID, no identity, and no speech or screen content.
+模型看到什么	What the model sees
+让模型看到米洛	Let the model see Milo
+关闭：小助手、提示条和弹出框不会出现在屏幕录制中。	Off: the assistant bubble, banners, and pop-ups don't appear in screen recordings.
+打开的软件切到最前面	Bring opened apps to the front
+只在看整个屏幕时有效。打开：它打开的软件会切到最前，你和模型都能看到。关闭：后台模式下，软件留在你的窗口后面。鼠标不会移动。	Only works when viewing the full screen. On: apps Milo opens come to the front, visible to both you and the model. Off: in background mode, apps stay behind your window. The mouse won't move.
+权限	Permissions
+按住说话	Push to talk (hold)
+打开指令框	Open the command box
+停止一切	Stop everything
+另一组停止快捷键	Also stop with
+确认 / 取消	Confirm / cancel
+连按两次 Esc 永远可以停止一切，不可更改。macOS 已占用的快捷键（聚焦、截屏、切换应用等）会被拒绝。	Esc twice always stops everything and cannot be changed. Shortcuts macOS already uses (Spotlight, screenshots, app switching and others) are refused.
+恢复为 ⌃Space	Restore ⌃Space
+系统默认	System default
+未连接（系统默认）	Not connected (system default)
+格式	Format
+24 kHz 单声道，40 毫秒一块	24 kHz mono, 40 ms chunks
+按住说话键时麦克风会打开，实时模式开启期间保持打开。所选的麦克风被拔掉后会回退到系统默认。	The microphone opens while you hold the talk keys, and stays open while Live is on. A chosen microphone that is unplugged falls back to the system default.
+语音留在本机	Voice stays on this Mac
+你的语音由本机的 Whisper 服务器转成文字（{0}），绝不发送到云端。请求的文字仍会发给你选的模型。开启期间实时模式会关闭，因为它会把语音发给模型。服务器设置一次即可：见 README 的「Voice that stays on your Mac」一节。	Your speech is turned into text by a Whisper server on this Mac ({0}), never sent to a cloud service. The text of your request still goes to the model you picked. Live mode stays off while this is on, because it streams your voice to its model. Set up the server once: the README section Voice that stays on your Mac.
+{0} 已在下方语音识别中选中。它在使用时实时模式会关闭，即使这个开关是关的。	{0} is picked below, in Speech recognition. Live mode stays off while it is, even with this switch off.
+语言	Language
+你说的语言。会用于语音转文字，并告诉模型如何理解你的请求。适用于米洛启动的大脑。	The language you speak. It goes to speech to text and tells the model how to read your request. Applies to the brain Milo starts.
+朗读回复	Spoken replies
+朗读语音	Read aloud
+自己的语音服务（更自然）	Your own voice server (more natural)
+ChatGPT 会员（不用密钥）	ChatGPT plan (no key)
+OpenAI（云端）	OpenAI (cloud)
+默认	Default
+服务地址	Server address
+采样率	Sample rate
+语速	Rate
+测试	Test
+由你自己的语音服务器生成，文字不上公网。连不上时自动改用苹果自带的声音。说话键或 Esc 立即停止。	Generated by your own speech server — text never goes online. Falls back to Apple's built-in voice if it can't connect. Press the talk key or Esc to stop.
+回复的文字会发给 OpenAI，用你在 Codex 里登录的 ChatGPT 会员来念。第一句要等几秒接通。这是 OpenAI 还在试验的功能，不通时自动改用苹果自带的声音。	The text of each reply goes to OpenAI and is read with the ChatGPT plan you signed in to in Codex. The first line takes a few seconds to connect. OpenAI still marks this feature as experimental; when it does not work, the Mac's own voice reads instead.
+在本机朗读：无需密钥，什么都不会离开你的电脑。说话键或 Esc 立即停止。	Reads aloud on this device: no key needed, nothing leaves your computer. Press the talk key or Esc to stop instantly.
+每条回复的文字都会用你的 OpenAI 密钥发送给 OpenAI，并边生成边播放。说话键或 Esc 立即停止。	Each reply's text goes to OpenAI with your OpenAI key and plays as it streams. The talk keys or Esc stop it at once.
+需要 OpenAI 密钥（设置 > 模型）。在那之前回复会在本机朗读。	Needs an OpenAI key (Settings > Models). Until then replies are spoken on this Mac.
+启动	Startup
+学会的做法	Learned how-tos
+说“{0}，学习模式，我教你发日报”，或点下面的按钮，然后自己做一遍，边做边说，做完说“教完了”。它看着你点了什么、听你说的，写成做法；以后让它做同一件事就照着做。学的时候，画面和你说的话只发给你选的模型，学完就丢；密码框不看。做法保存在本机的 ~/.freefall/lessons.json。	Say "{0}, learning mode, I'll teach you how to send a daily report," or tap the button below, then do it yourself while talking through each step, and say "that's all" when you're done. It watches what you click and listens to what you say, then writes it up as a how-to; next time you hand over the same task, it follows that. While learning, the screen and your words go only to the model you picked and are discarded after; password fields aren't read. How-tos are saved to ~/.freefall/lessons.json on this device.
+还没有教过它。	Nothing taught yet.
+收起	Collapse
+看步骤	View steps
+现在教它一件事	Teach it something now
+记忆	Memory
+记住我最近的任务和偏好（说“记住……”“以后……”就会存成偏好）	Remember my recent tasks and preferences
+只保存在本机的 ~/.freefall/memory.json 中（只有你能读取）。每次请求会把简短摘要发给所选模型，让它结合你的情况规划。除此之外不会离开本机。	Kept only on this Mac in ~/.freefall/memory.json (readable by you alone). A short summary goes to the model you picked with each request, so it plans with your context. Nothing else leaves the Mac.
+还没有保存的记忆。	Nothing remembered yet.
+偏好	Preferences
+任务	Task
+清空记忆	Clear memory
+单个应用的备注	Notes for one app
+只在一个应用里让模型遵循的说明，比如在邮件应用里怎么署名。某个应用的备注只会在该应用是米洛正在操作或位于前台的应用时随请求发送，绝不发给其他应用，也不会关闭确认。	Instructions the model follows in one app only, such as how to sign emails in your mail app. An app's notes are sent only with requests while that app is the one Milo works in or the one in front, never for other apps. They never turn confirmations off.
+大脑配置中已关闭备注（app_notes = false），因此不会发送备注。	Notes are off in the brain's config (app_notes = false), so none are sent.
+移除	Remove
+选择正在运行的应用	Choose a running app
+备注	Note
+单行备注，最多 200 字	One line, up to 200 characters
+删除 {0}?	Delete {0}?
+此应用	This app
+删除所有备注	Remove all notes
+这个应用的所有备注都会被删除，且无法撤销。	Every note for this app is deleted. This cannot be undone.
+版本 {0}。模型随你换。	Version {0}. Swap the model anytime.
+留言给开发者	Write to the developer
+留言	Message
+哪里好用，哪里不好用，还想要什么	What works, what doesn't, what is missing
+联系方式	How to reach you
+想要回复就留一个，微信、邮箱都行，可以不填	Email or anything else, if you want an answer. Optional
+正在发…	Sending…
+出问题了？	Something not working?
+界面语言	Interface language
+跟随系统	Follow system
+重新打开米洛后生效。	Takes effect after you reopen Milo.
+现在重新打开	Reopen now
+改用隐私模式	Use Private mode instead
+共享整个屏幕	Share the whole screen
+在米洛启动前	Before Milo starts
+请按键	Press keys
+无	None
+语音识别	Speech recognition
+语音识别使用	Understand speech with
+（本机）	 (on this Mac)
+本机上的模型	Models on this Mac
+这个大脑不包含本机语音识别。安装包版自带该功能；使用 Python 3.12 或 3.13 的源码安装，请在米洛目录运行：make app	This brain doesn't include on-device speech recognition. The installer build does. For a source install with Python 3.12 or 3.13, run make app in the Milo folder.
+本机语音识别需要 Python 3.12 或 3.13。请安装 Python 3.13，删除米洛目录中的 .venv 文件夹，然后运行：make app	On-device speech recognition needs Python 3.12 or 3.13. Install Python 3.13, delete the .venv folder in the Milo folder, then run make app.
+你的语音会发到云端服务。在下面下载一个模型（来自 Hugging Face），即可在本机转写，无需密钥。	Your voice goes to a cloud service. Download a model below (from Hugging Face) to transcribe on this Mac instead, with no key.
+用于说话键。你的语音留在本机；说出的话转成的文字仍会发送给模型。本机语音模型使用期间，实时模式会保持关闭，因为它会把语音发给模型。	Used for the talk keys. Your voice stays on this Mac; the text of what you say still goes to your model. Live mode stays off while a model here is in use, because it streams your voice to its model.
+检查更新…	Check for Updates…
+正在检查更新…	Checking for Updates…
+下载米洛 {0}…	Download Milo {0}…
+正在下载米洛 {0}… {1}%	Downloading Milo {0}… {1}%
+重启以安装米洛 {0}…	Restart to Install Milo {0}…
+正在安装…	Installing…
+米洛 {0} 可用（当前是 {1}）。	Milo {0} is available (you have {1}).
+米洛 {0} 可用（当前是 {1}）。要下载吗？	Milo {0} is available (you have {1}). Download?
+将从 GitHub 下载 {0}。安装任何东西之前，米洛都会先检查签名。	{0} from GitHub. Milo checks its signature before anything is installed.
+更新说明	Release notes
+米洛 {0} 已下载并校验完毕。米洛会退出并重新打开。	Milo {0} is downloaded and verified. Milo quits and opens again.
+重启并安装更新？	Ready. Restart and install?
+重启	Restart
+macOS 正在从临时副本运行米洛。请把米洛移到「应用程序」文件夹，再打开它，然后再检查一次。	macOS is running Milo from a temporary copy. Move Milo to Applications, open it from there, then check again.
+返回米洛 {0}？	Go back to Milo {0}?
+米洛 {0} 的大脑连续两次没有启动。返回会恢复你之前的版本更新前的版本。	Milo {0}'s brain did not start twice in a row. Going back restores the version you had before the update.
+返回 {0}	Go back to {0}
+保留 {0}	Keep {0}
+米洛无法更新	Milo could not update
+查看发布记录	View releases
+没登录成功，请再点一次。	Sign-in did not work. Please try again.
+MiMo-V2.6-Pro：又准又快	MiMo-V2.6-Pro: accurate and fast
+GLM-5.3-Flash：更省积分	GLM-5.3-Flash: uses fewer credits
+Hy4.1 flash：不扣积分，慢一倍	Hy4.1 flash: no credits, half the speed
+GLM-5.4：适合请教难题	GLM-5.4: good for hard questions
+在弹出的网页里点一下确认；没登录过的用微信扫码。	Confirm on the page that opened; scan with WeChat if you have not signed in before.
+登录好了	Signed in
+登录 WorkBuddy	Sign in to WorkBuddy
+登录过就不用再点	Only needed once
+换个模型	Other models
+打开命令面板	Open command palette
+设置…	Settings…
+显示或收起小气泡	Show or hide the bubble
+退出米洛	Quit Milo
+编辑	Edit
+撤销	Undo
+重做	Redo
+剪切	Cut
+粘贴	Paste
+全选	Select All
+打开输入框	Open the input field
+停下	Stop task
+不教了	Stop teaching
+教它做事	Teach it a task
+实时模式（喊“{0}”）	Live mode (say "{0}")
+换一位秘书	Switch secretary
+换声音	Change voice
+收起桌面头像	Hide the desktop bubble
+{0} 已被其他应用占用，请换一个快捷键。	{0} is already used by another app. Pick another shortcut.
+{0}。按住 {1} 说话。	{0}. Hold {1} to talk.
+米洛{0}。{1}	Milo{0}. {1}
+米洛：按住 {0} 说话。暂不发送任何内容。	Milo: hold {0} to talk. Not sending anything.
+米洛{0}	Milo{0}
+米洛发送什么	What Milo sends
+端口 {0} 被别的程序占着，这次米洛的大脑改用 {1}。	Port {0} is used by another program (not a Milo brain), so Milo's brain listens on {1} this time.
+大脑没启动起来（{0}）：{1}	Could not start the brain ({0}): {1}
+私密模式要先选一个应用；现在什么都没截。	Private mode needs an app to share; not capturing anything
+米洛要有「辅助功能」权限才能遮住密码框，所以打开之前不看屏幕。在「系统设置 > 隐私与安全性 > 辅助功能」里打开。	Milo needs Accessibility access to hide password fields, so no screen is sent until it is allowed in System Settings > Privacy & Security > Accessibility.
+接管模式需要“输入监控”权限	Drive requires Input Monitoring
+大脑没有及时回应，什么都没发给它。	The brain did not answer in time, so nothing was sent to it.
+应答的不是米洛自己的大脑	Another program answered as the brain
+大脑的端口上是别的程序在应答，不是米洛自己启动的大脑，所以什么都没发给它。	Another program is answering on the brain's port and could not prove it is the brain Milo started. Nothing was sent to it.
+请检查“录屏”权限	Check Screen Recording permission
+请选一个要共享的应用	Choose an app to share
+请把共享的那个应用的窗口打开	Show the shared app's window
+截屏失败，请重新连接试试。	Screen capture failed. Try reconnecting.
+请在「系统设置 > 通用 > 登录项」里允许米洛。	Approve Milo in System Settings > General > Login Items.
+要从应用程序里打开米洛才能用。	Available once Milo runs as an app from its bundle.
+没能打开“登录时启动”。	Could not turn on launch at login.
+没能关掉“登录时启动”。	Could not turn off launch at login.
+回车	Return
+空格	Space
+向前删除	Delete
+上一页	Previous page
+下一页	Next page
+密码框	Password field
+（输入框）	(input field)
+（菜单栏）	(menu bar)
+（菜单项）	(menu item)
+安娜	Anna
+艾琳	Erin
+里昂	Leon
+伊森	Ethan
+芙蕾雅	Freya
+克拉拉	Clara
+奥斯卡	Oscar
+菲利克斯	Felix
+温婉周到	Gentle and caring
+干练利落	Sharp and efficient
+沉稳可靠	Calm and reliable
+儒雅细致	Refined and attentive
+明快开朗	Bright and cheerful
+从容优雅	Composed and elegant
+稳重绅士	Steady and gentlemanly
+随和温暖	Easygoing and warm
+在听	Listening
+在想	Thinking
+正在操作	Working
+已暂停	Paused
+出错了	Something went wrong
+做好了	Done
+看屏幕、动手	Sees and acts
+军师	Expert
+声音	Sound
+ 万	K
+ 亿	B
+{0}，读入 {1}，写出 {2}	{0}, read {1}, wrote {2}
+读入	Read
+写出	Wrote
+问了	Asked
+{0} 次	{0} times
+最近 7 天	Last 7 days
+共 {0}	Total {0}
+各个模型	All models
+7 天	7 days
+30 天	30 days
+一年	1 year
+还没有用过。	Not used yet.
+读入 {0} · 写出 {1} · {2} 次	Read {0} · Wrote {1} · {2} times
+平均 {0} 秒出声	speaks after {0} s
+平均 {0} 秒一次	{0} s each on average
+打开「辅助功能」才能看屏幕	Allow Accessibility to share the screen
+光标在密码框里，先不看屏幕	Screen paused: a password field is focused
+看不出光标是不是在密码框里，先不看屏幕。点一下那个应用就继续。	Milo can't check the focused field for a password. Click into the app to continue.
+看不出这个网页有没有密码框，先不看屏幕。点一下网页就继续。	Milo can't check this page for password fields. Click into the page to continue.
+这个网页太长，查不完有没有密码框。点一下要填的地方就继续。	This page is too large to check for password fields. Click into a field to continue.
+读不到这个网页的内容，没法查有没有密码框，先不看屏幕。	Milo can't see this page's content, so it can't check it for password fields.
+沉稳男声	Calm male voice
+低沉磁性男声	Deep male voice
+温暖男声	Warm male voice
+年轻男声	Young male voice
+播音男声	Announcer male voice
+说书大叔	Middle-aged storyteller
+儒雅管家	Refined butler
+清爽女声	Fresh female voice
+温柔女声	Gentle female voice
+Cove（男声）	Cove (male)
+Ember（男声）	Ember (male)
+Arbor（男声）	Arbor (male)
+Spruce（男声）	Spruce (male)
+Breeze（中音）	Breeze (mid)
+Vale（中音）	Vale (mid)
+Juniper（女声）	Juniper (female)
+Sol（女声）	Sol (female)
+Maple（女声）	Maple (female)
+好，换成{0}了，你听听怎么样？	OK, this is {0}. How does it sound?
+、	, 
+我有{0}个男声：{1}。还有女声：{2}。想换就说，换成年轻男声。	I have {0} male voices: {1}. And these female voices: {2}. To switch, just say something like "switch to the young male voice."
+闲着	Idle
+米洛要做：{0}，{1} 秒后	Milo will do: {0}, in {1} sec
+米洛，{0}	Milo, {0}
+现在就做	Now
+米洛的便签：{0}	Milo note: {0}
+复制回答	Copy the answer
+收起（Esc）	Dismiss the answer (Esc)
+米洛的回答	Milo's answer
+擦掉这一笔	Erase this drawing
+擦掉这个窗口上的标记	Erase drawings in this window
+擦掉所有标记	Erase all drawings
+通过 Codex CLI 用你的 ChatGPT 订阅，不用密钥。	Your ChatGPT plan through the Codex CLI. No API key.
+Claude 订阅只能在 Anthropic 自己的应用里用，这里请填 Anthropic 的 API 密钥。	Anthropic lets only its own apps use a Claude plan. Add an Anthropic API key instead.
+通过谷歌官方的 Antigravity 命令行工具用你的 Google AI 会员，不用密钥。整件事由谷歌的助理去想，一步约十秒。	Uses your Google AI plan through Google's own Antigravity CLI, no key needed. Google's agent plans the whole task; a step takes about ten seconds.
+用 ChatGPT	Use ChatGPT
+填 Anthropic 密钥	Add Anthropic key
+用 Google 会员	Use Google plan
+一个密钥用很多模型：openrouter.ai/keys	One key for many models: openrouter.ai/keys
+本地	Local
+用 Ollama 在这台 Mac 上跑，不用密钥	Runs on this Mac with Ollama, no key needed
+用你自己登录过的 Codex CLI，不用密钥	Uses your own Codex CLI (codex login), no API key
+Google 会员	Google plan
+用谷歌自己的 Antigravity 命令行工具（agy），不用密钥	Uses Google's own Antigravity CLI (agy login), no API key
+用你的腾讯 WorkBuddy 积分，不用密钥。装好 WorkBuddy，再在这里登录一次。	Uses your Tencent WorkBuddy credits, no key needed. Install WorkBuddy, then sign in here once.
+WorkBuddy 国际版	WorkBuddy AI
+用你自己登录过的 WorkBuddy AI，不用密钥	Uses the WorkBuddy AI app you signed in to, no key
+豆包等模型，用火山方舟 Agent Plan 的专属密钥：console.volcengine.com/ark	Doubao and other models, with the key of your Volcengine Ark Agent Plan: console.volcengine.com/ark
+千问等模型，用阿里云百炼 Token Plan 的专属密钥（sk-sp- 开头）	Qwen and other models, with the key of your Alibaba Cloud Token Plan (starts with sk-sp-)
+演示	Demo
+先看看效果的演示模型：不用密钥，不联网	A scripted model for a first look: no key, no network
+端口 {0}	port {0}
+大脑的端口	the brain's port
+另一个不是本应用启动的米洛大脑正在使用{0}，因此米洛没有连接到它。退出那个大脑；或者要使用你自己启动的大脑，请在「设置 > 大脑」中关闭「自动启动大脑」。	A Milo brain this app did not start is using {0}, so Milo did not connect to it. Quit that brain, or to use a brain you started yourself, turn off Start the brain automatically in Settings > Brain.
+端口 {0} 及之后的 {1} 个端口正被其他程序占用（不是米洛大脑），所以米洛的大脑无法启动。请退出其中一个（查看是谁：lsof -nP -iTCP:{2} -sTCP:LISTEN），或在「设置 > 大脑」中换一个端口。	Port {0} and the next {1} are used by other programs (not a Milo brain), so Milo's brain could not start. Quit one of them (to see which: lsof -nP -iTCP:{2} -sTCP:LISTEN), or set another port in Settings > Brain.
+米洛启动的大脑没有在运行，所以米洛没有连接。请重试，或者要使用你自己启动的大脑，请在「设置 > 大脑」中关闭「自动启动大脑」。	The brain Milo started is not running, so Milo did not connect. Retry, or to use a brain you started yourself, turn off Start the brain automatically in Settings > Brain.
+正在用已经在 {0} 运行的大脑。	Using the brain already running at {0}.
+它不是米洛启动的，用的是它自己环境里的 {0}，不是你存在米洛里的 {1} 密钥。	 Your {1} key is saved in Milo, but this brain was started outside the app and uses its own environment ({0}).
+（要下载 3.3 GB）	 (a 3.3 GB download)
+用这台 Mac 上的 Ollama，不用密钥，不走云端。装好 Ollama 后，在终端运行一次 ollama pull {0}{1}。米洛不会替你下载。	Ollama on this Mac. No key, no cloud. Install Ollama, then run ollama pull {0} once in Terminal{1}. Milo never downloads it for you.
+自动检测	Detect automatically
+找不到米洛的大脑，请重新安装米洛。	Can't find the Milo brain. Please reinstall Milo.
+米洛内置的大脑已损坏。请重新下载米洛并替换应用。	Milo's built-in brain is damaged. Download Milo again and replace the app.
+大脑的运行环境不完整，请重新安装米洛。	The brain's runtime is incomplete. Please reinstall Milo.
+端口 {0} 被别的程序占着。退出那个程序，或在设置里换一个大脑地址。	Port {0} is taken by another program. Quit it, or change the brain URL in Settings.
+文件夹 ~/.freefall 别的用户也能读。请在终端运行：chmod 700 ~/.freefall	The folder ~/.freefall is shared with other users. Run: chmod 700 ~/.freefall
+大脑需要 Python 3.11 或更新的版本，请重新安装米洛。	The brain needs Python 3.11 or newer. Please reinstall Milo.
+大脑停了：{0}	The brain stopped: {0}
+大脑没启动。日志在 ~/Library/Logs/Freefall/brain.log	The brain did not start. See ~/Library/Logs/Freefall/brain.log
+用你登录过的 Codex CLI 走 ChatGPT 订阅，不用密钥。米洛只是运行它，不读你的登录信息。	Plans with your ChatGPT plan through the Codex CLI you signed in with. No API key; Milo only runs the CLI and never reads your Codex sign-in.
+正在找 Codex CLI	Checking for the Codex CLI
+没找到 Codex CLI。请先安装，再在终端里运行 codex login。	Codex CLI not found. Install it, then run codex login in Terminal.
+找到 Codex CLI，已用 ChatGPT 登录。	Codex CLI found, signed in with ChatGPT.
+Codex 使用的是 API 密钥登录，不是 ChatGPT 订阅。要使用订阅请点「使用 ChatGPT 登录」。	Codex is signed in with an API key, not a ChatGPT plan. Sign in with ChatGPT to use the plan.
+找到 Codex CLI，但尚未登录。要使用订阅请点「使用 ChatGPT 登录」。	Codex CLI found but not signed in. Sign in with ChatGPT to use the plan.
+找到 Codex CLI，看不出登录了没有。	Codex CLI found; could not tell if it is signed in.
+登录超过 3 分钟，已停止。重试。	Sign-in took longer than 3 minutes, so it stopped. Try again.
+Codex 仍在使用 API 密钥登录。请在页面上点「使用 ChatGPT 登录」。	Codex is still signed in with an API key. Pick "Sign in with ChatGPT" on the page.
+Codex 无法完成登录（退出码 {0}）。重试。	Codex could not finish signing in (exit {0}). Try again.
+Codex 没有报告 ChatGPT 登录成功。重试。	Codex did not report a ChatGPT sign-in. Try again.
+Pick another in 「设置 > 快捷键 > 打开指令框」	Pick another in Settings > Shortcuts > Open the command box.
+未连接，使用系统默认	Not connected, using the system default
+太久了，我先停下	Took too long, so I stopped
+卡在同一步，我先停下	Stuck on the same step, so I stopped
+步数用完了，还没做完	Ran out of steps before finishing
+做了，但没能确认做成	Done, but I could not confirm it
+这条命令没有执行	That command did not run
+另一个助手正在操作	Another agent is acting
+建不了操作锁	Cannot create the acting lock
+刚才没听清	I could not hear that
+屏幕截图停了	Screen capture stopped
+没做成	That did not work
+请在「设置 > 模型」里重新填密钥。	Re-enter the key in Settings > Models.
+等一分钟再试，或换一个模型。	Wait a minute or pick another model.
+请重试，或选择更快的模型。	Try again, or pick a faster model.
+检查一下网络或代理，再试一次。	Check your connection or proxy, then try again.
+模型不认这个密钥	The model refused the key
+模型正忙，或额度用完了	The model is busy or out of quota
+模型太久没回话	The model took too long
+连不上模型	Could not reach the model
+一分钟后再试	Try again in a minute
+和大脑断开了，正在重连	Lost the brain. Reconnecting
+米洛和大脑断开了	Milo lost its connection to the brain
+，正在自己重连（第 {0} 次，共 {1} 次）。连上之前什么都不会执行。	. It is reconnecting by itself (try {0} of {1}). Nothing runs until it is back.
+又连上了	Back online
+米洛又连上大脑了。断开时正在做的事已经停下，要继续请再说一遍。	Milo is connected to the brain again. A task that was running when the connection dropped was stopped; ask again to run it.
+连不上大脑	Can't reach the brain
+试了 {0} 次都没连上大脑	Milo could not reach the brain after {0} tries
+。看看「设置 > 模型 > 大脑」，或者再说一遍让它重试。	. Check Settings > Brain, or ask again to try once more.
+实时模式要把你的声音传给它的模型。	 Live streams your voice to its model.
+用着 {0}：实时模式已关闭	{0} is picked: Live is off
+要使用实时模式，请在「设置 > 语音」中把语音识别改为云端，并关闭「语音留在本机」。	To use Live, in Settings > Voice choose Cloud for Speech recognition and turn off Voice stays on this Mac.
+要使用实时模式，请在「设置 > 语音 > 语音识别」中选择云端，而不是 {0}。	To use Live, choose Cloud instead of {0} in Settings > Voice > Speech recognition.
+语音留在本机：实时模式已关闭	Voice stays on this Mac: Live is off
+要使用实时模式，请在「设置 > 语音」中关闭「语音留在本机」。	To use Live, turn off Voice stays on this Mac in Settings > Voice.
+大脑把语音留在本机：实时模式已关闭	The brain keeps voice local: Live is off
+要用实时模式，启动大脑时用云端 --stt，或在 ~/.config/freefall/config.toml 里设 stt。如果刚改过「设置 > 语音」，过一会儿再试。	To use Live, start the brain with a cloud --stt, or set stt in ~/.config/freefall/config.toml. If you just changed Settings > Voice, try again in a moment.
+这件事会动到重要的东西。允许后，后面的步骤大多不再问。	This job touches important things. After you allow it, most later steps no longer ask.
+要输入“{0}”。	It wants to type “{0}”.
+要打开“{0}”。	It wants to open “{0}”.
+要按删除键，选中的东西会被删掉。	It wants to press Delete: what is selected will be deleted.
+要点“{0}”。	It wants to click “{0}”.
+要按 {0}。	It wants to press {0}.
+要点一下屏幕。	It wants to click on the screen.
+原来写的文字会全部没了。	Everything written there now will be gone.
+在“{0}”里。	In “{0}”.
+按回车可能会把内容发出去。	Return may send it.
+辅助功能	Accessibility
+这个版本的 macOS 把「辅助功能」改叫 {0}。可以只选允许米洛操作的应用，不必全部放开。	On this macOS, Accessibility for apps like Milo is called {0}. You can choose only the apps Milo may control (Ask First or At Any Time) instead of Bypass System Protections.
+米洛诊断报告（不含密钥、你说的话和屏幕内容）	Milo report (no keys, no request text, no screen content)
+屏幕录制：预检 {0}，已看到画面 {1}	Screen Recording: preflight {0}, frames seen {1}
+米洛运行时只在这台 Mac 上读取你的屏幕、你的声音和你正在使用的应用的文字。	Milo reads your screen, your voice and the text of the app you are using on this Mac only, while it is running.
+米洛运行时会把你的屏幕和你正在使用的应用的文字发送给 {0}。你的声音留在这台 Mac 上。	Milo sends your screen and the text of the app you are using to {0}, while it is running. Your voice stays on this Mac.
+米洛运行时会把你的屏幕、你的声音和你正在使用的应用的文字发送给 {0}。	Milo sends your screen, your voice and the text of the app you are using to {0}, while it is running.
+; 你的声音留在这台 Mac 上	; your voice stays on this Mac
+如果语音设置无法把「按住说话」转成文字，就由 Apple 的本机语音识别完成，不会为此发送任何内容。	If your speech setting cannot turn a push to talk into text, Apple's speech recognition does it on this Mac. Nothing is sent for that.
+单个应用的备注留在本机：你选的模型在这里运行。	Notes for one app stay on this Mac: the model you picked runs here.
+当某个应用是米洛正在操作或位于前台的应用时，单个应用的备注会随请求发给 {0}。	Notes for one app go to {0} with requests while that app is the one Milo works in or the one in front.
+记忆已开启：你的请求还会附带最近任务和说过的偏好的简短列表，只保存在本机的 ~/.freefall 中。	Memory is on: your requests also carry a short list of your recent tasks and stated preferences, kept only on this Mac in ~/.freefall.
+记忆已开启：你最近的任务和说过的偏好保存在本机的 ~/.freefall 中。	Memory is on: your recent tasks and stated preferences stay on this Mac in ~/.freefall.
+你上次同意之后新增的：{0}。	New since you last agreed: {0}.
+隐私模式只发送你选定的那一个应用的窗口。	Private mode sends only the windows of one app you pick.
+隐私：未选择应用	Private: no app picked
+留在这台 Mac 上	Stays on this Mac
+你要求时共享给 {0}	Shared with {0} when you ask
+屏幕	Screen
+你的屏幕、语音和应用文字都留在这台 Mac 上	Your screen, voice and app text stay on this Mac
+正在把你的屏幕和应用文字发送给 {0}{1}	Sending your screen and app text to {0}{1}
+你要求时共享给 {0}：你的屏幕和应用文字{1}	Shared with {0} when you ask: your screen and app text{1}
+正在把你的屏幕、声音和应用文字发送给 {0}	Sending your screen, voice and app text to {0}
+你要求时共享给 {0}：你的屏幕、声音和应用文字	Shared with {0} when you ask: your screen, voice and app text
+隐私模式：在设置中选择要共享的应用	Private mode: pick an app to share in Settings
+隐私：只有 {0}，且留在这台 Mac 上	Private: only {0}, and it stays on this Mac
+隐私：只把 {0} 发送给 {1}{2}	Private: sending only {0} to {1}{2}
+隐私：只有 {0}，你要求时共享给 {1}{2}	Private: {0} only, shared with {1} when you ask{2}
+标出	Highlighted
+圈出	Circled
+画了一条线	Drew a line
+画了一个箭头	Drew an arrow
+画了一笔	Drew
+标记了	Marked
+显示了第 {0} 步	Showed step {0}
+写了标签	Labelled
+显示了一条提示	Showed a note
+擦掉了一笔	Erased a drawing
+回答了	Answered
+工具	Tools
+系统设置 > 隐私与安全性	System Settings > Privacy & Security
+已经开着的话，先用「-」移除米洛，再用「+」加回来。	If it's already on, remove Milo with "-", then add it back with "+".
+给米洛打开「屏幕录制」	Allow Screen Recording for Milo
+米洛看不到屏幕。打开「{0} > 屏幕与系统音频录制」，把米洛打开，然后退出再打开米洛。	Milo cannot see the screen: Screen Recording is off for Milo. Open {0} > Screen & System Audio Recording, turn on Milo (not your terminal), then quit and reopen Milo. If it is already on, remove Milo with - and add this copy with +.
+系统设置里明明开着？那多半是换过版本，旧的授权不算数了。在「{0}」里用「-」移除米洛，再用「+」加回来，然后退出再打开米洛。	It's on in System Settings? Then the app was probably updated and the old permission no longer counts. In "{0}", remove Milo with "-", add it back with "+", then quit and reopen Milo.
+给米洛打开「{0}」	Turn on "{0}" for Milo
+米洛没法读取和操作别的应用，所以不看屏幕，也不点不打字。打开「{0} > {1}」，把米洛打开。	Milo can't read or control other apps, so it can't see your screen or click and type. Open "{0} > {1}" and turn Milo on.
+给米洛打开「麦克风」	Allow the microphone for Milo
+米洛听不见你说话。打开「{0} > 麦克风」，把米洛打开；也可以直接打字。	Milo cannot hear you: the microphone is off for Milo. Open {0} > Microphone and turn on Milo, or type your request instead.
+这台 Mac 不让用麦克风	The microphone is blocked here
+米洛听不见你说话：这台 Mac 的描述文件或屏幕使用时间不让用麦克风。请直接打字。	Milo cannot hear you: the microphone is restricted on this Mac (by a profile or Screen Time). Type your request instead.
+密钥验证成功，已保存至钥匙串。	Key checked and saved in the Keychain.
+密钥已保存，服务商提示调用受限或额度不足。	Key accepted and saved, but the company says it is over its limit or out of credit.
+密钥被拒绝，请核对地域和密钥。	The company refused this key. Check it and paste it again.
+暂时无法验证，可检查网络后重试或直接保存。	Could not check the key (no connection?). Save it anyway, or try again.
+已保存，尚未验证密钥。	Saved in the Keychain, not verified: your custom base URL could not confirm the key.
+这是演示模型。它是个脚本演示：会展示计划和将要操作的位置，但从不会点击或输入。选一个真正的模型来干活。	This is the Demo model. It is a scripted demo: it shows a plan and where it would act, but it never clicks or types. Pick a real model to get work done.
+{0} 要先填密钥才能用。	{0} needs a key before it can work.
+你在 Codex CLI 里登录过 ChatGPT，米洛可以直接用那个订阅，不用密钥。	 You are signed in to ChatGPT in the Codex CLI, so Milo can use that plan with no API key.
+改用 {0}	Use {0}
+你的 {0} 密钥已经存好了。	 Your {0} key is already saved.
+选一个真正的模型	Pick a real model
+请在「设置 > 模型」里粘贴，或换一个模型。	 Paste it in Settings > Models, or pick another model.
+这台 Mac（oMLX）	This Mac (oMLX)
+这台 Mac（Ollama）	This Mac (Ollama)
+这台 Mac（LM Studio）	This Mac (LM Studio)
+看不了屏幕，不能用	Can't see the screen, so it can't be used
+由服务自己加载	Loaded by the service
+正在加载	Loading
+在内存里	In memory
+内存放不下	Doesn't fit in memory
+没加载	Not loaded
+这处服务要密钥，现在还不支持	This service needs a key, which isn't supported yet
+引擎里没有这个模型	This model isn't in the engine
+引擎正忙，等一会儿再试	The engine is busy — try again in a moment
+引擎报错 {0}	Engine error {0}
+{0}：还没有跑过评测，用它平常的默认值。	{0}: not measured yet in the planner benchmark, so its usual default is used.
+会发送什么	What is sent
+练一下	Practice
+语音模型没装上。	The speech model could not be installed.
+语音模型没删掉。	The speech model could not be removed.
+灵敏	Sensitive
+标准	Standard
+辅助	Assistive
+鼠标稍微一动，任务就停。	The smallest pointer move stops a task.
+鼠标移动一小段，任务就停。	A short pointer move stops a task.
+给手柄、头控等辅助指针用：轻微漂移不算，有意移动仍会停下任务。	For gamepad, head and other assistive pointers: drift is ignored, a deliberate move still stops a task.
+收到了，谢谢你。明天可以再写一条。	It arrived, thank you. You can write again tomorrow.
+今天已经写过了，明天再来。	You already wrote today. Please come back tomorrow.
+没发出去。检查一下网络，再点一次“发送”。	It was not sent. Check your connection and press Send again.
+直接送到开发者的服务器，一起带上的只有设备种类、版本号和界面语言。每天一条，最多 500 字。别写密码和病情。	Goes straight to the developer's server, with only the kind of device, the version and the language. One a day, up to 500 characters. Please leave out passwords and health details.
+ 和 	 and 
+访达搜索	Finder search
+表情与符号	Emoji & Symbols
+切换应用	the app switcher
+切换窗口	switching windows
+退出登录	Log Out
+锁定屏幕	Lock Screen
+强制退出	Force Quit
+关闭窗口	Close Window
+隐藏	Hide
+隐藏其他	Hide Others
+最小化	Minimize
+各个应用的设置	Settings in every app
+全屏	Full Screen
+打印	Print
+新建	New
+查找	Find
+新标签页	New Tab
+截屏	Screenshot
+帮助	Help
+调度中心	Mission Control
+应用程序窗口	App Exposé
+切换桌面	switching Spaces
+选择上一个输入法（装了多个输入法才有）	Select the previous input source (only with more than one keyboard input source)
+选择下一个输入法（装了多个输入法才有）	Select the next input source (only with more than one keyboard input source)
+Esc 留给“停止”用：连按两下 Esc 总能停下一切。	Esc is kept for stopping: Esc twice always stops everything.
+“说话”和“停止”不能用同一个快捷键。	Talk and stop need different shortcuts.
+请加上 ⌃、⌥ 或 ⌘，免得平时打字误触。	Add ⌃, ⌥ or ⌘ so normal typing never triggers it.
+{0} 是 macOS 自己在用的：{1}。	{0} is used by macOS for {1}.
+{0} 已经是米洛的另一个快捷键了，换一组吧。	{0} is already a Milo shortcut. Each one needs its own keys.
+下载已停止。重试。	The download stopped. Try again.
+米洛无法读取更新检查的响应。请稍后重试。	Milo could not read the update check's answer. Try again later.
+更新检查未完成。请稍后重试。	The update check did not finish. Try again later.
+下载未完成。请稍后重试。	The download did not finish. Try again later.
+此版本未经公证。米洛改为检查了已签名的更新清单和下载文件的 SHA-256。重启后，macOS 会请你重新允许「屏幕录制」、「辅助功能」和「麦克风」。	This build is not notarized. Milo checked the signed update manifest and the download's SHA-256 instead. After the restart, macOS will ask you to allow Screen Recording, Accessibility and Microphone again.
+未能把新版本复制到米洛旁边：{0}	Could not copy the new version next to Milo: {0}
+密钥不对，到设置里重新填一下。	Wrong key — go to Settings and enter it again.
+这个地址下没有找到模型服务，检查一下地址。	No model service found at this address. Check the address.
+模型服务没开或者正忙，过一会儿再试。	The model server is off or busy. Try again in a moment.
+服务器说：{0}	Server says: {0}
+服务器没有正常回答（{0}）。	The server didn't respond properly ({0}).
+手机没有连上网。	The phone isn't connected to the internet.
+等太久了，服务器没有回答。	Timed out — the server didn't respond.
+连不上你的服务器，看看它开着没有。	Can't reach your server. Check that it's running.
+{0}没有说是哪件活。	{0} didn't say which task.
+用户在手机上点了“不允许”：{0}。{1}停下了，没有做。	You tapped "Don't allow" on the phone: {0}. {1} stopped and didn't do it.
+{0}做了 15 分钟还没完，已经停下。	{0} ran for 15 minutes and still wasn't done, so it was stopped.
+那台电脑上的派活服务没开。	The relay service on that computer is not running.
+派活服务没有回答。	The task service didn't respond.
+没有麦克风权限。到系统设置里给米洛打开麦克风。	No microphone permission. Turn on the mic for Milo in system settings.
+麦克风打不开，可能别的程序正在用。	The microphone won't open. Another app may be using it.
+听到了，但是听写服务没有回答。	I heard you, but the dictation service didn't respond.
+等你点头	Waiting for your go-ahead
+听到了	Heard you
+{0}正在做	{0} is working
+正在做	Working
+没办成	Didn't work
+在说	Speaking
+还没连上服务器	Not connected to the server yet
+随时可以开始	Ready whenever you are
+一张照片	A photo
+已停下	Stopped
+还没有连上你的 AI 服务器，到设置里填地址和密钥。	Not connected to your AI server yet. Go to Settings and enter the address and key.
+模型这次什么都没说，再问一遍试试。	The model didn't say anything this time. Try asking again.
+（现在没连上）	(not connected right now)
+看看这张图。	Take a look at this image.
+做完	Done
+记住用户说的一件关于自己的事，一句短话。	Remember one thing the user said about themselves, in a short sentence.
+忘掉一件记住的事。	Forget something you remembered.
+记住的事前面方括号里的数	The number in the brackets before the remembered thing
+到点在这台 iPhone 上提醒用户。	Reminds the user on this iPhone when it's time.
+yyyy-MM-dd HH:mm，24 小时制	yyyy-MM-dd HH:mm, 24-hour format
+在这台 iPhone 上打开一个链接：https 网址、tel: 电话、maps: 地图、别的 App 的链接。	Opens a link on this iPhone: an https URL, tel: for calls, maps: for maps, or a link to another app.
+把一整件事交给用户自己另一台设备上的米洛去做。它看得见、点得动那台设备的屏幕，危险的步骤会先问用户，做完回来报告。没指定哪台就用{0}。	Hand a whole task over to Milo on another of the user's devices. It can see and tap that device's screen, asks the user before risky steps, and reports back when done. If no device is specified, use {0}.
+用户要做的整件事，单独看也看得懂，不带设备名	The whole task, understandable on its own, without a device name
+ERROR: 要说清哪台设备、做什么	ERROR: Say which device and what to do
+{0}做完了：{1}	{0} is done: {1}
+ERROR: {0}没做成：{1}	ERROR: {0} couldn't do it: {1}
+记住了：{0}	Remembered: {0}
+记住了	Remembered
+ERROR: 没有这一条	ERROR: No such item
+忘掉了：{0}	Forgot: {0}
+忘掉了	Forgotten
+ERROR: 时间不对或者已经过了	ERROR: Bad time or already passed
+ERROR: 用户没有允许通知，提醒不了	ERROR: Notifications aren't allowed, can't remind
+米洛提醒你	Milo's reminder
+{0} 提醒你：{1}	{0}'s reminder: {1}
+定好了	Set
+ERROR: 链接不对	ERROR: Invalid link
+打开了	Opened
+ERROR: 这台手机上没有能打开它的 App	ERROR: No app on this phone can open it
+ERROR: 没有这个工具	ERROR: No such tool
+{0}要做这一步，要你点一下：{1}	{0} needs you to tap for this step: {1}
+这台服务器不会念话。	This server can't read aloud.
+浅色	Light
+深色	Dark
+儒雅男声	Elegant male voice
+低沉男声	Deep male voice
+清亮女声	Bright female voice
+温暖女声	Warm female voice
+讲故事	Storytelling
+聊天记录	Chat history
+搜说过的话	Search messages
+还没有聊过。	No chats yet.
+没有找到。	No results.
+删掉	Delete
+{0}，{1}。点一下开始说话	{0}, {1}. Tap to start talking
+新对话	New chat
+{0}。点一下开始说话	{0}. Tap to start talking
+先到右上角的设置里连上你的 AI 服务器	First, connect your AI server in Settings at the top right
+派给别的设备	Hand over to another device
+让{0}	Let {0}
+在线	Online
+没连上	Not connected
+派给{0}，{1}	Hand over to {0}, {1}
+去掉这张照片	Remove this photo
+加照片	Add photo
+在听…	Listening…
+说完了	Done talking
+说话转文字	Speech to text
+开始说话	Start talking
+{0}要做这一步	{0} needs to do this step
+不允许	Don't allow
+每一位都能改成你喜欢的名字，留空就用原名。	You can give each of them a name you like. Leave it empty for the original name.
+连接你的 AI	Connect your AI
+https://你的服务器/ai/v1/	https://your-server/ai/v1/
+只存在这台手机的钥匙串里	Stored only in this phone's keychain
+正在连…	Connecting…
+保存并试一下	Save and test
+嗓音	Voice
+试听	Preview
+你好，我是{0}，今天想先做哪一件？	Hi, I'm {0}. What would you like to do first today?
+打字时也念回答	Read replies aloud when you type too
+面对面说话时总会念	Always read aloud when talking face to face
+外观	Appearance
+记住的事	Things Milo remembers
+还没有。跟它说“记住，我……”就会记下来。	Nothing yet. Say "Remember that I…" and it'll be saved.
+忘掉这条	Forget this
+不打开也能叫它	Call Milo without opening the app
+在“快捷指令”里能找到“和米洛说话”“交代米洛一件事”，可以放到操作按钮或锁屏上，也可以对 Siri 说。	Find "Talk to Milo" and "Hand a task to Milo" in Shortcuts. You can add them to the Action Button or Lock Screen, or just ask Siri.
+地址要以 https:// 开头。	The address must start with https://.
+连上了：{0}	Connected: {0}
+，能派活给{0}	, you can hand over a task to {0}
+你发的照片	Photos you sent
+再试一次	Try again
+念出来	Read it aloud
+用了 {0} 个 token，读入 {1}，写出 {2}	{0} tokens used · {1} in, {2} out
+点一下看结果	Tap to see the result
+做完了	Done
+停了	Stopped
+只算这台手机问模型用掉的。派给电脑做的活，在那台电脑上看。	Only counts what this phone used when asking the model. Tasks handed over to your computer show up on that computer.
+秘书	Secretary
+说吧，我听着	Go ahead, I'm listening
+改成打字	Switch to typing
+打断它	Interrupt it
+结束	End
+系统	System
+未选	None
+未开	Off
+选择或加载{0}	Choose or load {0}
+语音模型	Voice model
+去「模型 › 语音」选择与加载	Choose & load in Model › Voice
+操作模型	Action model
+军师模型	Expert model
+难题、拆步骤	Hard tasks
+开口念话	Speaks aloud
+连不上 {0}。看看语音服务开着没有。	Can't reach {0}. Check whether the speech server is running.
+加载失败：{0}	Load failed: {0}
+本地{0}	Local{0}
+本机默认	Local default
+ChatGPT 语音	ChatGPT Voice
+仅显示文字	Text only
+休眠待命	Idle / asleep
+本地 · {0}	Local · {0}
+ChatGPT 会员	ChatGPT plan
+本机系统	On-device
+OpenAI 云端	OpenAI Cloud
+操作模型（看屏幕、动手）	Action model (sees & clicks)
+模型来源	Model source
+本地 / 自建	Local / Self-hosted
+会员订阅	Subscription
+云端 API	Cloud API
+操作服务	Action server
+名字，比如：4090 显卡机	Name, e.g. 4090 GPU box
+支持 Seppia、oMLX、Ollama、LM Studio 等。外部机器请用 https 或转到本机端口。	Works with Seppia, oMLX, Ollama, LM Studio, etc. Use https or an SSH tunnel for remote machines.
+当前模型名	Active model
+订阅方式	Plan
+大脑连接与高级选项	Brain connection & advanced
+大脑地址	Brain URL
+当本机大脑地址没有响应时，用你选的操作模型和密钥自动启动。	Starts a local brain automatically with your chosen action model and key when this URL does not answer.
+现在用的军师	Current expert
+军师模型（难题、拆步骤）	Expert model (hard tasks & planning)
+启用军师模型	Enable expert model
+平时由操作模型干活；遇到难题、拆长任务或卡住时才请教军师。只发文字，不发屏幕画面。	The action model handles routine steps; the expert is consulted only when stuck or splitting complex tasks. Text only, no screenshots.
+军师来源	Expert source
+云端服务商	Cloud provider
+军师服务	Expert server
+名字，比如：M3 Ultra DeepSeek	Name, e.g. M3 Ultra DeepSeek
+支持纯文本大模型（如 DeepSeek），无需视觉能力。支持本机端口或 https 地址。	Supports text-only models (such as DeepSeek); vision is not required. Local ports or https only.
+加载并设为军师	Load & set as expert
+设为军师	Set as expert
+正在看军师服务上有哪些模型…	Checking models on the expert server…
+军师模型名	Expert model name
+军师服务商	Expert provider
+现在用的语音	Current voice
+语音模型（开口念话）	Voice model (speaks aloud)
+打开后米洛会边显示文字边开口回复；语音模型独立选择与加载，不影响操作和军师。	Speaks replies aloud while showing text. Chosen and loaded independently from Action and Expert models.
+语音来源	Voice source
+语音服务	Voice server
+名字，比如：ZONOS3 语音机	Name, e.g. ZONOS3 voice box
+兼容 OpenAI /v1/audio/speech，支持 SSE 流式念话与 token 统计。仅允许本机或 https。	OpenAI /v1/audio/speech compatible; supports SSE streaming and token counts. Localhost or https only.
+预热加载	Load model
+正在检查语音服务状态…	Checking speech server status…
+模型名与采样率	Model & sample rate
+音色	Voice
+由你自己的语音服务器生成，文字不上公网。休眠时首次出声可先点「预热加载」，连不上时自动退回苹果自带声音。	Generated by your own speech server, never sent online. Click Load model to wake an idle server; falls back to the Mac voice if unreachable.
+通过你登录过的 Codex CLI 走 ChatGPT 会员语音，不用密钥，连不上时自动退回苹果自带声音。	Uses your signed-in Codex CLI ChatGPT voice without an API key; falls back to the Mac voice if unreachable.
+在本机朗读：无需密钥，什么都不会离开你的电脑。	Speaks on this Mac: no key needed, nothing leaves your computer.
+用你的 OpenAI 密钥在云端边生成边播放。	Streams cloud audio using your OpenAI API key.
+需要保存 OPENAI_API_KEY（见下方「全部 API 密钥」）。	Requires OPENAI_API_KEY (see All API keys below).
+接上以后，有合适的工具它会直接用，不用去屏幕上点。会改东西的工具先问你一声。	Once connected, Milo uses matching tools directly instead of clicking. Tools that modify data ask first.
+全部 API 密钥	All API keys
+密钥保存在系统钥匙串中，仅在启动本机大脑时作为环境变量传入，不写入日志也不上传。	Stored in macOS Keychain and passed only as environment variables to the local brain; never logged or uploaded.
+已保存	Saved
+粘贴密钥（{0}）	Paste key ({0})
+模型选择与加载	Models & loading
+本机语音（19129）	Local voice (19129)
+本机语音（8179）	Local voice (8179)
+本机军师（18180）	Local expert (18180)
+闲 {0} 秒自动释放	unloads after {0}s idle
+已就绪	Ready
+\n- 现在是在说话，不是打字：每次一两句，口语，不用列表、表格和符号。	\n- This is speech, not text: one or two sentences each time, conversational, no lists, tables, or symbols.
+\n用户的设备：	\nThe user's devices:
+\n记住的事：\n	\nRemembered things:\n
+按键	Keys
+本地服务	Local
+系统语音	System
+语音模型设置	Voice model
+请先停下当前任务，米洛将重启以安装更新。	Stop the current task first. Milo restarts to install the update.
+会复制应用与 macOS 版本、模式、模型名、各项权限状态、是否已保存密钥、最近一次任务状态及大脑日志报错行，方便提 GitHub issue。不含密钥、你说的话和屏幕内容。	Copies the app and macOS versions, mode, model name, which permissions are on, whether a key is saved, the last task's state, and error lines from the brain logs, for a GitHub issue. No keys, no request text and nothing seen on screen.
+纯开源免费（个人及年营收 100 万美元以下团队）；年营收超 100 万美元需商业授权（通过下方留言或 GitHub 联系获取授权邮箱协商）。上游 Freefall 保留 MIT 许可。	100% open source and free for individuals and entities up to $1M annual revenue; commercial license required above $1M (contact via note box below or GitHub for licensing email). Upstream Freefall remains MIT.
+纯开源 · 纯免费 · 谨防非正版木马病毒	Open Source · Free · Beware Unofficial Copies
+米洛纯开源、纯免费，能看屏幕并操作电脑。切勿下载任何非正版或第三方修改版，极易遭遇木马病毒、恶意插件与窃密风险！请仅从唯一官方渠道 github.com/xijie-su/milo/releases 下载并在安装前核对 SHA-256 校验值。	Milo is 100% open source and free, and can see and click your screen. Never download unofficial or third-party builds — they carry severe risks of trojans, viruses, and malicious plugins! Download only from github.com/xijie-su/milo/releases and verify the SHA-256 hash.
+许可协议：个人及年营收 100 万美元以下团队免费开源；年营收超过 100 万美元的商业机构须通过邮件协商商业授权（在「设置 › 关于 › 留言给开发者」或 GitHub 联系获取授权邮箱）。	License: Free and open source for individuals and entities up to USD $1M annual revenue. Entities over USD $1M require a commercial license negotiated via email (reach out via Settings › About › Write to the developer, or GitHub).
+正版安全与开源协议确认	Official Source & License Agreement
+米洛纯开源、纯免费，切勿下载非正版以免遭遇木马病毒或恶意插件。个人及年营收 100 万美元以下团队免费开源；年营收超 100 万美元需通过邮件协商商业授权（应用内「关于 › 留言」或 GitHub 获取邮箱）。	Milo is 100% open source and free — never install unofficial copies (risk of trojans/malware). Free for personal use and entities up to $1M annual revenue; commercial license required above $1M via email (contact via About › Write to the developer or GitHub).
+我已确认米洛来自官方正版渠道，并同意上述许可协议	I confirm Milo is from the official source and agree to the license terms
+同意开源与商业许可协议	Agree to open-source and commercial license terms
+勾选确认官方正版渠道，并同意个人与年营收 100 万美元以下免费开源、超过 100 万美元需商业授权条款。	Confirm the official source and agree to personal/under-$1M free open-source terms and commercial licensing above $1M.
