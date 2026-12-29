@@ -240,8 +240,18 @@ final class AppState: ObservableObject {
         let name = GivenName.tidy(typed)
         givenNames[secretary.rawValue] = name.isEmpty || name == secretary.born ? nil : name
     }
+    /// 喊一次名字之后接着听多少秒，是不是只听刚才喊的那个人。
+    @Published var ears: EarsFile {
+        didSet {
+            guard ears != oldValue else { return }
+            defaults.set(ears.stay, forKey: "earsStay")
+            defaults.set(ears.same_voice, forKey: "earsSameVoice")
+            try? ears.save(in: memory.directory)
+        }
+    }
     /// 大脑每句话都看一眼这个文件，不用重开。
     func tellName() {
+        try? ears.save(in: memory.directory)
         try? NameFile(directory: memory.directory).save(secretary.name)
         if live, voiceStaysLocal { liveDetail = handsFreeHint }
     }
@@ -360,6 +370,46 @@ final class AppState: ObservableObject {
         overlay.model.say(r.reply)
         session?.stopSpeaking()
         playTestReply(r.reply)
+    }
+
+    /// 唱歌用谁的嗓子：设置里指定的；“跟着人物”就是正在说话的那个声音，会员和系统的声音按人物男女挑。空的是模型自己的歌手。
+    var songVoice: String {
+        let chosen = helpers.load().singing?.voice ?? ""
+        if chosen == Helpers.Singing.original { return "" }
+        if !chosen.isEmpty { return chosen }
+        guard voiceEngine == .local else { return secretary.voice }
+        return voiceName.isEmpty ? SpeechSettings.localVoices[0].id : voiceName
+    }
+
+    func sing(_ song: SongEvent) {
+        guard let at = helpers.load().singing?.url else { return }
+        let voice = songVoice
+        Task { @MainActor in
+            SongPlayer.shared.tell = { [weak self] in self?.overlay.model.say($0) }
+            guard song.cover != nil else { return SongPlayer.shared.sing(song, voice: voice, at: at) }
+            SongPlayer.shared.cover(song, voice: voice.isEmpty ? self.secretary.voice : voice, at: at)
+        }
+    }
+
+    /// 画图、做视频：大脑让做的，和“创作”页上点的，都走这里。
+    func create(_ w: WorkEvent, from: String? = nil) {
+        let at = helpers.load().studio?.url ?? Helpers.Studio.usual
+        Task { @MainActor in
+            Studio.shared.tell = { [weak self] in self?.overlay.model.say($0) }
+            if Studio.shared.accounts.isEmpty { await Studio.shared.refresh(at, needed: false) }     // 没打开过创作页
+            await Studio.shared.make(w, from: from, at: at, by: self.studioMaker(w.what))
+        }
+    }
+
+    /// 图片、视频各由谁来做。
+    /// 没选过的，用第一家能用的。
+    @MainActor func studioMaker(_ kind: String) -> StudioMaker {
+        defaults.string(forKey: "studioMaker." + kind).flatMap(StudioMaker.init)
+            ?? StudioMaker.allCases.first { (Shots.studio ?? Studio.shared).ready($0, for: kind) } ?? .workbuddy
+    }
+    func setStudioMaker(_ m: StudioMaker, for kind: String) {
+        objectWillChange.send()
+        defaults.set(m.rawValue, forKey: "studioMaker." + kind)
     }
 
     func playTestReply(_ text: String? = nil) {
@@ -596,6 +646,7 @@ final class AppState: ObservableObject {
         speed = d.object(forKey: "speed") as? Double ?? 0.5
         secretary = Secretary.saved(d)
         givenNames = GivenName.all(d)
+        ears = EarsFile(stay: d.object(forKey: "earsStay") as? Int ?? EarsFile.usual, sameVoice: d.object(forKey: "earsSameVoice") as? Bool ?? true)
         showPet = d.object(forKey: "showPet") as? Bool ?? true
         petFace = d.object(forKey: "petFace") as? Double ?? DesktopPet.sizes[1].face
         letModelSeeFreefall = d.bool(forKey: "seeFreefall")
@@ -1118,10 +1169,12 @@ final class AppState: ObservableObject {
         }
         s.events.liveState = { [weak self, weak s] l in
             guard let self, let s, self.session === s else { return }
-            self.liveDetail = l.error ?? (l.provider == LiveProviders.onDevice ? self.handsFreeHint : nil) ?? l.provider.map { L("\($0.split(separator: ":").last ?? "") · \(Int((l.fps ?? 1).rounded())) 帧/秒") }
+            self.liveDetail = l.error ?? (l.provider == LiveProviders.onDevice ? (l.attentive == true ? L("在听：接着说就行，不用再喊名字") : self.handsFreeHint) : nil) ?? l.provider.map { L("\($0.split(separator: ":").last ?? "") · \(Int((l.fps ?? 1).rounded())) 帧/秒") }
             if !l.on && self.live { self.endLive(notify: false) }
         }
         s.events.voiceRequest = { [weak self] text in self?.changeVoice(asked: text) }
+        s.events.song = { [weak self] song in self?.sing(song) }
+        s.events.work = { [weak self] w in self?.create(w) }
         s.events.learning = { [weak self] now in self?.learning = now }
         s.events.say = { [weak self] text in
             self?.demoSaid = text
@@ -1296,6 +1349,7 @@ final class AppState: ObservableObject {
     }
 
     func stop() {
+        Task { @MainActor in SongPlayer.shared.cancel() }
         pendingText.removeAll()  // a request still waiting for the brain is dropped too
         session?.userStop()
         cancelFirstLook(L("在完成前停止了。"))
@@ -1626,6 +1680,18 @@ final class AppState: ObservableObject {
     /// 难题问谁、外接的工具（本机定制）。
     var helpers: HelperFile { HelperFile(directory: memory.directory) }
     var lessons: LessonFile { LessonFile(directory: memory.directory) }
+    var longMemory: LongMemoryFile { LongMemoryFile(directory: memory.directory) }
+    var automations: AutomationFile { AutomationFile(directory: memory.directory) }
+    /// 长记忆的开关：大脑每次开工前读。
+    var longMemoryOn: Bool {
+        get { helpers.load().long_memory == true }
+        set {
+            var h = helpers.load()
+            h.long_memory = newValue ? true : nil
+            try? helpers.save(h)
+            objectWillChange.send()
+        }
+    }
     /// 大脑记的 token 账（src/freefall/usage.py）。
     var tokens: TokenBook { Shots.tokens ?? TokenBook.read(memory.directory.appendingPathComponent("usage.json")) }
 
@@ -1637,6 +1703,7 @@ final class AppState: ObservableObject {
 
     func clearMemory() {
         try? memory.clear()
+        try? longMemory.clear()
         sendMemory()
         objectWillChange.send()
     }

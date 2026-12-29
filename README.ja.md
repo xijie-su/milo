@@ -27,7 +27,7 @@
 |  | できること | 必要なもの |
 |---|---|---|
 | **Android** | スマホの操作、フローティング Milo、音声、学習モード | Android 11 以降。root も ADB も不要 |
-| **Mac** | バックグラウンドまたは一緒に Mac を操作、音声、学習モード | macOS 14 以降、Apple シリコン |
+| **Mac** | バックグラウンドまたは一緒に Mac を操作、音声、学習モード、自動タスク、長期記憶、歌 | macOS 14 以降、Apple シリコン |
 | **Windows**（プレビュー） | 見ている前で PC を操作、フローティング Milo、音声。学習モードとデバイス間の依頼はまだありません | Windows 10 バージョン 2004 以降、64 ビット |
 | **iPhone** | チャット、音声、他のデバイスへの依頼。Apple はアプリが他のアプリを操作することを認めていません | iOS 18 以降、Xcode で自分でビルド |
 
@@ -69,7 +69,7 @@ Milo と Freefall は `~/.freefall` フォルダを共用します。1 台の Ma
 ## ドキュメント
 
 - [はじめに](docs/getting-started.md) · [AI をつなぐ](docs/connect-ai.md) · [ほかのものとつなぐ](docs/integrate.md) (英語)
-- [しくみ](docs/how-it-works.md) · [よくある質問](docs/faq.md) · [参加する](CONTRIBUTING.md) · [セキュリティ](SECURITY.md) · [変更点](CHANGELOG.md)
+- [しくみ](docs/how-it-works.md) · [よくある質問](docs/faq.md) · [参加する](CONTRIBUTING.md) · [セキュリティ](SECURITY.md) · [変更点](CHANGELOG.md) · [修正した不具合](docs/fixed-bugs.md)
 
 ## 協力・ご相談
 

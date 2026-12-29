@@ -1,0 +1,2 @@
+# A model, not text: a checkout on Windows must not change its line ends.
+*.onnx binary

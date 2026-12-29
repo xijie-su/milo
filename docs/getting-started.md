@@ -63,6 +63,11 @@ Say which app and what result you want. It is quicker and misses less.
 Turn on live mode and say "Milo", or the name of the assistant you picked, then what you want. You can rename it. It does not
 answer when you don't say the name.
 
+Once you have called it, it listens for another 30 seconds after each answer, so just keep talking; say "never mind" to finish. It
+only follows the person who called and ignores others nearby. Voices are compared on your own device and never saved. You can make it
+60 or 120 seconds, or go back to saying the name every time: **Settings › Voice › Live mode** on the Mac, **Settings › Voice** on
+Android. Milo for Windows cannot tell voices apart yet.
+
 ## Teach it a job
 
 Turn on learning mode, do the job yourself, talk while you do it if you can, and say you are finished. Milo writes a how-to and

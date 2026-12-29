@@ -146,6 +146,58 @@ if not, it waits for the whole sentence. A plain `http` address must be this com
 Each assistant has a voice: Anna `gentle`, Erin `bright`, Leon `calm`, Ethan `butler`, Freya `bright`, Clara `gentle`, Oscar `deep`, Felix `warm`.
 Your server must know these names, or pick another voice in Milo.
 
+## Singing (optional)
+
+Say “sing me a song”: the model that sees the screen writes the words, a singing server makes the music, and the song is sung in the assistant's own voice while the 3D head moves its lips. On the Mac, turn it on in **Settings › Model › Singing**.
+
+We use [ACE-Step 1.5 XL Turbo](https://github.com/ace-step/ACE-Step-1.5) for the music, BS-RoFormer to separate voice and backing, and Seed-VC to change the voice, on an M4 Max with 128 GB. They stay loaded and take about 32 GB. A song of 8 lines (52 seconds) takes about 20 seconds to make, plus 30 to 40 seconds to change the voice.
+
+- The turbo version of ACE-Step needs `shift` set to 3. With the default of 1 the words are blurred.
+- Give each line about 6 seconds. At 4 seconds, speech recognition makes out half of the words; at 6, more than 80%.
+- Do not use automatic pitch shifting when changing the voice: it goes out of tune. When the two voices are far apart, move the voice and the backing together.
+
+The singing server is not part of this repository. Any server with these addresses works:
+
+| Address | What it does |
+|---|---|
+| `GET /health` | `{"ok": true, "worker_loaded": true, "available_voices": ["calm"]}` |
+| `GET /v1/models` | The models it has |
+| `POST /v1/songs` | Takes `{"lyrics", "style", "seconds", "language", "voice"}`, returns `{"id", "stage"}` |
+| `POST /v1/covers?voice=calm` | The body is an audio file; its singer is changed to this voice |
+| `POST /v1/covers?voice=calm&live=1` | Optional, to sing along: an empty body, then the song in pieces as it is heard, `POST /v1/songs/<id>/more` (raw 44.1 kHz stereo 16-bit samples), the last one with `?end=1` |
+| `GET /v1/songs/<id>` | `stage`: `waiting`, `composing`, `splitting`, `singing`, `done`, `failed` |
+| `DELETE /v1/songs/<id>` | Optional: the user gave this one up, stop making it |
+| `GET /v1/cache` | Optional: `{"count", "bytes", "days"}`, what is kept; `POST /v1/cache?days=30` sets how long covers stay, `DELETE /v1/cache` clears them |
+| `GET /v1/songs/<id>/audio?track=mix` | The song; `track=vocal` is the voice alone, 24 kHz mono, for the lips |
+| `POST /v1/load`, `POST /v1/unload` | Load into memory, unload |
+
+It can also cover an existing song: say its name, or give it what is playing or a file. Words and tune stay, only the voice becomes the assistant's.
+Covers of other people's songs are for your own listening. Get permission before publishing one.
+
+## Pictures and videos (optional)
+
+On the Mac: **Settings › Create**, or turn on the switch there and just say “draw a…”, “change the last one to…” or “make a video of…”. You choose who makes them, separately for pictures and videos:
+
+| Made by | Pictures | Videos | Cost |
+|---|---|---|---|
+| WorkBuddy plan (Chinese version, experimental) | About 25 s, 2048 × 2048, gets Chinese lettering right | MiniMax H3 Highspeed, 5 s at 768p with sound, about 40 s | About 2 credits a picture, 73 for a 5 s video |
+| ChatGPT plan (with Codex installed and signed in) | About 60 s, the finest | None | Your plan's usage |
+| Google plan (with the Antigravity command line installed and signed in) | About 50 s, can be full at busy times | Only on Google's own page: Milo copies your words and opens it | Your plan's usage |
+| Your own machine | About 40 s | 5 s at 896 × 512 with sound, about 3.5 minutes | Free |
+
+Measured once or twice each on 28 December 2026. With a plan, Milo runs that company's own command line and allows it only to make the picture or video; it never reads or stores your sign-in. Finished work is saved in Pictures/米洛.
+
+Our own machine is an M3 Ultra: Qwen-Image-2.1 Turbo for pictures ([mflux](https://github.com/mflux-community/mflux), 8 steps) and the 4-step version of MiniMax H3 for videos ([pi-H3-MLX](https://github.com/vanch007/pi-H3-MLX)).
+The H3 license leaves out the EU, the UK, South Korea and the US: read it first. The server is not part of this repository. Any server with these addresses works:
+
+| Address | What it does |
+|---|---|
+| `GET /health` | `{"ok": true, "can": ["image", "video"]}` |
+| `POST /v1/works` | Takes `{"kind": "image", "prompt", "shape": "square", "large", "seconds", "title", "pictures": [base64], "from": "id"}`, returns `{"id", "stage"}`. `shape` can also be `wide` or `tall`; with `pictures` or `from` it edits a picture or brings it to life |
+| `GET /v1/works`, `GET /v1/works/<id>` | `stage`: `waiting`, `making`, `done`, `failed`; `progress` from 0 to 1 |
+| `GET /v1/works/<id>/file`, `/thumb` | The finished PNG or MP4, a small picture |
+| `DELETE /v1/works/<id>` | Drop it |
+
 ## Where the tokens went
 
 **Settings › Usage.** On the Mac the three models are counted apart: tokens read and written, requests, and the average time. The phone counts the first two, not the voice.

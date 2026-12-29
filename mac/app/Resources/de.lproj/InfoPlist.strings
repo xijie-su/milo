@@ -5,3 +5,4 @@
 "NSSpeechRecognitionUsageDescription" = "Ist die gewählte Spracherkennung nicht verfügbar, wird die dieses Macs verwendet; deine Stimme verlässt den Mac nicht.";
 "NSAppleEventsUsageDescription" = "Wenn Milo in einer App etwas tun soll, steuert es sie hiermit.";
 "NSAccessibilityUsageDescription" = "Damit klickt und tippt Milo für dich. Sobald du Maus oder Tastatur berührst, hält es an.";
+"NSAudioCaptureUsageDescription" = "Wenn Milo das laufende Lied nachsingen soll, hört es dieses Lied und singt mit. Sonst hört es nichts mit.";

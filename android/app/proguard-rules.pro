@@ -20,3 +20,6 @@
 -dontwarn com.google.auto.value.**
 -dontwarn java.lang.reflect.AnnotatedParameterizedType
 -dontwarn java.lang.reflect.AnnotatedType
+
+# Called from its native code.
+-keep class ai.onnxruntime.** { *; }

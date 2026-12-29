@@ -40,7 +40,7 @@ def test_it_does_not_answer_the_wake_word_over_the_user():
         ears = LocalEars(s, pause_s=0.01)
         ears.speaking.set()  # the request already goes on
         await ears.hear(tone(0.5))
-        assert s.log == [] and ears.awake_until > 0
+        assert s.log == [] and ears.left > 0
         ears.speaking.clear()
         await ears.hear(tone(0.5))
         assert s.log == ["say"]

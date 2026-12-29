@@ -218,9 +218,11 @@ public final class VoicePlayer {
     private var turn = 0
     /// 交给它的声音什么时候放完；桌面头像按这个对口型。
     private var heardUntil = Date.distantPast
+    private var tie: VolumeTie?
 
     public init(sampleRate: Double = 24_000) {
         format = AVAudioFormat(commonFormat: .pcmFormatFloat32, sampleRate: sampleRate, channels: 1, interleaved: false)!
+        tie = VolumeTie { [node] in node.volume = $0 }
     }
 
     public func play(_ pcm: Data) {
@@ -236,6 +238,7 @@ public final class VoicePlayer {
             if !started {
                 engine.attach(node)
                 engine.connect(node, to: engine.mainMixerNode, format: format)
+                node.volume = OwnVolume.gain
                 started = true
             }
             if !engine.isRunning {  // resting, or headphones in or out stopped it

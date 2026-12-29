@@ -1,16 +1,18 @@
 import FreefallClient
 import FreefallCore
 import SwiftUI
+import UniformTypeIdentifiers
 
-/// 设置 › 模型 里的三类模型：操作（看屏幕动手）、军师（难题拆步）、语音（开口念话）。
+/// 设置 › 模型 里的四类模型：操作（看屏幕动手）、军师（难题拆步）、语音（开口念话）、唱歌。
 enum ModelRoleTab: String, CaseIterable, Identifiable {
-    case hands, expert, voice
+    case hands, expert, voice, singing
     var id: String { rawValue }
     var title: String {
         switch self {
         case .hands: return L("操作模型")
         case .expert: return L("军师模型")
         case .voice: return L("语音模型")
+        case .singing: return L("唱歌模型")
         }
     }
     var subtitle: String {
@@ -18,6 +20,7 @@ enum ModelRoleTab: String, CaseIterable, Identifiable {
         case .hands: return L("看屏幕、动手")
         case .expert: return L("难题、拆步骤")
         case .voice: return L("开口念话")
+        case .singing: return L("作曲、翻唱")
         }
     }
     var icon: String {
@@ -25,6 +28,7 @@ enum ModelRoleTab: String, CaseIterable, Identifiable {
         case .hands: return "cursorarrow.click.2"
         case .expert: return "lightbulb.fill"
         case .voice: return "waveform"
+        case .singing: return "music.note"
         }
     }
     var tint: Color {
@@ -32,6 +36,7 @@ enum ModelRoleTab: String, CaseIterable, Identifiable {
         case .hands: return P.canopy
         case .expert: return Color.dynamic(0xA6741E, 0xE6B55C)
         case .voice: return Color.dynamic(0x2F6B9E, 0x73B2E8)
+        case .singing: return Color.dynamic(0x9A4B6B, 0xE394B4)
         }
     }
 }
@@ -124,6 +129,31 @@ enum ModelRoleTab: String, CaseIterable, Identifiable {
         }
     }
 
+    /// 让服务把模型装进内存（唱歌服务的 POST /v1/load）。
+    func load(at base: String) async {
+        guard working == nil else { return }
+        error = nil
+        working = ("load", Date())
+        defer { working = nil }
+        do {
+            let r = try await send("POST", Self.apiBase(of: base) + "/load", nil, 180)
+            if r.status != 200 { error = L("加载失败：\(ModelLibrary.failure(status: r.status, body: r.body))") }
+        } catch { self.error = L("加载失败：\(error.localizedDescription)") }
+        await refresh(base)
+    }
+
+    /// 唱歌服务攒下的歌（GET /v1/cache）。旧的服务没有这一项，就不显示。
+    struct Kept: Decodable, Equatable { var count: Int, bytes: Int64, days: Double }
+    @Published var kept: Kept?
+
+    /// 看一眼（GET）、改留几天（POST ?days=）、现在清掉翻唱（DELETE）。
+    func cache(_ method: String = "GET", _ query: String = "", at base: String) async {
+        guard let r = try? await send(method, Self.apiBase(of: base) + "/cache" + query, nil, 20) else { return kept = nil }
+        if r.status == 200 { kept = try? JSONDecoder().decode(Kept.self, from: r.body) } else if method == "GET" { kept = nil } else {
+            error = ModelLibrary.failure(status: r.status, body: r.body)
+        }
+    }
+
     /// 立刻卸载语音模型释放内存（如 ZONOS3-Small 的 POST /v1/unload）。
     func unload(at base: String) async {
         guard working == nil else { return }
@@ -145,13 +175,15 @@ enum ModelRoleTab: String, CaseIterable, Identifiable {
     }
 }
 
-/// 重新设计的「设置 › 模型」页面：操作、军师、语音三个模型各自独立选择与加载。
+/// 重新设计的「设置 › 模型」页面：操作、军师、语音、唱歌四类模型各自独立选择与加载。
 struct ThreeModelsView: View {
     @ObservedObject var state: AppState
     @ViewState var tab: ModelRoleTab = .hands
     @StateObject private var handsLib = ModelLibraryModel()
     @StateObject private var expertLib = ModelLibraryModel()
     @StateObject private var voiceLib = VoiceLibraryModel()
+    @StateObject private var singLib = VoiceLibraryModel()
+    @ObservedObject private var songs = SongPlayer.shared
 
     // 操作模型本地状态
     @ViewState var handsSource: HandsSource = .local
@@ -184,6 +216,9 @@ struct ThreeModelsView: View {
     @ViewState var voiceNewURL = ""
     @ViewState var voiceFound: [ModelLibrary.Place] = []
 
+    // 唱歌
+    @ViewState var singPlace = Helpers.Singing.usual
+
     // MCP 外接工具 & 全部密钥
     @ViewState var addingTool = false
     @ViewState var newToolName = ""
@@ -210,6 +245,7 @@ struct ThreeModelsView: View {
             case .hands: handsSections
             case .expert: expertSections
             case .voice: voiceSections
+            case .singing: singingSections
             }
             toolsSection
             allKeysSection
@@ -240,6 +276,7 @@ struct ThreeModelsView: View {
                 roleCard(.hands, model: handsSummaryModel, detail: handsSummaryDetail, ok: state.status == .connected)
                 roleCard(.expert, model: expertSummaryModel, detail: expertSummaryDetail, ok: expertOn && !expertSummaryModel.isEmpty)
                 roleCard(.voice, model: voiceSummaryModel, detail: voiceSummaryDetail, ok: state.voiceOn)
+                roleCard(.singing, model: singSummaryModel, detail: singSummaryDetail, ok: helpers.singing != nil && singLib.status?.ok == true)
             }
             .padding(.vertical, 2)
         }
@@ -251,19 +288,20 @@ struct ThreeModelsView: View {
         let active = tab == role
         return Button { withAnimation(.easeInOut(duration: 0.16)) { tab = role } } label: {
             VStack(alignment: .leading, spacing: 6) {
-                HStack(spacing: 6) {
+                HStack {
                     Image(systemName: role.icon)
                         .font(.system(size: 13, weight: .semibold))
                         .foregroundStyle(active ? .white : role.tint)
                         .frame(width: 24, height: 24)
                         .background(Circle().fill(active ? role.tint : role.tint.opacity(0.14)))
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(role.title).font(.system(size: 13.5, weight: .bold)).foregroundStyle(P.ink).lineLimit(1).minimumScaleFactor(0.8)
-                        Text(role.subtitle).font(.system(size: 11)).foregroundStyle(P.ink2).lineLimit(1).minimumScaleFactor(0.8)
-                    }
                     Spacer(minLength: 0)
                     Circle().fill(ok ? P.landed : P.ink3.opacity(0.45)).frame(width: 7, height: 7)
                 }
+                VStack(alignment: .leading, spacing: 1) {
+                    Text(role.title).font(.system(size: 13.5, weight: .bold)).foregroundStyle(P.ink)
+                    Text(role.subtitle).font(.system(size: 11)).foregroundStyle(P.ink2)
+                }
+                .lineLimit(1).minimumScaleFactor(0.7)
                 Text(model)
                     .font(T.mono.weight(.semibold))
                     .foregroundStyle(P.ink)
@@ -273,11 +311,11 @@ struct ThreeModelsView: View {
                 Text(detail)
                     .font(.system(size: 11.5))
                     .foregroundStyle(active ? role.tint : P.ink2)
-                    .lineLimit(1)
+                    .lineLimit(1).minimumScaleFactor(0.8)
                     .truncationMode(.tail)
             }
             .padding(12)
-            .frame(maxWidth: .infinity, alignment: .leading)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
             .background(
                 RoundedRectangle(cornerRadius: 14, style: .continuous)
                     .fill(active ? role.tint.opacity(0.09) : Color(nsColor: .controlBackgroundColor))
@@ -653,6 +691,12 @@ struct ThreeModelsView: View {
                 }
             }
 
+            VStack(alignment: .leading, spacing: 4) {
+                Text(L("音量"))
+                VolumeRow()
+                Text(L("只管米洛说话、唱歌和试听，不动电脑的总音量。")).font(T.callout).foregroundStyle(P.ink2)
+            }
+
             if state.voiceOn {
                 Picker(L("语音来源"), selection: $state.voiceEngine) {
                     Text(L("本地服务")).tag(SpeechSettings.Engine.local)
@@ -780,6 +824,148 @@ struct ThreeModelsView: View {
                     .font(T.callout).foregroundStyle(P.ink2)
             }
         }
+    }
+
+    // MARK: - 4. 唱歌面板（作曲、翻唱）
+
+    var singSummaryModel: String {
+        guard helpers.singing != nil else { return L("未开启") }
+        return singLib.status?.models.first ?? L("连不上")
+    }
+    var singSummaryDetail: String {
+        guard let s = singLib.status else { return L("本地服务") }
+        return s.loaded ? L("在内存里") : L("休眠待命")
+    }
+
+    func saveSinging(_ s: Helpers.Singing?) {
+        helpers.singing = s
+        writeHelpers()
+    }
+
+    /// 服务上有的嗓子才列出来；没连上就全列。
+    var singVoices: [(id: String, name: String)] {
+        let has = Set(singLib.status?.voices ?? [])
+        return SpeechSettings.localVoices.filter { has.isEmpty || has.contains($0.id) }
+    }
+
+    @ViewBuilder var singingSections: some View {
+        Section(header: FormHeader(L("唱歌模型（作曲、翻唱）")).task { await singLib.cache(at: singPlace) }) {
+            Toggle(isOn: Binding(get: { helpers.singing != nil }, set: { on in saveSinging(on ? .init(url: singPlace) : nil) })) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(L("让它会唱歌"))
+                    Text(L("打开后说“唱首歌给我听”就行：它写词，唱歌服务作曲，再换成它自己的嗓子唱出来。")).font(T.callout).foregroundStyle(P.ink2)
+                }
+            }
+            HStack {
+                Text(L("唱歌服务"))
+                TextField("", text: $singPlace, prompt: Text(verbatim: Helpers.Singing.usual)).font(T.mono).labelsHidden()
+                    .multilineTextAlignment(.trailing).accessibilityLabel(L("唱歌服务"))
+                    .onSubmit {
+                        guard let u = ModelLibrary.address(singPlace) else { return }
+                        singPlace = VoiceLibraryModel.apiBase(of: u)
+                        if var s = helpers.singing { s.url = singPlace; saveSinging(s) }
+                        Task { await singLib.refresh(singPlace) }
+                    }
+                Button { Task { await singLib.refresh(singPlace) } } label: { Image(systemName: "arrow.clockwise") }
+                    .help(L("重新看一遍")).accessibilityLabel(L("刷新"))
+            }
+            if let s = singLib.status {
+                HStack(spacing: 10) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(s.models.joined(separator: " + ")).font(T.mono).lineLimit(1).truncationMode(.middle)
+                        Text(ModelLibrary.voiceLine(s)).font(T.callout).foregroundStyle(P.ink2)
+                    }
+                    Spacer()
+                    if let w = singLib.working {
+                        ProgressView().controlSize(.small)
+                        seconds(since: w.since)
+                    } else if s.loaded {
+                        Button(L("卸载")) { Task { await singLib.unload(at: singPlace) } }
+                    } else {
+                        Button(L("加载")) { Task { await singLib.load(at: singPlace) } }
+                    }
+                }
+            }
+            if let e = singLib.error { Text(e).font(T.callout).foregroundStyle(.red).textSelection(.enabled) }
+            if helpers.singing != nil {
+                Picker(L("谁来唱"), selection: Binding(get: { helpers.singing?.voice ?? "" }, set: { v in
+                    guard var s = helpers.singing else { return }
+                    s.voice = v.isEmpty ? nil : v
+                    saveSinging(s)
+                })) {
+                    Text(L("跟着人物")).tag("")
+                    ForEach(singVoices, id: \.id) { Text($0.name).tag($0.id) }
+                    Text(L("模型自己的歌手")).tag(Helpers.Singing.original)
+                }
+                LabeledContent(L("试一试")) {
+                    HStack {
+                        songNow
+                        Button(L("唱一段")) { state.sing(Self.trySong) }.disabled(singing)
+                        Button(L("翻唱一首…")) { pickSong() }.disabled(singing)
+                    }
+                }
+                if case .failed(let why) = songs.state { Text(why).font(T.callout).foregroundStyle(.red).textSelection(.enabled) }
+            }
+            if let kept = singLib.kept {
+                LabeledContent(L("留着的歌")) {
+                    HStack {
+                        Text(L("\(kept.count) 首，\(kept.bytes.formatted(.byteCount(style: .file)))")).foregroundStyle(P.ink2)
+                        Button(L("现在清掉翻唱")) { Task { await singLib.cache("DELETE", at: singPlace) } }.disabled(singing || kept.count == 0)
+                    }
+                }
+                Picker(L("翻唱多久没听就自动删"), selection: Binding(get: { Int(kept.days) }, set: { d in Task { await singLib.cache("POST", "?days=\(d)", at: singPlace) } })) {
+                    ForEach(Array(Set([7, 30, 90, 365, Int(kept.days)])).sorted(), id: \.self) { Text(L("\($0) 天")).tag($0) }
+                }
+                Text(L("它自己写的歌不按天数删，只在攒得太多时从最久没听的删起。")).font(T.callout).foregroundStyle(P.ink2)
+            }
+            if helpersSaveFailed { Text(L("没存上，请再试一次。")).font(T.callout).foregroundStyle(.red) }
+            Text(L("歌词和歌只送到你填的这台机器，不上公网。翻唱别人的歌只适合自己听，公开发布要先拿到授权。"))
+                .font(T.callout).foregroundStyle(P.ink2)
+        }
+    }
+
+    var singing: Bool { if case .making = songs.state { return true } else { return false } }
+
+    @ViewBuilder var songNow: some View {
+        switch songs.state {
+        case .making(_, let stage, let since):
+            ProgressView().controlSize(.small)
+            Text(SongPlayer.words(stage)).font(T.caption).foregroundStyle(P.ink2)
+            seconds(since: since)
+            Button(L("不要了")) { songs.cancel() }
+        case .playing(let title):
+            Text(L("正在唱《\(title)》")).font(T.caption).foregroundStyle(P.ink2).lineLimit(1)
+            Button(L("停")) { songs.hush() }
+        case .idle, .failed:
+            if songs.last != nil { Button(L("再听一遍")) { songs.again() } }
+        }
+    }
+
+    func seconds(since: Date) -> some View {
+        TimelineView(.periodic(from: since, by: 1)) { t in
+            Text(L("\(max(0, Int(t.date.timeIntervalSince(since)))) 秒")).font(T.caption).foregroundStyle(P.ink2).monospacedDigit()
+        }
+    }
+
+    static let trySong = SongEvent(title: "慢慢走", lyrics: """
+        [Verse]
+        清晨的窗台落了一层光
+        你把昨夜的梦轻轻放
+        [Chorus]
+        慢慢走 慢慢走
+        风会替你开路口
+        慢慢走 慢慢走
+        灯火还在等你回头
+        """, style: "warm mandarin pop ballad, clear lead vocal, piano, acoustic guitar, 80 bpm", seconds: 40, language: "zh")
+
+    /// 选一个声音文件翻唱。文件只在你点了“打开”之后才读。
+    func pickSong() {
+        let p = NSOpenPanel()
+        p.allowedContentTypes = [.audio]
+        p.allowsMultipleSelection = false
+        p.prompt = L("翻唱")
+        guard p.runModal() == .OK, let u = p.url else { return }
+        state.sing(SongEvent(title: u.deletingPathExtension().lastPathComponent, lyrics: "", style: "", seconds: 0, language: "", cover: u.path))
     }
 
     // MARK: - 外接工具（MCP）& 全部密钥
@@ -965,6 +1151,7 @@ struct ThreeModelsView: View {
         } else {
             expertOn = false
         }
+        if let s = helpers.singing { singPlace = s.url }
         if expertPlace.isEmpty {
             expertPlace = helpers.expert?.url ?? expertPlacesList.first?.url ?? ModelLibrary.expertEngines[0].url
         }
@@ -1021,9 +1208,12 @@ struct ThreeModelsView: View {
 
     func discoverAll() async {
         let hp = handsPlace, ep = expertPlace, vp = voicePlace
-        if !hp.isEmpty { await handsLib.refresh(hp) }
-        if !ep.isEmpty { await expertLib.refresh(ep) }
-        if !vp.isEmpty { await voiceLib.refresh(vp) }
+        // 四处一起看，一处连不上不耽误别处。
+        async let h: Void = hp.isEmpty ? () : handsLib.refresh(hp)
+        async let e: Void = ep.isEmpty ? () : expertLib.refresh(ep)
+        async let v: Void = vp.isEmpty ? () : voiceLib.refresh(vp)
+        async let s: Void = singLib.refresh(singPlace)
+        _ = await (h, e, v, s)
 
         // 顺手探测本机常见引擎端口
         for p in ModelLibrary.localEngines where !handsPlaces.contains(where: { $0.url == p.url }) {

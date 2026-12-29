@@ -8,26 +8,16 @@ the text of a lesson only when the request sounds like it, or once the task reac
 
 from __future__ import annotations
 
-import json
-import os
 import re
-import tempfile
 import time
 import uuid
 from collections.abc import Iterable
-from contextlib import contextmanager
 from dataclasses import asdict, dataclass
-from pathlib import Path
 
 from .app_notes import app_key
+from .jsonfile import JsonFile
 from .words import code
 
-try:
-    import fcntl
-except ImportError:  # Windows
-    fcntl = None
-
-FILE_NAME = "lessons.json"
 MAX_TEXT = 1_800
 MAX_LESSONS = 100
 WHOLE = 2  # lessons shown in full to one task
@@ -209,50 +199,29 @@ def note(lessons: list[Lesson], where: str = "") -> str | None:
     return head + "".join(f"\n\n{x.text}" for x in lessons)
 
 
-class LessonStore:
-    def __init__(self, path: str | Path):
-        self.path = Path(path).expanduser()
-
-    @classmethod
-    def in_data_dir(cls, data_dir: str | Path) -> LessonStore:
-        return cls(Path(data_dir).expanduser() / FILE_NAME)
+class LessonStore(JsonFile):
+    NAME = "lessons.json"
 
     def all(self) -> list[Lesson]:
         """Never raises: a missing or broken file means nothing was taught."""
         try:
-            raw = json.loads(self.path.read_text(encoding="utf-8"))["lessons"]
-            found = [Lesson(str(x["text"])[:MAX_TEXT], str(x["id"]), float(x["at"])) for x in raw]
-        except (OSError, ValueError, KeyError, TypeError):
+            found = [Lesson(str(x["text"])[:MAX_TEXT], str(x["id"]), float(x["at"])) for x in self.read()["lessons"]]
+        except (ValueError, KeyError, TypeError):
             return []
         return [x for x in found if x.text.strip()][:MAX_LESSONS]
 
     def keep(self, text: str, old: Lesson | None = None) -> Lesson:
         """Adds a lesson in the place of `old`, or of the one with the same name."""
-        with self._locked():
+        with self.locked():
             lessons = self.all()
             gone = {x.id for x in lessons if title(x.text) == title(text) or (old and x.id == old.id)}
             new = Lesson(text, uuid.uuid4().hex[:8], time.time())
-            self._write([new, *(x for x in lessons if x.id not in gone)][:MAX_LESSONS])
+            self._put([new, *(x for x in lessons if x.id not in gone)][:MAX_LESSONS])
         return new
 
-    @contextmanager
-    def _locked(self):
-        """One writer at a time: the app deletes lessons from the same file (LessonFile.swift)."""
-        self.path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-        fd = os.open(self.path.with_name(self.path.name + ".lock"), os.O_CREAT | os.O_RDWR, 0o600)
-        try:
-            if fcntl is not None:
-                fcntl.flock(fd, fcntl.LOCK_EX)
-            yield
-        finally:
-            os.close(fd)
+    def drop(self, id: str) -> None:
+        with self.locked():
+            self._put([x for x in self.all() if x.id != id])
 
-    def _write(self, lessons: list[Lesson]) -> None:
-        fd, tmp = tempfile.mkstemp(dir=self.path.parent, prefix=self.path.name + ".", suffix=".tmp")
-        try:
-            with os.fdopen(fd, "w", encoding="utf-8") as fh:  # mkstemp makes it 0600
-                json.dump({"version": 1, "lessons": [asdict(x) for x in lessons]}, fh, ensure_ascii=False, indent=2)
-            os.replace(tmp, self.path)
-        except BaseException:
-            Path(tmp).unlink(missing_ok=True)
-            raise
+    def _put(self, lessons: list[Lesson]) -> None:
+        self.write({"lessons": [asdict(x) for x in lessons]})

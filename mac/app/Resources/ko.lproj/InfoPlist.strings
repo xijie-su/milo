@@ -5,3 +5,4 @@
 "NSSpeechRecognitionUsageDescription" = "선택한 음성 인식을 쓸 수 없으면 이 Mac의 음성 인식을 써요. 목소리는 Mac 밖으로 나가지 않아요.";
 "NSAppleEventsUsageDescription" = "앱 조작을 부탁하면 그 앱을 움직이는 데 써요.";
 "NSAccessibilityUsageDescription" = "밀로가 대신 클릭하고 입력하는 데 써요. 마우스나 키보드를 만지면 멈춰요.";
+"NSAudioCaptureUsageDescription" = "재생 중인 노래를 커버해 달라고 하면 밀로가 그 노래를 듣고 따라 부릅니다. 다른 소리는 듣지 않습니다.";

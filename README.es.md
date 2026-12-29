@@ -27,7 +27,7 @@ Dilo o escríbelo. Milo mira la pantalla, toca, escribe y cambia de aplicación 
 |  | Qué ofrece | Requisitos |
 |---|---|---|
 | **Android** | Maneja el móvil, Milo flotante, voz, modo aprendizaje | Android 11 o posterior. Sin root ni ADB |
-| **Mac** | Maneja el Mac en segundo plano o contigo, voz, modo aprendizaje | macOS 14 o posterior, chip de Apple |
+| **Mac** | Maneja el Mac en segundo plano o contigo, voz, modo aprendizaje, automatizaciones, memoria larga, canciones | macOS 14 o posterior, chip de Apple |
 | **Windows** (versión preliminar) | Maneja el PC a la vista, Milo flotante, voz. Aún sin modo aprendizaje ni envío de tareas | Windows 10 versión 2004 o posterior, 64 bits |
 | **iPhone** | Chat, voz y envío de tareas a tus otros dispositivos. Apple no permite que una aplicación maneje otras | iOS 18 o posterior, compílalo tú en Xcode |
 
@@ -69,7 +69,7 @@ Milo y Freefall comparten la carpeta `~/.freefall`; no los abras a la vez en el 
 ## Documentación
 
 - [Primeros pasos](docs/getting-started.md) · [Conectar una IA](docs/connect-ai.md) · [Conectar Milo con otras cosas](docs/integrate.md) (en inglés)
-- [Cómo funciona](docs/how-it-works.md) · [Preguntas frecuentes](docs/faq.md) · [Colaborar](CONTRIBUTING.md) · [Seguridad](SECURITY.md) · [Cambios](CHANGELOG.md)
+- [Cómo funciona](docs/how-it-works.md) · [Preguntas frecuentes](docs/faq.md) · [Colaborar](CONTRIBUTING.md) · [Seguridad](SECURITY.md) · [Cambios](CHANGELOG.md) · [Errores corregidos](docs/fixed-bugs.md)
 
 ## Ayuda y colaboración
 

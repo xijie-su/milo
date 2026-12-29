@@ -129,9 +129,10 @@ public enum CLIProbe {
 
     /// nil when it could not start or ran past `timeout` (its whole process
     /// group is then stopped). `onStart` gets the process id (tests).
+    /// `enough` sees the output so far, four times a second: true stops the group early, and what it said until then is the result.
     public static func run(_ executable: String, _ arguments: [String], environment: [String: String],
                            directory: String, timeout: TimeInterval, limit: Int = 64 * 1024,
-                           onStart: (pid_t) -> Void = { _ in }) -> Result? {
+                           onStart: (pid_t) -> Void = { _ in }, enough: ((String) -> Bool)? = nil) -> Result? {
         var fds: [Int32] = [-1, -1]
         guard pipe(&fds) == 0 else { return nil }
         let (readEnd, writeEnd) = (fds[0], fds[1])
@@ -199,10 +200,16 @@ public enum CLIProbe {
             ended.signal()
         }
 
-        if ended.wait(timeout: .now() + timeout) == .timedOut {
+        let deadline = Date().addingTimeInterval(timeout)
+        while ended.wait(timeout: .now() + (enough == nil ? timeout : min(0.25, max(0, deadline.timeIntervalSinceNow)))) == .timedOut {
+            lock.lock()
+            let soFar = String(decoding: buffer, as: UTF8.self)
+            lock.unlock()
+            let done = enough?(soFar) == true
+            guard done || enough == nil || Date() >= deadline else { continue }
             stopGroup(pid, waitingFor: ended)
             _ = eof.wait(timeout: .now() + 1)
-            return nil
+            return done ? Result(exitCode: 0, output: soFar) : nil
         }
         // Exited. A child it left behind may still hold the pipe: give it a
         // moment, then stop the group so nothing stays running.

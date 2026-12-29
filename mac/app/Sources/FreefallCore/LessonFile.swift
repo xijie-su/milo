@@ -33,14 +33,6 @@ public struct LessonFile: Sendable {
 
     /// 和大脑用同一把锁，它正在写的时候等它写完。
     public func remove(_ id: String) throws {
-        let fd = open(url.path + ".lock", O_CREAT | O_RDWR, 0o600)
-        guard fd >= 0 else { throw CocoaError(.fileWriteUnknown) }
-        defer { close(fd) }
-        flock(fd, LOCK_EX)
-        let left = load().filter { $0.id != id }
-        let e = JSONEncoder()
-        e.outputFormatting = [.prettyPrinted, .withoutEscapingSlashes]
-        try e.encode(Contents(lessons: left)).write(to: url, options: .atomic)
-        try FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: url.path)
+        try MiloFile(url: url).change("lessons", id: id) { _ in false }
     }
 }

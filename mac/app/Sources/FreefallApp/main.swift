@@ -75,6 +75,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         try? FileManager.default.createDirectory(at: UpdateController.profile, withIntermediateDirectories: true)
         SecureFieldMask.manualStateFile = UpdateController.profile.appendingPathComponent("manual-accessibility.json")
         SecureFieldMask.restoreAfterCrash()
+        Leftovers.sweep()
         MemberVoice.launch = { AppState.codexLaunch().map { ($0.codex, $0.env) } }
         installMenu()
         let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
@@ -195,6 +196,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
         m.addItem(.separator())
         add(L("实时模式（喊“\(state.secretary.name)”）"), #selector(petLive), on: state.live)
         add(L("朗读回复"), #selector(petVoice), on: state.voiceOn)
+        let loud = NSMenu()
+        for v in [1, 0.75, 0.5, 0.25, 0] {
+            let item = loud.addItem(withTitle: v == 0 ? L("静音") : "\(Int(v * 100))%", action: #selector(petPickVolume), keyEquivalent: "")
+            item.target = self
+            item.representedObject = v
+            item.state = abs(OwnVolume.shared.level - v) < 0.01 ? .on : .off
+        }
+        m.addItem(withTitle: L("音量"), action: nil, keyEquivalent: "").submenu = loud
         let people = NSMenu()
         for s in Secretary.allCases {
             let item = people.addItem(withTitle: s.name + Words.remark(s.about), action: #selector(petPickSecretary), keyEquivalent: "")
@@ -242,6 +251,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     @objc func openCommandBoxFromPet() { if commandPanel?.isVisible != true { petClicked() } }
     @objc func petPickSecretary(_ i: NSMenuItem) { if let s = Secretary(rawValue: i.representedObject as? String ?? "") { state.secretary = s } }
     @objc func petPickSize(_ i: NSMenuItem) { if let f = i.representedObject as? Double { state.petFace = f } }
+    @objc func petPickVolume(_ i: NSMenuItem) { if let v = i.representedObject as? Double { OwnVolume.shared.level = v } }
     @objc func petStop() { state.stop(); state.session?.stopSpeaking() }
     @objc func petTeach() { state.teach() }
     @objc func petUnteach() { state.ask("不教了") }

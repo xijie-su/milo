@@ -111,6 +111,10 @@ public struct SessionEvents {
     public var say: (String) -> Void = { _ in }
     /// 本机定制：用户说的是“换个声音”这类话（大脑发来原话，不当任务做）。
     public var voiceRequest: (String) -> Void = { _ in }
+    /// 本机定制：要唱的歌。
+    public var song: (SongEvent) -> Void = { _ in }
+    /// 要做的一张图或一段视频。
+    public var work: (WorkEvent) -> Void = { _ in }
     /// 学习模式："watching" 正在看用户做、"writing" 正在写成做法、"off"。
     public var learning: (String) -> Void = { _ in }
     public var error: (ErrorEvent) -> Void = { _ in }
@@ -151,16 +155,26 @@ public final class ClientSession {
     public private(set) var stopped = false
     private var planning = false
     private var takeoverPending = false
-    /// Local change: the current task has sent this Mac a command.
+    /// Local change: the current task has started a command on this Mac.
     private var acted = false
-    /// Local change: moving the pointer or scrolling while the model still
-    /// thinks about its first step is not a takeover: there is nothing to
-    /// take over yet, and it used to cancel every spoken question the moment
-    /// the hand touched the trackpad. Clicks, keys and Esc still stop it, and
-    /// once Freefall acts any motion does.
+    /// Local change: when the user last typed or clicked while the model was
+    /// still thinking about its first step; nil = not during this task.
+    private var handsOn: Double?
+    /// When the first command began waiting for those hands to rest.
+    private var waitingSince: Double?
+    /// Local change: until a command runs there is nothing to take over, so
+    /// only Esc stops the task. Any click or key used to cancel it, also a
+    /// question or a song that never touches the screen. The first command that
+    /// does waits for the hands to rest (`handsBusy`); from then on any input stops it.
     func isTakeover(_ d: InputArbiter.Decision, by e: ObservedInput) -> Bool {
-        d != .interrupt || acted || !(e.kind == .mouseMove || e.kind == .scroll)
+        if d != .interrupt || acted || (e.kind == .keyDown && e.keyCode == Keys.escapeKeyCode) { return true }
+        if e.kind != .mouseMove && e.kind != .scroll { handsOn = clock.now() }
+        return false
     }
+    static let handsRest = 1.0
+    static let handsWaitLimit = 10.0
+    /// The user typed or clicked under `handsRest` seconds ago, and the first command has not run.
+    func handsBusy(now: Double) -> Bool { !acted && handsOn.map { now - $0 < Self.handsRest } ?? false }
     var acceptsTakeover: Bool {
         config.interruptsOnInput && !takeoverPending && !stopped &&
             (planning || busy || !executor.held.isEmpty)
@@ -311,7 +325,10 @@ public final class ClientSession {
     }
 
     /// Silence now (talk shortcut, Esc). Queued lines are dropped too.
-    public func stopSpeaking() { speaker?.stop() }
+    public func stopSpeaking() {
+        speaker?.stop()
+        Task { @MainActor in SongPlayer.shared.hush() }
+    }
 
     /// One Esc: stop talking and wipe the drawings (the brain hears it).
     /// Esc twice still stops everything.
@@ -1016,6 +1033,7 @@ public final class ClientSession {
             frontPID: front?.processIdentifier, keysPID: executor.targetPID(at: nil))
         s.frames_held = framesHeld?.why.rawValue
         s.frames_held_since = framesHeld?.since
+        s.song = Thread.isMainThread ? MainActor.assumeIsolated { SongPlayer.shared.report } : nil
         // Only on change, and the pointer only coarsely, to keep traffic low.
         var coarse = s
         coarse.pointer = .init(x: (p.x / 50).rounded() * 50, y: (p.y / 50).rounded() * 50)
@@ -1051,7 +1069,7 @@ public final class ClientSession {
                 if planning { needScreen() }  // also work this app did not ask for: a routine, another client
                 if l.label == "Paused" || l.label == "Listening" {
                     takeoverPending = false
-                    acted = false
+                    (acted, handsOn, waitingSince) = (false, nil, nil)
                     halt(nack: nil)
                 }
                 overlay?.model.setLabel(Self.shownLabel(l.label, microphoneOpen: microphoneCapturing), detail: l.detail)
@@ -1067,7 +1085,6 @@ public final class ClientSession {
                     events.log("cmd \(cmd.cmd_id): delivered again, not run")
                     return false
                 }
-                if !fresh.isEmpty { acted = true }
                 queue += fresh.map { var w = $0; if w.frame_seq == nil { w.frame_seq = c.frame_seq }; return w }
                 pump()
             }
@@ -1090,6 +1107,10 @@ public final class ClientSession {
         case EventType.appVoice:
             overlay?.model.set(state: live == nil ? .idle : .listening)
             if case .string(let t)? = env.data["text"] { events.voiceRequest(t) }
+        case EventType.song:
+            if let s = try? env.payload(SongEvent.self) { events.song(s) }
+        case EventType.work:
+            if let w = try? env.payload(WorkEvent.self) { events.work(w) }
         case EventType.learnState:
             if case .string(let s)? = env.data["state"] { learn(s) }
         case EventType.say:
@@ -1366,6 +1387,18 @@ public final class ClientSession {
     /// Run queued commands one at a time; acknowledge each.
     func pump() {
         guard inFlight == nil, !queue.isEmpty else { return }
+        let now = clock.now()
+        // Speaking, noting or looking is not touching the Mac.
+        let touches = CommandParser.parse(queue[0].line)?.command?.isGuideSafe != true
+        if touches, handsBusy(now: now) {
+            let since = waitingSince ?? now
+            waitingSince = since
+            // Still typing after all that time: the computer is theirs.
+            if now - since > Self.handsWaitLimit { return halt(nack: .userInput) }
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) { [weak self] in self?.pump() }
+            return
+        }
+        if touches { acted = true }
         let cmd = queue.removeFirst()
         inFlight = cmd
         busy = true

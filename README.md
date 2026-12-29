@@ -27,7 +27,7 @@ Say or type what you want. Milo looks at the screen, taps, types and moves betwe
 |  | What you get | Needs |
 |---|---|---|
 | **Android** | Operates the phone, floating Milo, voice, learning mode | Android 11 or later. No root, no ADB |
-| **Mac** | Operates the Mac in the background or with you, voice, learning mode | macOS 14 or later, Apple silicon |
+| **Mac** | Operates the Mac in the background or with you, voice, learning mode, automations, long memory, songs | macOS 14 or later, Apple silicon |
 | **Windows** (preview) | Operates the PC with you watching, floating Milo, voice. No learning mode or passing jobs yet | Windows 10 version 2004 or later, 64-bit |
 | **iPhone** | Chat, voice and passing jobs to your other devices. Apple does not let apps operate other apps | iOS 18 or later, build it yourself in Xcode |
 
@@ -72,7 +72,7 @@ Milo and Freefall share the folder `~/.freefall`, so don't run both at once on o
 - [Connect an AI](docs/connect-ai.md): plans, keys, your own model
 - [One assistant, three models](docs/local-models.md): all of it at home, with measured speeds, Qwen4 against Muse, and how to start them
 - [Connect Milo to other things](docs/integrate.md): your tools over MCP, Claude Code or a script giving it jobs, several devices
-- [How it works](docs/how-it-works.md) · [FAQ](docs/faq.md) · [Helping out](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changes](CHANGELOG.md)
+- [How it works](docs/how-it-works.md) · [FAQ](docs/faq.md) · [Helping out](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changes](CHANGELOG.md) · [Bugs fixed](docs/fixed-bugs.md)
 
 ## How it came about
 

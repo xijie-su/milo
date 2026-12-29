@@ -27,7 +27,7 @@ Sag oder tippe, was du willst. Milo schaut auf den Bildschirm, tippt, schreibt u
 |  | Was du bekommst | Voraussetzung |
 |---|---|---|
 | **Android** | Bedient das Handy, schwebender Milo, Sprache, Lernmodus | Android 11 oder neuer. Kein Root, kein ADB |
-| **Mac** | Bedient den Mac im Hintergrund oder mit dir zusammen, Sprache, Lernmodus | macOS 14 oder neuer, Apple-Chip |
+| **Mac** | Bedient den Mac im Hintergrund oder mit dir zusammen, Sprache, Lernmodus, automatische Aufgaben, Langzeitgedächtnis, Lieder | macOS 14 oder neuer, Apple-Chip |
 | **Windows** (Vorschau) | Bedient den PC vor deinen Augen, schwebender Milo, Sprache. Noch kein Lernmodus und kein Weitergeben von Aufgaben | Windows 10 Version 2004 oder neuer, 64 Bit |
 | **iPhone** | Chat, Sprache und Weitergeben an deine anderen Geräte. Apple erlaubt Apps nicht, andere Apps zu bedienen | iOS 18 oder neuer, selbst in Xcode bauen |
 
@@ -69,7 +69,7 @@ Milo und Freefall teilen sich den Ordner `~/.freefall`; starte nicht beide gleic
 ## Dokumentation
 
 - [Erste Schritte](docs/getting-started.md) · [Eine KI verbinden](docs/connect-ai.md) · [Milo mit anderem verbinden](docs/integrate.md) (auf Englisch)
-- [So funktioniert es](docs/how-it-works.md) · [Häufige Fragen](docs/faq.md) · [Mitmachen](CONTRIBUTING.md) · [Sicherheit](SECURITY.md) · [Änderungen](CHANGELOG.md)
+- [So funktioniert es](docs/how-it-works.md) · [Häufige Fragen](docs/faq.md) · [Mitmachen](CONTRIBUTING.md) · [Sicherheit](SECURITY.md) · [Änderungen](CHANGELOG.md) · [Behobene Fehler](docs/fixed-bugs.md)
 
 ## Hilfe und Zusammenarbeit
 

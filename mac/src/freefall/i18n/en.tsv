@@ -1,5 +1,7 @@
+以后到点就自动做“{0}”吗？	Shall I do “{0}” by myself from now on, when the time comes?
 任务：{0}\n用户后来说：{1}\n你最后这样做成的：\n{2}	Task: {0}\nThe user then said: {1}\nHere's how you got it done:\n{2}
 没看懂这是在做什么，没记下来。换个说法再教一遍？	I couldn't tell what you were doing, so I didn't save it. Want to show me another way?
+任务：{0}\n你做过的动作：\n{1}	Task: {0}\nWhat you did:\n{1}
 用户说：{0}	User said: {0}
 （没看内容）	(no content seen)
 在「{0}」里输入{1}	Type {1} in {0}
@@ -23,7 +25,9 @@
 按 {0}	Press {0}
 改好了，{0}，一共{1}步。	Done, {0} — {1} steps total.
 学会了，{0}，一共{1}步。哪里不对现在告诉我。	Got it, {0} — {1} steps total. Tell me now if anything's wrong.
+好，有事再叫我。	All right. Call me when you need me.
 在	Yes
+要我一直记住“{0}”吗？	Shall I always remember “{0}”?
 这台电脑没装 {0}，请先装好并登录。	{0} is not installed on this computer. Please install it and sign in first.
 请先打开 WorkBuddy 国际版登录。	Please open the WorkBuddy AI app and sign in first.
 你的 WorkBuddy 账号用不了“{0}”这个模型，请换一个。	Your WorkBuddy account cannot use the model "{0}". Please pick another.
@@ -35,8 +39,18 @@ WorkBuddy 还没登录：在 设置 › 模型 里点“登录 WorkBuddy”。	W
 传话程序没有在运行	The messenger app isn't running
 传话中断了，那边做没做完不清楚	The message got cut off — not sure if they finished on their end
 传话程序没有回话	The messenger app didn't reply.
+那时我正忙着别的	I was busy with something else then
+那时你正在用电脑	you were using the computer then
+那时的模式不让我动手	the mode does not let me act
+这件事做过两次了，我记成了做法“{0}”，下次直接照着来。	I have done this twice now, so I kept how it works as “{0}”. Next time I go straight by that.
+记成做法了：{0}。下次照着做。	Kept as a how-to: {0}. Next time I follow it.
+那时看不到屏幕（锁屏或没开录屏）	I could not see the screen then (locked, or not shared)
+那时电脑没开着	the computer was not on then
+半路停下了	Stopped halfway
+到点了，我来做“{0}”。	It is time. I am doing “{0}” now.
 这一步要你点一下允许，我等着。	This step needs you to tap Allow. I'll wait.
 这件事没做完，原因写在屏幕上。	This task didn't finish. The reason is on the screen.
+“{0}”到点了没做成：{1}。	“{0}” was due but could not be done: {1}.
 这件事有好几步，我先理一理。	This takes several steps; let me sort them out first.
 点{0}	Tap {0}
 双击{0}	Double-click {0}

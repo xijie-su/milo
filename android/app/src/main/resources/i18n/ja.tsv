@@ -1506,7 +1506,13 @@ xAI's Grok models.	xAIのGrokモデル。
 Milo is free and open source for individuals and entities up to USD $1M annual revenue; commercial entities over $1M require a commercial license via email (contact via About > Write to the developer or GitHub). Built on MIT-licensed OpenPhoneUse by joungminsung. Bundled libraries below keep their own licenses.	Milo は個人および年商 100 万米ドル以下の団体に完全無料のオープンソースです。年商 100 万米ドル超の法人はメール協議による商用ライセンスが必要です（アプリ内「情報 › 開発者にメッセージ」または GitHub から連絡）。MIT ライセンスの OpenPhoneUse をもとに作られており、下のライブラリは各ライセンスに従います。
 纯开源 · 纯免费 · 安装使用前请确认	完全オープンソース・無料・使用前の確認
 米洛纯开源、纯免费，具备看屏与操作手机的能力。切勿从第三方网站、网盘或群文件下载非正版安装包，极易遭遇木马病毒、恶意插件与窃密远控风险！	ミロは画面を見て操作できる完全無料のオープンソースです。トロイの木馬やウイルス、不正プラグインの危険があるため、非公式サイトや共有ファイルから絶対に入手しないでください！
-唯一官方下载渠道：github.com/xijie-su/milo/releases（安装前请核对 SHA-256 校验值）。	唯一の公式配布元：github.com/xijie-su/milo/releases（インストール前に SHA-256 を確認）。
+官方下载只有两处：国内 modelscope.cn/models/xijie233333/milo，国外 github.com/xijie-su/milo/releases（安装前请核对 SHA-256 校验值）。	公式配布元はこの2つだけ：github.com/xijie-su/milo/releases / modelscope.cn/models/xijie233333/milo（インストール前に SHA-256 を確認）。
 许可协议：个人及年营收 100 万美元以下团队免费开源；年营收超过 100 万美元的商业机构须通过邮件协商商业授权（在「设置 › 关于 › 留言给开发者」或 GitHub 联系获取授权邮箱）。上游 OpenPhoneUse 保留 MIT 许可。	ライセンス：個人・年商 100 万米ドル以下の団体は無料オープンソース。年商 100 万米ドル超の法人はメール協議による商用ライセンスが必要です（「設定 › 情報 › 開発者にメッセージ」または GitHub から連絡）。元の OpenPhoneUse は MIT ライセンスです。
 我已确认米洛来自官方正版渠道，并同意上述许可协议	公式配布元から入手したことを確認し、上記ライセンスに同意します
 同意并开始使用	同意して始める
+喊一次名字之后	名前を呼んだあと
+每句话都要先喊名字	毎回名前を呼ぶ
+接着听 {0} 秒	続けて{0}秒聞く
+只听刚才喊它的那个人	呼んだ人の声だけを聞く
+它答完，在这段时间里接着说就行。说“没事了”就结束。	答え終わってからこの時間内なら、そのまま話しかけられます。「もういいよ」で終わります。
+旁边别人说的话它不接。声音只在手机上比对，不存下来。	そばにいる他の人の話には反応しません。声はこのスマホの中だけで照合し、保存しません。

@@ -5,3 +5,4 @@
 "NSSpeechRecognitionUsageDescription" = "選んだ音声認識が使えないときは、このMacの音声認識を使います。声がMacの外に送られることはありません。";
 "NSAppleEventsUsageDescription" = "アプリの操作を頼まれたとき、そのアプリを動かすために使います。";
 "NSAccessibilityUsageDescription" = "Miloが代わりにクリックや入力をするために使います。マウスやキーボードに触れると止まります。";
+"NSAudioCaptureUsageDescription" = "再生中の曲のカバーを頼まれたとき、ミロはその曲を聴いて一緒に歌います。ほかの音は聴きません。";

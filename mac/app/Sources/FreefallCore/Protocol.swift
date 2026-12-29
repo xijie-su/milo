@@ -40,6 +40,8 @@ public enum EventType {
     public static let confirmRequest = "confirm.request"
     public static let inkDraw = "ink.draw"
     public static let say = "say"
+    public static let song = "song"
+    public static let work = "work"
     public static let appVoice = "app.voice"
     public static let screenWanted = "screen.wanted"
     public static let learnState = "learn.state"
@@ -233,6 +235,8 @@ public struct LiveState: Codable, Equatable, Sendable {
     public var provider: String?
     public var fps: Double?
     public var error: String?
+    /// 本机定制：喊过名字了，现在接着说不用再喊。
+    public var attentive: Bool?
 }
 
 public struct LiveTranscript: Codable, Equatable, Sendable {
@@ -444,6 +448,8 @@ public struct ClientState: Codable, Equatable, Sendable {
     /// or no Accessibility access): the reason, and since when (session clock).
     public var frames_held: String? = nil
     public var frames_held_since: Double? = nil
+    /// 正在做、正在放的歌，或者刚才没做成的原因。
+    public var song: String? = nil
     public init(held: [String], frontmostApp: String?, pointerX: Double, pointerY: Double, axFocus: (role: String, title: String)? = nil,
                 focusContext: String? = nil, focusAfterCmd: String? = nil, allSelected: Bool = false) {
         self.held = held
@@ -625,6 +631,36 @@ public struct InkDraw: Codable, Equatable, Sendable {
 
 public struct SayEvent: Codable, Equatable, Sendable { public var text: String }
 
+/// 本机定制：大脑写好的一首歌，或者要翻唱的现成的歌，界面去请唱歌服务唱（src/freefall/singing.py）。
+public struct SongEvent: Codable, Equatable, Sendable {
+    public var title: String
+    public var lyrics: String
+    public var style: String
+    public var seconds: Double
+    public var language: String
+    /// 翻唱哪一首：声音文件的路径；`playing` 是电脑正在放的（录 `seconds` 秒）；`id:` 加编号是以前翻唱过的。没有就是新歌。
+    public var cover: String?
+    public init(title: String, lyrics: String, style: String, seconds: Double, language: String, cover: String? = nil) {
+        (self.title, self.lyrics, self.style, self.seconds, self.language, self.cover) = (title, lyrics, style, seconds, language, cover)
+    }
+}
+
+/// 本机定制：要做的一张图或一段视频，界面去请创作服务做（src/freefall/studio.py）。
+public struct WorkEvent: Codable, Equatable, Sendable {
+    /// `image` 或 `video`。
+    public var what: String
+    public var title: String
+    public var prompt: String
+    public var shape: String
+    public var large: Bool
+    public var seconds: Double
+    /// 要改的图，或者视频从哪张图动起来：文件路径。
+    public var picture: String?
+    public init(what: String, title: String, prompt: String, shape: String = "square", large: Bool = false, seconds: Double = 5, picture: String? = nil) {
+        (self.what, self.title, self.prompt, self.shape, self.large, self.seconds, self.picture) = (what, title, prompt, shape, large, seconds, picture)
+    }
+}
+
 public struct RoutineStep: Codable, Equatable, Sendable {
     public var action: String
     public var role: String?
@@ -738,8 +774,8 @@ public struct ErrorEvent: Codable, Equatable, Sendable {
 }
 
 public enum Freefall {
-    public static let version = "1.0.0"
-    public static let clientName = "Freefall.app/1.0"
+    public static let version = "1.1.0"
+    public static let clientName = "Freefall.app/1.1"
     /// Value put in kCGEventSourceUserData on every event Freefall posts, so the
     /// listen-only tap can tell agent input from user input. Same as the Python core.
     public static let eventTag: Int64 = 0x05C7_D1FE

@@ -84,6 +84,7 @@ object SettingsIndex {
         // Voice
         SettingEntry("voice.language", SettingsDest.VOICE, "Speak by voice", "음성으로 말하기", listOf("language", "언어", "dictation", "받아쓰기")),
         SettingEntry("voice.wait", SettingsDest.VOICE, "Dictation wait time", "받아쓰기 대기 시간", listOf("pause", "mic", "마이크")),
+        SettingEntry("voice.stay", SettingsDest.VOICE, "After you say its name once", "이름을 한 번 부른 뒤", listOf("接着听", "接着聊", "名字", "声音", "voice")),
         SettingEntry("voice.tone", SettingsDest.VOICE, "Voice tone", "목소리", listOf("音色", "声音", "voice", "男声", "女声")),
         SettingEntry("voice.readAloud", SettingsDest.VOICE, "Read answers aloud", "답 소리 내어 읽기", listOf("tts", "speak", "읽어")),
         // Display

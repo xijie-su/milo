@@ -5,3 +5,4 @@
 "NSSpeechRecognitionUsageDescription" = "选用的语音识别不能用时，改用这台 Mac 自带的语音识别，不会把声音发出去。";
 "NSAppleEventsUsageDescription" = "你让米洛操作某个应用时，用它来控制那个应用。";
 "NSAccessibilityUsageDescription" = "米洛靠它替你点按钮、打字；你一碰鼠标键盘，它就停。";
+"NSAudioCaptureUsageDescription" = "你让米洛翻唱正在放的歌时，它听这首歌，跟着唱。别的都不听。";

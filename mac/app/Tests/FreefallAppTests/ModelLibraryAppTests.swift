@@ -178,4 +178,23 @@ import FreefallCore
         v.cacheDisplay(in: v.bounds, to: rep)
         try #require(rep.representation(using: .png, properties: [:])).write(to: URL(fileURLWithPath: ProcessInfo.processInfo.environment["FREEFALL_SHOT"]!))
     }
+
+    /// 留着的歌：看、改天数、清；旧的服务没有这个地址，就不显示。
+    @MainActor @Test func keptSongsAreShownAndCleared() async {
+        var calls: [String] = [], status = 200
+        let vm = VoiceLibraryModel()
+        vm.send = { method, url, _, _ in
+            calls.append("\(method) \(url)")
+            return (status, Data((status == 200 ? #"{"count": \#(method == "DELETE" ? 1 : 4), "bytes": 6725663, "days": \#(url.hasSuffix("7") ? 7 : 30).0}"# : #"{"error": {"message": "没有这个地址"}}"#).utf8))
+        }
+        await vm.cache(at: "http://127.0.0.1:19131/v1")
+        #expect(vm.kept == .init(count: 4, bytes: 6_725_663, days: 30))
+        await vm.cache("POST", "?days=7", at: "http://127.0.0.1:19131/v1")
+        #expect(vm.kept?.days == 7)
+        await vm.cache("DELETE", at: "http://127.0.0.1:19131/v1")
+        #expect(vm.kept?.count == 1 && calls == ["GET http://127.0.0.1:19131/v1/cache", "POST http://127.0.0.1:19131/v1/cache?days=7", "DELETE http://127.0.0.1:19131/v1/cache"])
+        status = 404
+        await vm.cache(at: "http://127.0.0.1:19131/v1")
+        #expect(vm.kept == nil && vm.error == nil)
+    }
 }

@@ -226,6 +226,7 @@ public final class SystemSpeech: NSObject, SpeechEngine, AVSpeechSynthesizerDele
         let u = AVSpeechUtterance(string: t)
         u.voice = voice
         u.rate = rate
+        u.volume = OwnVolume.gain
         return u
     }
 

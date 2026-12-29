@@ -294,15 +294,16 @@ class Tool:
     session: Any
 
     def line(self) -> str:
+        words, each = (900, 200) if self.server == "Milo" else (220, 60)  # Milo's own tools say when to use them: never cut that off
         props = self.schema.get("properties") if isinstance(self.schema.get("properties"), dict) else {}
         need = set(self.schema.get("required") or [])
         args = []
         for k, v in list(props.items())[:14]:
             v = v if isinstance(v, dict) else {}
             kind = "/".join(map(str, v["enum"][:8])) if isinstance(v.get("enum"), list) else str(v.get("type") or "")
-            what = " ".join(str(v.get("description") or "").split())[:60]
+            what = " ".join(str(v.get("description") or "").split())[:each]
             args.append(f"{k}{'' if k in need else '?'}{f' ({kind}{chr(58) + chr(32) + what if what else str()})' if kind or what else ''}")
-        return f"- {self.name}: {' '.join(self.about.split())[:220]} Arguments: {', '.join(args) or 'none'}"
+        return f"- {self.name}: {' '.join(self.about.split())[:words]} Arguments: {', '.join(args) or 'none'}"
 
 
 # The same for a model that answers with tool calls (providers/tool_dialect.py).
@@ -337,7 +338,7 @@ def functions(expert_name: str, tools: dict[str, Tool], listed: bool) -> list[di
         out.append(f("check_step", "Check off a step of the plan that worked, or say why it cannot be done.",
                      {"type": "object", "properties": {"n": {"type": "integer"}, "problem": text}, "required": ["n"]}))
     for t in tools.values():
-        out.append(f(t.name, " ".join(t.about.split())[:500], t.schema or {"type": "object", "properties": {}}))
+        out.append(f(t.name, " ".join(t.about.split())[: 900 if t.server == "Milo" else 500], t.schema or {"type": "object", "properties": {}}))
     return out
 
 

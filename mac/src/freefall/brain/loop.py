@@ -560,6 +560,7 @@ class Brain:
         self._opened: str | None = None  # name of the last `open "..."` that ran
         self.said: list[str] = []  # say lines, in order (guide answers, follow-up context)
         self.spoken: list[str] = []  # Local change: the ones said out loud; `said` also has written answers
+        self.worked: list[str] = []  # Local change: what was done and went through, with names instead of places (learn.py)
         self.last_words = ""  # what was said since the last action: when that is the answer, `done` adds nothing
         # Verbs this turn ran (refused and denied lines included): a turn of
         # only say (and note/task) lines is a question to the user.
@@ -958,6 +959,17 @@ class Brain:
             if el["x"] <= x < el["x"] + el["w"] and el["y"] <= y < el["y"] + el["h"]
         ]
         return min(hits, key=lambda h: (h[0], h[1]))[2] if hits else None
+
+    def _note_worked(self, cmd: Command) -> None:
+        """One line for the notes on how it was done: the button's name, not where it was."""
+        el = cmd.args.get("element")
+        if el is None and "x" in cmd.args and "y" in cmd.args:
+            el = self._hit(cmd.args["x"], cmd.args["y"])
+        line = f"{cmd.verb} {element_describe(el)}" if el else cmd.as_written
+        if el and cmd.args.get("text"):
+            line += f": {quote(str(cmd.args['text'])[:200])}"
+        app = self.notes_app() if hasattr(self, "notes_app") else None
+        self.worked.append(f"[{app}] {line}" if app else line)
 
     def _under(self, cmd: Command) -> str:
         """For a pixel click, the smallest element of this turn's table under
@@ -1667,6 +1679,8 @@ class Brain:
         if verdict.action == "confirm":
             status += ", would ask user" if self.cfg.dry_run else ""
         self.confirmed.append(f"{cmd.as_written} ({status})")
+        if res.error is None and cmd.verb in MUTATING:
+            self._note_worked(cmd)
         self._report(cmd, res.events, verdict, timing)
         if cmd.verb == "note" and res.error is None:
             self.tasks.note_for(note_task_id, cmd.args["text"])
@@ -1808,6 +1822,8 @@ class Brain:
     def _aside(self, cmd: Command, timing: ActionTiming) -> None:
         timing.dispatched_t = self.clock.now()
         self.confirmed.append(cmd.as_written[:300])
+        if cmd.verb == "tool" and not re.match(r"tool (?:automation|remember|recall)\b", cmd.as_written):
+            self.worked.append(cmd.as_written[:300])
         self._log(cmd.verb)
         self._finish_timing(timing)
 
@@ -2111,7 +2127,7 @@ class Brain:
             elements=len(table) if table else 0,
         )
 
-        parser = LineParser(width=frame.width, height=frame.height, space=self.space, elements=table if table else None)
+        parser = LineParser(width=frame.width, height=frame.height, space=self.space, elements=table if table else None, tools=self.tools)
         queue: asyncio.Queue = asyncio.Queue()
         n_cmds = 0
         watchers: list[asyncio.Task] = []

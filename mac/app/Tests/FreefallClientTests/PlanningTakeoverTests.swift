@@ -46,19 +46,49 @@ import Testing
         #expect(s.acceptsTakeover)
     }
 
-    @MainActor @Test func movingThePointerBeforeTheFirstStepIsNotATakeover() {
+    @MainActor @Test func onlyEscStopsATaskThatHasNotTouchedTheScreen() {
         var config = SessionConfig()
         config.mode = .dryRun
         let s = ClientSession(config: config)
-        func may(_ k: ObservedInput.Kind, _ d: InputArbiter.Decision = .interrupt) -> Bool { s.isTakeover(d, by: ObservedInput(kind: k, time: 0)) }
+        func may(_ k: ObservedInput.Kind, _ d: InputArbiter.Decision = .interrupt, key: UInt16? = nil) -> Bool {
+            s.isTakeover(d, by: ObservedInput(kind: k, keyCode: key, time: 0))
+        }
         s.handle(Envelope(type: EventType.labelUpdated, ts: 0, data: ["label": "Thinking"]))
         #expect(!may(.mouseMove) && !may(.scroll))
-        #expect(may(.mouseDown) && may(.keyDown) && may(.mouseDrag) && may(.keyDown, .killAll))
+        #expect(!s.handsBusy(now: s.clock.now()))  // moving the pointer is not work
+        #expect(may(.keyDown, key: Keys.escapeKeyCode) && may(.keyDown, .killAll))
         s.handle(Envelope(type: EventType.commands, ts: 1, data: ["cmds": [["cmd_id": "a", "line": "click 10 10", "mode": "dry-run"]]]))
-        #expect(may(.mouseMove) && may(.scroll))  // it acts now: any motion takes over
+        #expect(may(.mouseMove) && may(.scroll) && may(.keyDown, key: 0) && may(.mouseDown))  // it acts now: any input takes over
         s.handle(Envelope(type: EventType.labelUpdated, ts: 2, data: ["label": "Listening"]))
         s.handle(Envelope(type: EventType.labelUpdated, ts: 3, data: ["label": "Thinking"]))
-        #expect(!may(.mouseMove))  // the next task starts afresh
+        #expect(!may(.mouseMove) && !may(.keyDown, key: 0) && !may(.mouseDown) && !may(.mouseDrag))  // the next task starts afresh
+    }
+
+    @MainActor @Test func theFirstCommandWaitsForTheHandsToRest() async throws {
+        var config = SessionConfig()
+        config.mode = .dryRun
+        let s = ClientSession(config: config)
+        s.handle(Envelope(type: EventType.labelUpdated, ts: 0, data: ["label": "Thinking"]))
+        #expect(!s.isTakeover(.interrupt, by: ObservedInput(kind: .keyDown, keyCode: 0, time: 0)))
+        let typed = s.clock.now()
+        #expect(s.handsBusy(now: typed) && !s.handsBusy(now: typed + ClientSession.handsRest + 0.1))
+        s.handle(Envelope(type: EventType.commands, ts: 1, data: ["cmds": [["cmd_id": "a", "line": "click 10 10", "mode": "dry-run"]]]))
+        #expect(s.queue.count == 1 && s.inFlight == nil)  // held, not dropped
+        #expect(!s.isTakeover(.interrupt, by: ObservedInput(kind: .mouseDown, time: 0)))  // still theirs, still not a stop
+        for _ in 0..<60 where !s.queue.isEmpty { try await Task.sleep(for: .milliseconds(100)) }
+        #expect(s.queue.isEmpty)  // hands off: it ran
+        #expect(s.isTakeover(.interrupt, by: ObservedInput(kind: .mouseDown, time: 0)))
+    }
+
+    @MainActor @Test func speakingIsNotTouchingTheScreen() {
+        var config = SessionConfig()
+        config.mode = .dryRun
+        let s = ClientSession(config: config)
+        s.handle(Envelope(type: EventType.labelUpdated, ts: 0, data: ["label": "Thinking"]))
+        #expect(!s.isTakeover(.interrupt, by: ObservedInput(kind: .keyDown, keyCode: 0, time: 0)))
+        s.handle(Envelope(type: EventType.commands, ts: 1, data: ["cmds": [["cmd_id": "a", "line": "say 好的", "mode": "dry-run"]]]))
+        #expect(s.queue.isEmpty)  // said at once, also while the user types
+        #expect(!s.isTakeover(.interrupt, by: ObservedInput(kind: .keyDown, keyCode: 0, time: 0)))
     }
 
     @MainActor @Test func typingDuringGuideBackgroundOrConfirmationDoesNotCancelTheTask() {

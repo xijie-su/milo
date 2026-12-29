@@ -9,15 +9,21 @@ modes and safety gate as push to talk.
 
 What is not addressed to Freefall is dropped at once: never planned, stored or
 logged. A bare stop word stops a running task without the wake word.
+
+Settings can let a conversation go on ("stay" seconds in ears.json, 0: off): once called by name, the assistant
+listens on for that long after each answer, and what the same person says (audio/speaker.py) needs no name.
+The seconds count only while the microphone is open, so its own spoken answer does not use them up.
 """
 
 from __future__ import annotations
 
 import asyncio
+import json
 import re
-import time
+from pathlib import Path
 
 from .. import names
+from ..audio import speaker
 from ..audio.utterance import clean_transcript, heard_speech, is_stop
 from ..audio.vad import EnergyVAD
 from ..orders import orders
@@ -28,6 +34,12 @@ HANDS_FREE_HINT = (
     "in say lines, as a few plain spoken sentences in the user's language (no markdown, links or symbols), then done. "
     "This replaces the answer card: write one only when the user asks for text, and never tell them to read the screen."
 )
+UNNAMED_HINT = (
+    "The user did not say your name this time: you are in the middle of a conversation with them, so take these words as going on with it. "
+    "Only if they are plainly meant for somebody else in the room, do nothing at all and say nothing: write just done."
+)
+FILE_NAME = "ears.json"
+STAY_MAX_S = 600
 RATE = 24_000  # what the client sends
 MIN_SPEECH_S = 0.3
 PAUSE_S = 0.8  # a request goes on if speech resumes this soon after the VAD closed it
@@ -42,6 +54,25 @@ WAKE = re.compile(
     r"(?:(?:[小晓筱肖孝萧笑][飞菲非妃霏飛啡]|[米迷蜜密弥咪觅][洛罗萝落络骆咯裸羅蘿絡駱]|milo|mylo)\W*){1,3}",
     re.IGNORECASE,
 )
+
+
+# "That is all": the conversation is over, the name is needed again.
+REST = re.compile(
+    r"^\W*(?:(?:好了?|行了?|嗯|ok|okay|thanks|thank you|谢谢)\W*)?(?:没(?:有)?(?:别的)?事(?:儿)?了|没有了|不用了|不聊了|先这样吧?|就这样吧?|你?(?:去)?(?:歇着|歇会儿|休息)(?:吧|去吧)|退下吧?"
+    r"|that(?:'|’)?s (?:all|it)|never ?mind|go to sleep|bye(?: bye)?|goodbye)\W*$",
+    re.IGNORECASE,
+)
+# Sounds people make while they think.
+HUM = re.compile(r"^(?:[嗯啊哦呃唉哈嘿呵诶哎噢喔\W]+|(?:\W*(?:um+|uh+|hm+|oh|ah|huh)\W*)+)$", re.IGNORECASE)
+
+
+def going_on(data_dir: str | Path | None) -> tuple[float, bool]:
+    """(how many seconds to listen on, only to the same voice), from the settings."""
+    try:
+        d = json.loads((Path(data_dir).expanduser() / FILE_NAME).read_text("utf-8")) if data_dir else {}
+        return min(STAY_MAX_S, max(0.0, float(d.get("stay") or 0))), d.get("same_voice") is not False
+    except (OSError, ValueError, TypeError, AttributeError):
+        return 0.0, True
 
 
 def addressed(text: str, awake: bool = False) -> tuple[str, str]:
@@ -63,32 +94,62 @@ class LocalEars:
     name = "local:voice"
     max_fps = 1.0
 
-    def __init__(self, session, clock=time.monotonic, pause_s: float = PAUSE_S):
+    def __init__(self, session, pause_s: float = PAUSE_S):
         self.session = session
-        self.clock = clock
         self.vad = EnergyVAD(rate=RATE, hangover_ms=600)
-        self.waiting: asyncio.Queue[bytes] = asyncio.Queue(maxsize=3)
-        self.awake_until = 0.0
+        self.waiting: asyncio.Queue[tuple[bytes, bool]] = asyncio.Queue(maxsize=3)  # an utterance, and whether it needs no name
+        self.left = 0.0  # seconds of open microphone in which none is needed
+        self.free = False  # so when the open utterance began
+        self.told = False
+        self.voice = speaker.Voice()
+        self.unnamed = False  # the last request came without the name
         self.pause_s = pause_s
         self.speaking = asyncio.Event()  # an utterance is open right now
+        self.hearing = False  # one is being worked out
+        self.tellers: set[asyncio.Task] = set()
         self.worker = asyncio.create_task(self._work())
 
     def feed(self, pcm: bytes) -> None:
         for ev in self.vad.feed(pcm, emit_speech=False):
             if ev.kind == "start":
+                self.free = self.awake()
                 self.speaking.set()
             elif ev.kind == "end":
                 self.speaking.clear()
                 if self.waiting.full():
                     self.waiting.get_nowait()  # the newest words matter most
-                self.waiting.put_nowait(ev.pcm)
+                self.waiting.put_nowait((ev.pcm, self.free))
+        if self.left > 0 and not (self.speaking.is_set() or self.hearing or self.session.turn_busy()) and self.waiting.empty():
+            self.left -= len(pcm) / 2 / RATE
+            self.tell(self.left > 0)
+
+    def awake(self) -> bool:
+        return self.left > 0 and not self.session.turn_busy()
+
+    def open(self) -> None:
+        """Called by name, or answered: no name is needed for a while."""
+        stay = going_on(self.data_dir())[0]
+        self.left = max(stay, WAKE_WINDOW_S)
+
+    def data_dir(self) -> str | None:
+        return getattr(getattr(self.session, "cfg", None), "data_dir", None)
+
+    def tell(self, attentive: bool) -> None:
+        """Lets the app show whether the name is needed."""
+        if attentive == self.told or attentive and not going_on(self.data_dir())[0]:
+            return
+        self.told = attentive
+        t = asyncio.create_task(self.session.emit("live.state", on=True, provider=self.name, fps=self.max_fps, audio_rate=RATE, attentive=attentive))
+        self.tellers.add(t)
+        t.add_done_callback(self.tellers.discard)
 
     async def _work(self) -> None:
         failed = False
         while True:
-            pcm = await self.waiting.get()
+            pcm, free = await self.waiting.get()
+            self.hearing = True
             try:
-                await self.hear(pcm)
+                await self.hear(pcm, free)
                 failed = False
             except asyncio.CancelledError:
                 raise
@@ -97,31 +158,50 @@ class LocalEars:
                     failed = True
                     await self.session.emit("error", code="audio", message="Voice failed. Still listening.")
                     print(f"hands-free voice: {type(exc).__name__}", flush=True)
+            finally:
+                self.hearing = False
 
-    async def hear(self, pcm: bytes) -> None:
+    async def hear(self, pcm: bytes, free: bool | None = None) -> None:
         s = self.session
         text = await self.words(pcm)
         if s.teach.on:  # everything said while the user shows how is the explanation, no wake word needed
             if text := clean_transcript(text):
                 await s.teach.heard(text)
             return
-        kind, request = addressed(text, awake=self.clock() < self.awake_until)
+        kind, request = addressed(text, awake=self.awake() if free is None else free)
         if not kind:
             return
+        stay, same = going_on(self.data_dir())
+        named = bool(addressed(text)[0])
+        if stay and kind != "stop":
+            heard = await asyncio.to_thread(speaker.print_of, pcm, RATE) if same else None
+            if not named and (HUM.match(request) or not self.voice.is_same(heard)):
+                return
+            self.voice.learn(heard, calling=named)
         if kind == "wake":
-            self.awake_until = self.clock() + WAKE_WINDOW_S
+            self.open()
             if not self.speaking.is_set():  # already going on: do not talk over the user
                 await s.emit("say", text=say("在"))
             return
-        self.awake_until = 0.0
+        if stay and kind == "request" and REST.match(request) and not s.turn_busy():
+            self.left = 0.0
+            self.tell(False)
+            await s.emit("say", text=say("好，有事再叫我。"))
+            return
+        self.left = 0.0
         if kind == "request":
-            kind, request = await self.whole(request)
+            kind, request = await self.whole(request, stay > 0 and same)
         if kind == "stop":
+            if stay:
+                self.open()
             if s.turn_busy():
                 await s.stop()
             return
         if s.turn_busy():  # a new request replaces the running one
             await s.stop()
+        self.unnamed = not named
+        if stay:
+            self.open()  # counts once the answer is given
         await s.listen(b"", transcript=request)
 
     async def words(self, pcm: bytes) -> str:
@@ -129,7 +209,7 @@ class LocalEars:
             return ""
         return await self.session.transcribe(pcm)
 
-    async def whole(self, request: str) -> tuple[str, str]:
+    async def whole(self, request: str, same: bool = False) -> tuple[str, str]:
         """The request with what was said after a short pause: "open Calculator,
         ... and multiply 7 by 8" is one request, not one and a stray sentence."""
         parts = [request]
@@ -140,7 +220,10 @@ class LocalEars:
                         await self.speaking.wait()
                 except TimeoutError:
                     break
-            kind, more = addressed(await self.words(await self.waiting.get()), awake=True)
+            pcm, _ = await self.waiting.get()
+            kind, more = addressed(await self.words(pcm), awake=True)
+            if same and kind == "request" and not self.voice.is_same(await asyncio.to_thread(speaker.print_of, pcm, RATE)):
+                break  # somebody else in the room
             if kind == "stop":
                 return "stop", ""
             if kind != "request":
@@ -150,4 +233,4 @@ class LocalEars:
 
     async def close(self) -> None:
         self.worker.cancel()
-        await asyncio.gather(self.worker, return_exceptions=True)
+        await asyncio.gather(self.worker, *self.tellers, return_exceptions=True)

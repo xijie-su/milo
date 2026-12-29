@@ -27,7 +27,7 @@
 |  | 有什么 | 要求 |
 |---|---|---|
 | **安卓** | 操作手机、悬浮米洛、语音、学习模式 | 安卓 11 以上，不用 root，不用 ADB |
-| **Mac** | 在后台或跟你一起操作电脑、语音、学习模式 | macOS 14 以上，苹果芯片 |
+| **Mac** | 在后台或跟你一起操作电脑、语音、学习模式、自动化任务、长记忆、唱歌 | macOS 14 以上，苹果芯片 |
 | **Windows**（预览版） | 当着你的面操作电脑、悬浮米洛、语音。暂时没有学习模式和设备之间派活 | Windows 10 2004 版以上，64 位 |
 | **苹果手机** | 聊天、语音、把活派给别的设备。苹果不允许应用操作别的应用 | iOS 18 以上，自己用 Xcode 编译 |
 
@@ -74,7 +74,7 @@ open ios/Milo.xcodeproj
 - [接上一个 AI](docs/connect-ai.zh-CN.md)：会员、密钥、自己的模型
 - [一个助手，三个模型](docs/local-models.zh-CN.md)：全放在自己家里跑，有实测速度、Qwen4 和 Muse 的成绩、启动参数
 - [对接说明](docs/integrate.zh-CN.md)：接你的工具（MCP）、让 Claude Code 或脚本派活、几台设备互联
-- [它怎么工作](docs/how-it-works.zh-CN.md) · [常见问题](docs/faq.zh-CN.md) · [一起做](CONTRIBUTING.md#一起做) · [安全问题](SECURITY.md#安全问题) · [更新记录](CHANGELOG.md)
+- [它怎么工作](docs/how-it-works.zh-CN.md) · [常见问题](docs/faq.zh-CN.md) · [一起做](CONTRIBUTING.md#一起做) · [安全问题](SECURITY.md#安全问题) · [更新记录](CHANGELOG.md) · [修过的毛病](docs/fixed-bugs.zh-CN.md)
 
 ## 怎么来的
 

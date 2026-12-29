@@ -12,7 +12,8 @@ android {
     compileSdk = 37
     androidResources {
         noCompress += listOf("bin", "head")
-        ignoreAssetsPattern = "!.DS_Store:!*.webp" // The flat portraits beside the heads are for the Mac; the app has them as drawables.
+        // The flat portraits beside the heads are for the Mac (the app has them as drawables), the .py beside speaker.onnx for its brain.
+        ignoreAssetsPattern = "!.DS_Store:!*.webp:!*.py:!__pycache__"
     }
 
     defaultConfig {
@@ -21,13 +22,15 @@ android {
         testInstrumentationRunner = "com.phoneuse.bench.OfflineNavigationBench"
         minSdk = 30
         targetSdk = 36
-        versionCode = 15
-        versionName = "1.0.0"
+        versionCode = 16
+        versionName = "1.1.0"
     }
 
     sourceSets["main"].assets {
         // The secretaries' heads, one copy for the phone and the computer.
         srcDir("../../shared")
+        // speaker.onnx: whose voice it is, the same file the computer uses.
+        srcDir("../../mac/src/freefall/audio")
         // Your own app guides (assets/guides/<package>.txt) that stay out of the repository.
         System.getenv("MILO_PRIVATE")?.let { srcDir("$it/android/assets") }
     }
@@ -80,6 +83,11 @@ android {
     // Compressed dex keeps the download small enough to attach to an email (about 75MB uncompressed).
     packaging {
         dex { useLegacyPackaging = true }
+        jniLibs {
+            useLegacyPackaging = true
+            // 16 MB for each kind of chip: only phones get it. Elsewhere every voice counts as the same (voice/Speaker.kt).
+            excludes += listOf("armeabi-v7a", "x86", "x86_64").map { "lib/$it/libonnxruntime*.so" }
+        }
     }
     buildFeatures {
         compose = true
@@ -104,6 +112,8 @@ dependencies {
     implementation(libs.savedstate)
     implementation(libs.exifinterface)
     implementation(libs.osmdroid)
+    // Whose voice it is (voice/Speaker.kt).
+    implementation(libs.onnxruntime)
     // Place routines: geofences (Galaxy phones have Play services; without them place routines are off).
     implementation(libs.play.services.location)
     // Claude (Anthropic API key). Its Jackson Kotlin module needs kotlin-reflect at the compiler's version.

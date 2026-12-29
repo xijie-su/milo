@@ -10,6 +10,7 @@
 首次体验需要米洛在本机启动自己的大脑（设置 > 大脑）。	Pour un premier lancement, Milo doit démarrer son propre cerveau sur cet appareil (Réglages > Cerveau).
 正在启动大脑	Démarrage du cerveau
 没有可对话的大脑：实时模式已关闭	Aucun cerveau à qui parler : le mode en direct est désactivé
+在听：接着说就行，不用再喊名字	À l'écoute : continuez, sans dire le nom
 {0} · {1} 帧/秒	{0} · {1} ips
  或者返回并选择演示模型。	 ou revenez et choisissez le modèle de démo.
 找出屏幕上最显眼的按钮，并说明它的作用。预演：不要改动任何东西。	Trouvez le bouton le plus visible à l'écran et expliquez son rôle. Répétition : ne changez rien.
@@ -48,6 +49,14 @@
 已指向	Pointé
 指向了“{0}”	A pointé « {0} »
 已清除标注	Annotations effacées
+自动化任务	Automatisations
+说“每天早上八点帮我……”或“二十分钟后提醒我……”就行。它把事情拆成步骤，到点自己做；做成一次，就把走通的办法记成做法，以后照着来。付款、删除照样先问你。到点时电脑要开着、没锁屏，你也没在用；等半个小时还不行，就跳过这一次。	Dites « chaque matin à 8 h… » ou « dans 20 minutes, rappelle-moi… ». Milo le découpe en étapes et le fait tout seul à l’heure dite. Une fois que cela a marché, il garde la méthode et la suit ensuite. Avant de payer ou de supprimer, il vous demande toujours. À ce moment-là, le Mac doit être allumé et déverrouillé, et vous ne devez pas l’utiliser ; au bout d’une demi-heure, cette fois est sautée.
+还没有自动化任务。	Pas encore d’automatisation.
+现在跑一次	Lancer maintenant
+收起	Réduire
+看步骤	Voir les étapes
+删除	Supprimer
+已经有做法	Méthode gardée
 未安装 Codex CLI。请安装（github.com/openai/codex），然后在这里登录。	Codex CLI n'est pas installé. Installez-le (github.com/openai/codex), puis connectez-vous ici.
 登录已取消。	Connexion annulée.
 使用 ChatGPT 订阅	Utiliser l'abonnement ChatGPT
@@ -97,7 +106,6 @@
 未能写入钥匙串，请重试。	Échec de l'écriture dans le trousseau. Veuillez réessayer.
 只在需要时问。会把你的问题发给它，有时还有当时屏幕上的文字，不发画面；用外面的 AI 会花那边的额度。	Seulement si nécessaire. Votre question lui est envoyée, parfois avec le texte à l'écran, jamais l'image ; une IA externe consomme son propre quota.
 外接工具（MCP）	Outils connectés (MCP)
-删除	Supprimer
 名字	Nom
 命令，或者 https 地址	Une commande ou une adresse https
 添加	Ajouter
@@ -161,6 +169,9 @@
 先看看效果：试试“{0}”	Voyez le résultat : essayez « {0} »
 再试一次“{0}”	Réessayez « {0} »
 先看看效果：试试 {0}	Voyez le résultat : essayez {0}
+纯开源 · 纯免费 · 谨防非正版木马病毒	Open source · Gratuit · Méfiez-vous des copies non officielles
+米洛纯开源、纯免费，能看屏幕并操作电脑。切勿下载任何非正版或第三方修改版，极易遭遇木马病毒、恶意插件与窃密风险！官方下载只有两处：国内 modelscope.cn/models/xijie233333/milo，国外 github.com/xijie-su/milo/releases。安装前核对 SHA-256 校验值。	Milo est 100 % open source et gratuit, avec accès à l'écran et aux clics. Ne téléchargez jamais de copies non officielles (risque élevé de chevaux de Troie, virus et plugins malveillants) ! Téléchargez uniquement depuis github.com/xijie-su/milo/releases / modelscope.cn/models/xijie233333/milo et vérifiez le SHA-256.
+许可协议：个人及年营收 100 万美元以下团队免费开源；年营收超过 100 万美元的商业机构须通过邮件协商商业授权（在「设置 › 关于 › 留言给开发者」或 GitHub 联系获取授权邮箱）。	Licence : gratuit et open source pour un usage personnel et les entités jusqu'à 1 000 000 USD de CA annuel. Au-delà de 1 000 000 USD, une licence commerciale par e-mail est requise (contact via Réglages › À propos › Écrire au développeur ou GitHub).
 演示模型	Modèle de démo
 只是看看？用演示模型	Juste curieux ? Utilisez le modèle de démo
 无需密钥、无需联网的脚本演示模型，供初次体验	Un modèle de démo scripté, sans clé ni connexion, pour un premier aperçu
@@ -246,6 +257,11 @@ Jev 的结果：Jev Lindqvist	Résultat de Jev : Jev Lindqvist
 整个屏幕	Tout l'écran
 仅一个应用	Une seule app
  现在打开，或稍后在「设置 > 隐私」中打开。	 Activez-le maintenant, ou plus tard dans Réglages > Confidentialité.
+正版安全与开源协议确认	Confirmation d'origine officielle et de licence
+米洛纯开源、纯免费，切勿下载非正版以免遭遇木马病毒或恶意插件。个人及年营收 100 万美元以下团队免费开源；年营收超 100 万美元需通过邮件协商商业授权（应用内「关于 › 留言」或 GitHub 获取邮箱）。	Milo est open source et gratuit : évitez toute copie non officielle (risque de virus/plugins malveillants). Gratuit jusqu'à 1 M USD de CA annuel ; licence commerciale par e-mail au-delà (via À propos › Écrire ou GitHub).
+我已确认米洛来自官方正版渠道，并同意上述许可协议	Je confirme la source officielle et j'accepte la licence
+同意开源与商业许可协议	Accepter la licence open source et commerciale
+勾选确认官方正版渠道，并同意个人与年营收 100 万美元以下免费开源、超过 100 万美元需商业授权条款。	Confirmez la source officielle et acceptez la gratuité jusqu'à 1 M USD de CA et la licence commerciale au-delà.
 共享应用	Applis partagées
 选择应用	Choisir les applis
 选择仅共享的应用	Choisir les applis à partager
@@ -353,6 +369,8 @@ Jev 的结果：Jev Lindqvist	Résultat de Jev : Jev Lindqvist
 无法连接	Connexion impossible
 就绪	Prêt
 其他模型	Autres modèles
+音量：只管我自己的声音	Volume : seulement ma voix
+音量	Volume
 设置	Réglages
 停止聆听	Arrêter d'écouter
 说话	Parler
@@ -372,9 +390,13 @@ Jev 的结果：Jev Lindqvist	Résultat de Jev : Jev Lindqvist
 一边看一边操作，同时听你说话	Regarde l'écran et agit, tout en vous écoutant
 实时模式	Mode en direct
 演示模型始终以预演（或指导）模式运行：只规划，不点击。	Le modèle de démo fonctionne toujours en mode répétition (ou coaching) : il planifie sans cliquer.
+关闭	Fermer
+系统	Système
+未选	Aucun
+未开	Désact.
+选择或加载{0}	Choisir ou charger {0}
 发生了什么	Ce qui s'est passé
 回答	Répondre
-关闭	Fermer
 复制	Copier
 插入	Insérer
 通过安全检查，在当前模式下把答案输入到你刚才所在的输入框。	Passe le contrôle de sécurité et saisit la réponse dans le champ où vous vous trouviez, dans le mode actuel.
@@ -393,8 +415,11 @@ Jev 的结果：Jev Lindqvist	Résultat de Jev : Jev Lindqvist
 退出	Quitter
 {0} 分钟	{0} min
 {0} 小时	{0} h
+取消静音	Rétablir le son
+静音	Couper le son
 通用	Général
 语音	Voix
+创作	Créer
 用量	Utilisation
 安全	Sécurité
 快捷键	Raccourcis
@@ -442,7 +467,6 @@ Jev 的结果：Jev Lindqvist	Résultat de Jev : Jev Lindqvist
 当本机的大脑地址没有响应时，米洛会用你的模型和密钥启动一个。	Si l'adresse du cerveau local ne répond pas, Milo en démarre un avec votre modèle et votre clé.
 服务商和模型	Fournisseur et modèle
 已连接	Connecté
-密钥	Clé
 什么会离开你的 Mac	Ce qui quitte votre Mac
 米洛运行时，你正在用的显示器上的所有窗口都会发送给模型，连同你的声音和你正在用的应用的文字。	Pendant que Milo est en marche, toutes les fenêtres de l'écran que vous utilisez sont envoyées au modèle, ainsi que votre voix et le texte des applications en cours.
 只发送该应用的窗口，其余全部遮黑；米洛也只在该应用里读取和操作。	Seule la fenêtre de cette application est envoyée, le reste est masqué ; Milo lit et agit uniquement dans cette application.
@@ -456,6 +480,7 @@ Jev 的结果：Jev Lindqvist	Résultat de Jev : Jev Lindqvist
 打开的软件切到最前面	Passer les applications ouvertes au premier plan
 只在看整个屏幕时有效。打开：它打开的软件会切到最前，你和模型都能看到。关闭：后台模式下，软件留在你的窗口后面。鼠标不会移动。	Uniquement actif en affichage plein écran. Activé : les applications ouvertes par Milo passent au premier plan, visibles par vous et par le modèle. Désactivé : en mode arrière-plan, les applications restent derrière votre fenêtre. Le curseur ne bouge pas.
 权限	Autorisations
+按键	Touches
 按住说话	Maintenez pour parler
 打开指令框	Ouvrir la barre de commande
 停止一切	Tout arrêter
@@ -468,6 +493,11 @@ Jev 的结果：Jev Lindqvist	Résultat de Jev : Jev Lindqvist
 格式	Format
 24 kHz 单声道，40 毫秒一块	24 kHz mono, blocs de 40 ms
 按住说话键时麦克风会打开，实时模式开启期间保持打开。所选的麦克风被拔掉后会回退到系统默认。	Le micro s'active lorsque vous maintenez la touche de parole, et reste actif tant que le mode en direct est activé. Si le micro sélectionné est débranché, on revient au micro par défaut du système.
+喊一次名字之后	Après avoir dit le nom
+每句话都要先喊名字	Dire le nom à chaque fois
+接着听 {0} 秒	Écouter encore {0} secondes
+只听刚才喊它的那个人	Seulement la personne qui a appelé
+喊一次名字就能一直聊：它答完，在这段时间里接着说就行。说“没事了”就结束。旁边别人说的话它不接；声音只在本机比对，不存下来。	Dites le nom une fois et continuez : après chaque réponse, parlez dans ce délai. Dites « that's all » pour finir. Les autres personnes sont ignorées ; les voix sont comparées sur ce Mac seulement et jamais enregistrées.
 语音留在本机	La voix reste sur cet appareil
 你的语音由本机的 Whisper 服务器转成文字（{0}），绝不发送到云端。请求的文字仍会发给你选的模型。开启期间实时模式会关闭，因为它会把语音发给模型。服务器设置一次即可：见 README 的「Voice that stays on your Mac」一节。	Votre voix est transcrite par un serveur Whisper local ({0}) et n'est jamais envoyée dans le cloud. Le texte de la requête est quand même envoyé au modèle que vous choisissez. Le mode en direct se coupe tant que cette option est active, car il envoie l'audio au modèle. Le serveur se configure une seule fois : voir la section « Voice that stays on your Mac » du README.
 {0} 已在下方语音识别中选中。它在使用时实时模式会关闭，即使这个开关是关的。	{0} est sélectionné pour la reconnaissance vocale ci-dessous. Le mode en direct se coupe pendant son utilisation, même si cet interrupteur est désactivé.
@@ -482,6 +512,8 @@ OpenAI（云端）	OpenAI (cloud)
 服务地址	Adresse du serveur
 采样率	Fréquence d’échantillonnage
 语速	Vitesse de parole
+语音模型设置	Modèle vocal
+去「模型 › 语音」选择与加载	Choisir et charger dans Modèle › Voix
 测试	Tester
 由你自己的语音服务器生成，文字不上公网。连不上时自动改用苹果自带的声音。说话键或 Esc 立即停止。	Généré par votre propre serveur vocal — le texte ne quitte pas le réseau local. Repli sur la voix intégrée d'Apple s'il ne peut pas se connecter. Touche de parole ou Esc pour arrêter.
 回复的文字会发给 OpenAI，用你在 Codex 里登录的 ChatGPT 会员来念。第一句要等几秒接通。这是 OpenAI 还在试验的功能，不通时自动改用苹果自带的声音。	Le texte de chaque réponse est envoyé à OpenAI et lu avec le forfait ChatGPT connecté dans Codex. La première phrase demande quelques secondes de connexion. OpenAI considère encore cette fonction comme expérimentale ; en cas d'échec, la voix du Mac prend le relais.
@@ -492,12 +524,14 @@ OpenAI（云端）	OpenAI (cloud)
 学会的做法	Méthodes apprises
 说“{0}，学习模式，我教你发日报”，或点下面的按钮，然后自己做一遍，边做边说，做完说“教完了”。它看着你点了什么、听你说的，写成做法；以后让它做同一件事就照着做。学的时候，画面和你说的话只发给你选的模型，学完就丢；密码框不看。做法保存在本机的 ~/.freefall/lessons.json。	Dites « {0}, mode apprentissage, je vais t'apprendre à envoyer un rapport quotidien », ou cliquez sur le bouton ci-dessous, puis faites-le vous-même en commentant à voix haute, et dites « c'est fini » une fois terminé. Milo observe ce que vous cliquez et écoute ce que vous dites, puis rédige une méthode ; la prochaine fois que vous lui confiez la même tâche, il la suit. Pendant l'apprentissage, l'écran et vos paroles ne sont envoyés qu'au modèle choisi, puis supprimés ; les champs de mot de passe sont ignorés. Les méthodes sont enregistrées dans ~/.freefall/lessons.json sur cet appareil.
 还没有教过它。	Vous ne lui avez encore rien appris.
-收起	Réduire
-看步骤	Voir les étapes
 现在教它一件事	Lui apprendre quelque chose maintenant
 记忆	Mémoire
 记住我最近的任务和偏好（说“记住……”“以后……”就会存成偏好）	Se souvenir de mes tâches et préférences récentes (dites « souviens-toi… » ou « à partir de maintenant… » pour enregistrer une préférence)
 只保存在本机的 ~/.freefall/memory.json 中（只有你能读取）。每次请求会把简短摘要发给所选模型，让它结合你的情况规划。除此之外不会离开本机。	Enregistré uniquement dans ~/.freefall/memory.json sur cet appareil (vous seul pouvez le lire). Un court résumé est envoyé avec chaque requête pour que le modèle planifie en tenant compte de votre situation. Rien d'autre ne quitte cet appareil.
+长记忆：一直记得你说过的事，和以前让它做过的事	Mémoire longue : retient toujours ce que vous lui avez dit et ce qu’il a fait pour vous
+姓名、习惯、日期这类你说过的事，和每次让它做了什么、结果怎样，都只记在本机的 ~/.freefall/long-memory.json 中（只有你能读取）。每次只挑有关的几条发给所选模型。密码、验证码、卡号不记。	Noms, habitudes, dates et autres choses que vous lui dites, ainsi que chaque demande et son résultat, sont gardés uniquement dans ~/.freefall/long-memory.json sur ce Mac (vous seul pouvez le lire). À chaque fois, seuls les quelques éléments utiles sont envoyés au modèle choisi. Jamais de mots de passe, de codes ni de numéros de carte.
+记得	Retient
+做过的事记着 {0} 件，占 {1}。	{0} demandes gardées, {1}.
 还没有保存的记忆。	Aucune mémoire enregistrée pour l'instant.
 偏好	Préférences
 任务	Tâches
@@ -514,6 +548,7 @@ OpenAI（云端）	OpenAI (cloud)
 删除所有备注	Supprimer toutes les notes
 这个应用的所有备注都会被删除，且无法撤销。	Toutes les notes de cette app seront supprimées. Impossible de revenir en arrière.
 版本 {0}。模型随你换。	Version {0}. Changez le modèle quand vous voulez.
+纯开源免费（个人及年营收 100 万美元以下团队）；年营收超 100 万美元需商业授权（通过下方留言或 GitHub 联系获取授权邮箱协商）。上游 Freefall 保留 MIT 许可。	Open source et gratuit pour particuliers et entités jusqu'à 1 M USD de CA annuel ; licence commerciale requise au-delà de 1 M USD (contact ci-dessous ou GitHub). Freefall d'origine reste sous licence MIT.
 留言给开发者	Écrire au développeur
 留言	Message
 哪里好用，哪里不好用，还想要什么	Ce qui marche, ce qui coince, ce qui manque
@@ -530,6 +565,7 @@ OpenAI（云端）	OpenAI (cloud)
 在米洛启动前	Avant le lancement de Milo
 请按键	Appuyez sur une touche
 无	Aucune
+雨后的小镇	Village après la pluie
 语音识别	Reconnaissance vocale
 语音识别使用	La reconnaissance vocale utilise
 （本机）	(cet appareil)
@@ -538,6 +574,168 @@ OpenAI（云端）	OpenAI (cloud)
 本机语音识别需要 Python 3.12 或 3.13。请安装 Python 3.13，删除米洛目录中的 .venv 文件夹，然后运行：make app	La reconnaissance vocale locale nécessite Python 3.12 ou 3.13. Installez Python 3.13, supprimez le dossier .venv dans le dossier Milo, puis exécutez « make app ».
 你的语音会发到云端服务。在下面下载一个模型（来自 Hugging Face），即可在本机转写，无需密钥。	Votre voix est envoyée à un service en ligne. Téléchargez un modèle ci-dessous (depuis Hugging Face) pour transcrire sur cet appareil, sans clé.
 用于说话键。你的语音留在本机；说出的话转成的文字仍会发送给模型。本机语音模型使用期间，实时模式会保持关闭，因为它会把语音发给模型。	Pour la touche de parole. Votre voix reste sur cet appareil ; le texte transcrit, lui, est envoyé au modèle. Le mode temps réel reste désactivé tant que le modèle vocal local est utilisé, car il envoie votre voix au modèle.
+图片	Images
+视频	Vidéos
+音乐	Musique
+谁来做	Qui le fait
+谷歌会员做视频只能在它自己的网页里点。	Avec l’abonnement Google, les vidéos ne se font que sur sa propre page.
+复制这句话，打开网页	Copier ce texte et ouvrir la page
+5 秒的约做 {0} 秒	Environ {0} s pour 5 s de vidéo
+5 秒的约做 {0} 分钟	Environ {0} min pour 5 s de vidéo
+约 {0} 秒一张	Environ {0} s par image
+5 秒约扣 73 积分	Environ 73 crédits pour 5 s
+一张约扣 2 积分	Environ 2 crédits par image
+算在会员用量里	Compris dans votre abonnement
+不花钱，不上公网	Gratuit, rien sur Internet
+没连上	Non connecté
+装好了	Installé
+登录好了	Connecté
+没装	Non installé
+没登录	Non connecté
+正在看…	Vérification…
+没查出来	Vérification impossible
+用腾讯 WorkBuddy 里的 MiniMax H3 快速版，自带声音，会说话。说的话和图会发给腾讯。	Utilise MiniMax H3 Highspeed de Tencent WorkBuddy, avec du son et des voix. Vos mots et vos images sont envoyés à Tencent.
+用腾讯 WorkBuddy 的会员，最快，中文字写得对，2048 高清。说的话和图会发给腾讯。	Utilise votre abonnement Tencent WorkBuddy : le plus rapide, écrit bien le chinois, 2048 pixels. Vos mots et vos images sont envoyés à Tencent.
+用 ChatGPT 会员，画得最细。要先装 Codex 并登录。说的话和图会发给 OpenAI。	Utilise votre abonnement ChatGPT : les images les plus fines. Installez d’abord Codex et connectez-vous. Vos mots et vos images sont envoyés à OpenAI.
+用 Google 会员。要先装 Antigravity 命令行（agy）并登录，人多时会排不上。说的话和图会发给谷歌。	Utilise votre abonnement Google. Installez d’abord la ligne de commande Antigravity (agy) et connectez-vous ; c’est parfois saturé. Vos mots et vos images sont envoyés à Google.
+用你自己的机器，说的话和图只送到那台机器。地址在下面填。	Utilise votre propre machine : vos mots et vos images ne vont que là. Indiquez son adresse ci-dessous.
+想要什么	Ce que vous voulez
+形状	Format
+方形	Carré
+横屏	Paysage
+竖屏	Portrait
+高清	Haute définition
+四倍大小，要多等一会儿	Quatre fois plus grand ; un peu plus long
+多长	Durée
+改图	Modifier
+开始做	Créer
+要改哪里？比如：把伞改成红色	Que changer ? Ex. : le parapluie en rouge
+想要一张什么图？要写的字放在引号里	Quelle image ? Mettez le texte à écrire entre guillemets
+让这张图怎么动？比如：她转过头笑了	Quel mouvement ? Ex. : elle se retourne et sourit
+想要一段什么视频？里面有什么声音也可以说	Quelle vidéo ? Vous pouvez aussi décrire les sons
+不用这张图	Ne pas utiliser cette image
+改一张图…	Modifier une image…
+从图开始…	Partir d'une image…
+排队中	En attente
+不要了	Annuler
+在访达里显示	Afficher dans le Finder
+改这张	Modifier celle-ci
+让它动起来	L'animer
+再用这句话	Réutiliser ce texte
+删掉	Supprimer
+跟它说一句也能做	Il suffit aussi de le demander
+打开后说“画一张……”“把刚才那张改成……”“做一段视频”就行。	Une fois activé, dites « dessine… », « change la dernière en… » ou « fais une vidéo de… ».
+创作服务	Serveur de création
+做好的存在“图片/米洛”。	Les œuvres finies sont enregistrées dans Images/米洛.
+写一首关于什么的歌？或者写一首现成的歌名	Une chanson sur quoi ? Ou le titre d'une chanson existante
+什么歌	Quelle chanson
+写一首新歌	Écrire une chanson
+写一首歌唱给我听：{0}	Écris une chanson et chante-la-moi : {0}
+翻唱这首	Reprendre cette chanson
+翻唱《{0}》	Reprends « {0} »
+翻唱正在放的	Reprendre ce qui passe
+翻唱一个文件…	Reprendre un fichier…
+唱歌还没有打开。	Le chant n'est pas encore activé.
+去打开	Activer
+翻唱别人的歌只适合自己听，公开发布要先拿到授权。	Les reprises sont réservées à votre écoute ; demandez l'autorisation avant de publier.
+翻唱	Reprendre
+正在唱《{0}》	Chante « {0} »
+停	Arrêter
+刚唱过《{0}》	Vient de chanter « {0} »
+再听一遍	Réécouter
+唱的时候，这里会写着做到哪一步。	Pendant le chant, chaque étape s'affiche ici.
+操作模型	Action
+军师模型	Expert
+语音模型	Voix
+唱歌模型	Modèle de chant
+看屏幕、动手	Voit et agit
+难题、拆步骤	Défis & étapes
+开口念话	Lecture vocale
+作曲、翻唱	Chansons et reprises
+连不上 {0}。看看语音服务开着没有。	Impossible de joindre {0}. Vérifiez que le serveur vocal est lancé.
+加载失败：{0}	Échec du chargement : {0}
+本地{0}	Local{0}
+本机默认	Local par défaut
+ChatGPT 语音	Voix ChatGPT
+仅显示文字	Texte seul
+在内存里	En mémoire
+休眠待命	En veille
+本地 · {0}	Local · {0}
+ChatGPT 会员	Abonnement ChatGPT
+本机系统	Système
+OpenAI 云端	OpenAI cloud
+操作模型（看屏幕、动手）	Modèle d'action (voit et clique)
+模型来源	Source du modèle
+本地 / 自建	Local / Auto-hébergé
+会员订阅	Abonnement
+云端 API	API cloud
+操作服务	Serveur d'action
+名字，比如：4090 显卡机	Nom, ex. PC 4090
+支持 Seppia、oMLX、Ollama、LM Studio 等。外部机器请用 https 或转到本机端口。	Compatible Seppia, oMLX, Ollama, LM Studio, etc. Utilisez https ou un tunnel local pour une machine distante.
+当前模型名	Modèle actif
+订阅方式	Abonnement
+大脑连接与高级选项	Connexion au cerveau et options avancées
+大脑地址	Adresse du cerveau
+当本机大脑地址没有响应时，用你选的操作模型和密钥自动启动。	Lance automatiquement un cerveau local avec votre modèle d'action et votre clé si l'adresse ne répond pas.
+现在用的军师	Expert actuel
+军师模型（难题、拆步骤）	Modèle expert (défis et étapes)
+启用军师模型	Activer le modèle expert
+平时由操作模型干活；遇到难题、拆长任务或卡住时才请教军师。只发文字，不发屏幕画面。	Le modèle d'action gère le quotidien ; l'expert n'est consulté qu'en cas de blocage ou de tâche longue. Texte seul, sans capture.
+军师来源	Source de l'expert
+云端服务商	Fournisseur cloud
+军师服务	Serveur expert
+名字，比如：M3 Ultra DeepSeek	Nom, ex. M3 Ultra DeepSeek
+支持纯文本大模型（如 DeepSeek），无需视觉能力。支持本机端口或 https 地址。	Prend en charge les modèles texte seul (comme DeepSeek), sans vision. Ports locaux ou https uniquement.
+加载并设为军师	Charger et définir comme expert
+设为军师	Définir comme expert
+正在看军师服务上有哪些模型…	Vérification des modèles sur le serveur expert…
+军师模型名	Nom du modèle expert
+军师服务商	Fournisseur expert
+现在用的语音	Voix actuelle
+语音模型（开口念话）	Modèle vocal (lecture vocale)
+打开后米洛会边显示文字边开口回复；语音模型独立选择与加载，不影响操作和军师。	Lit les réponses à voix haute avec le texte. Choisi et chargé indépendamment des modèles Action et Expert.
+只管米洛说话、唱歌和试听，不动电脑的总音量。	Seulement la voix, les chansons et les essais de Milo. Le volume du Mac ne change pas.
+语音来源	Source vocale
+本地服务	Local
+系统语音	Système
+语音服务	Serveur vocal
+名字，比如：ZONOS3 语音机	Nom, ex. serveur ZONOS3
+兼容 OpenAI /v1/audio/speech，支持 SSE 流式念话与 token 统计。仅允许本机或 https。	Compatible OpenAI /v1/audio/speech ; gère le streaming SSE et les tokens. Localhost ou https uniquement.
+预热加载	Charger le modèle
+正在检查语音服务状态…	Vérification du serveur vocal…
+模型名与采样率	Modèle et fréquence
+音色	Voix
+试听	Écouter
+由你自己的语音服务器生成，文字不上公网。休眠时首次出声可先点「预热加载」，连不上时自动退回苹果自带声音。	Généré par votre serveur vocal sans envoi en ligne. Cliquez sur Charger le modèle pour le réveiller ; bascule sur la voix du Mac sinon.
+通过你登录过的 Codex CLI 走 ChatGPT 会员语音，不用密钥，连不上时自动退回苹果自带声音。	Utilise la voix ChatGPT via Codex CLI sans clé API ; bascule sur la voix du Mac en cas d'échec.
+在本机朗读：无需密钥，什么都不会离开你的电脑。	Parle sur ce Mac : sans clé, rien ne quitte votre ordinateur.
+用你的 OpenAI 密钥在云端边生成边播放。	Diffuse l'audio depuis le cloud avec votre clé OpenAI.
+需要保存 OPENAI_API_KEY（见下方「全部 API 密钥」）。	Nécessite OPENAI_API_KEY (voir Toutes les clés API ci-dessous).
+连不上	Injoignable
+唱歌模型（作曲、翻唱）	Modèle de chant (chansons et reprises)
+让它会唱歌	Le laisser chanter
+打开后说“唱首歌给我听”就行：它写词，唱歌服务作曲，再换成它自己的嗓子唱出来。	Activez-le et dites « chante-moi une chanson » : il écrit les paroles, le serveur compose la musique et il chante avec sa propre voix.
+唱歌服务	Serveur de chant
+加载	Charger
+谁来唱	Qui chante
+跟着人物	Comme l'assistant
+模型自己的歌手	Le chanteur du modèle
+试一试	Essayer
+唱一段	Chanter
+翻唱一首…	Reprendre une chanson…
+留着的歌	Chansons gardées
+{0} 首，{1}	{0} chansons, {1}
+现在清掉翻唱	Effacer les reprises
+翻唱多久没听就自动删	Supprimer les reprises non écoutées après
+{0} 天	{0} jours
+它自己写的歌不按天数删，只在攒得太多时从最久没听的删起。	Les chansons qu’il a écrites ne sont pas supprimées selon leur âge ; seulement s’il y en a trop, en commençant par les moins écoutées récemment.
+歌词和歌只送到你填的这台机器，不上公网。翻唱别人的歌只适合自己听，公开发布要先拿到授权。	Les paroles et les chansons ne vont qu'au serveur indiqué. Les reprises sont pour votre écoute personnelle ; demandez l'autorisation avant de les publier.
+接上以后，有合适的工具它会直接用，不用去屏幕上点。会改东西的工具先问你一声。	Une fois connectés, Milo utilise les outils directement au lieu de cliquer. Ceux qui modifient des données demandent d'abord.
+全部 API 密钥	Toutes les clés API
+密钥	Clé
+密钥保存在系统钥匙串中，仅在启动本机大脑时作为环境变量传入，不写入日志也不上传。	Stockées dans le trousseau système et passées uniquement en variables d'environnement au cerveau local ; jamais journalisées ni envoyées.
+已保存	Enregistrée
+粘贴密钥（{0}）	Coller la clé ({0})
 检查更新…	Rechercher des mises à jour…
 正在检查更新…	Recherche de mises à jour…
 下载米洛 {0}…	Téléchargement de Milo {0}…
@@ -564,7 +762,6 @@ GLM-5.3-Flash：更省积分	GLM-5.3-Flash : consomme moins de crédits
 Hy4.1 flash：不扣积分，慢一倍	Hy4.1 flash : sans crédits, deux fois plus lent
 GLM-5.4：适合请教难题	GLM-5.4 : pour les questions difficiles
 在弹出的网页里点一下确认；没登录过的用微信扫码。	Confirmez sur la page qui s’est ouverte ; la première fois, scannez avec WeChat.
-登录好了	Connecté
 登录 WorkBuddy	Se connecter à WorkBuddy
 登录过就不用再点	Une seule fois suffit
 换个模型	Autres modèles
@@ -585,6 +782,7 @@ GLM-5.4：适合请教难题	GLM-5.4 : pour les questions difficiles
 实时模式（喊“{0}”）	Mode en direct (dites « {0} »)
 换一位秘书	Changer de secrétaire
 换声音	Changer de voix
+模型选择与加载	Modèles et chargement
 收起桌面头像	Masquer l'avatar sur le bureau
 {0} 已被其他应用占用，请换一个快捷键。	{0} est déjà utilisé par une autre app. Choisissez un autre raccourci.
 {0}。按住 {1} 说话。	{0}. Maintenez {1} pour parler.
@@ -639,7 +837,6 @@ GLM-5.4：适合请教难题	GLM-5.4 : pour les questions difficiles
 已暂停	En pause
 出错了	Erreur
 做好了	Terminé
-看屏幕、动手	Voit et agit
 军师	Expert
 声音	Son
  万	 k
@@ -659,12 +856,32 @@ GLM-5.4：适合请教难题	GLM-5.4 : pour les questions difficiles
 读入 {0} · 写出 {1} · {2} 次	Lecture {0} · Écriture {1} · {2} fois
 平均 {0} 秒出声	parle au bout de {0} s
 平均 {0} 秒一次	{0} s en moyenne
+自己的机器	Ma machine
+这个会员的额度用完了，换一家试试。	Cet abonnement est épuisé pour le moment. Essayez-en un autre.
+那边现在人太多，过一会儿再试，或者换一家。	Il y a trop de monde. Réessayez plus tard ou prenez-en un autre.
+还没登录。	Pas encore connecté.
+它没有交出东西来。	Il n’a rien rendu.
+这台电脑上没装 {0}。	{0} n’est pas installé sur cet ordinateur.
+等了太久，没等到。	Trop d’attente, rien n’est arrivé.
 打开「辅助功能」才能看屏幕	Activez « Accessibilité » pour que Milo puisse voir l'écran
 光标在密码框里，先不看屏幕	Le curseur est dans un champ de mot de passe, Milo ne regarde pas l'écran pour l'instant
 看不出光标是不是在密码框里，先不看屏幕。点一下那个应用就继续。	Milo ne peut pas savoir si le curseur est dans un champ de mot de passe, il ne regarde pas l'écran pour l'instant. Touchez cette app pour continuer.
 看不出这个网页有没有密码框，先不看屏幕。点一下网页就继续。	Milo ne peut pas savoir si cette page a un champ de mot de passe, il ne regarde pas l'écran pour l'instant. Touchez la page pour continuer.
 这个网页太长，查不完有没有密码框。点一下要填的地方就继续。	Cette page est trop longue pour vérifier la présence d'un champ de mot de passe. Touchez le champ à remplir et Milo continuera.
 读不到这个网页的内容，没法查有没有密码框，先不看屏幕。	Milo ne parvient pas à lire le contenu de cette page et ne peut donc pas vérifier s'il y a un champ de mot de passe. Il ne regarde pas l'écran pour l'instant.
+放不出来。	Lecture impossible.
+听不到电脑里的声音：要先在系统设置里允许录屏。	Le son de l'ordinateur n'est pas audible : autorisez d'abord l'enregistrement de l'écran dans Réglages Système.
+没听到有歌在放。先放着歌，再说“翻唱正在放的这首”。	Aucune chanson en cours. Lancez-en une, puis dites « reprends la chanson en cours ».
+没听到有歌在放。先放着歌再说一遍；系统要是问能不能听电脑里的声音，点“允许”。	Aucune chanson en cours. Lancez-en une et redites-le. Si le système demande si Milo peut écouter le son de l’ordinateur, autorisez-le.
+正在放的这首	La chanson en cours
+这首歌没唱成：{0}	La chanson n'a pas abouti : {0}
+这个文件打不开，或者太大（最多 80 MB）。	Ce fichier ne s'ouvre pas ou est trop volumineux (80 Mo maximum).
+唱歌服务的地址要在本机，或者以 https:// 开头。	Le serveur de chant doit être sur cet ordinateur ou commencer par https://.
+连不上唱歌服务。	Le serveur de chant est injoignable.
+正在听现在放的歌	Écoute de la chanson en cours
+正在作曲	Composition
+正在分开人声和伴奏	Séparation de la voix et de la musique
+正在换成你的助理的嗓子	Passage à la voix de votre assistant
 沉稳男声	Voix masculine posée
 低沉磁性男声	Voix masculine grave et magnétique
 温暖男声	Voix masculine chaleureuse
@@ -686,6 +903,10 @@ Maple（女声）	Maple (voix de femme)
 好，换成{0}了，你听听怎么样？	Voilà, c'est {0}. Qu'en pensez-vous ?
 、	, 
 我有{0}个男声：{1}。还有女声：{2}。想换就说，换成年轻男声。	J'ai {0} voix masculines : {1}. Et voici les voix féminines : {2}. Pour changer, dites simplement « passe à la voix masculine jeune ».
+创作服务的地址要在本机，或者以 https:// 开头。	Le serveur de création doit être sur ce Mac ou commencer par https://.
+连不上创作服务。看看那台机器开着没有。	Serveur de création injoignable. Vérifiez que la machine est allumée.
+这张图片打不开。	Impossible d'ouvrir cette image.
+没做成：{0}	Échec : {0}
 闲着	Inactif
 米洛要做：{0}，{1} 秒后	Milo va faire ça : {0}, dans {1} s
 米洛，{0}	Milo, {0}
@@ -794,6 +1015,7 @@ Pick another in 「设置 > 快捷键 > 打开指令框」	Choisissez-en un autr
 按回车可能会把内容发出去。	La touche Entrée peut l’envoyer.
 辅助功能	Accessibilité
 这个版本的 macOS 把「辅助功能」改叫 {0}。可以只选允许米洛操作的应用，不必全部放开。	Dans cette version de macOS, « Accessibilité » s'appelle {0}. Vous pouvez n'autoriser que les applications que Milo doit piloter, inutile de tout autoriser.
+会复制应用与 macOS 版本、模式、模型名、各项权限状态、是否已保存密钥、最近一次任务状态及大脑日志报错行，方便提 GitHub issue。不含密钥、你说的话和屏幕内容。	Copie les versions de l'app et de macOS, le mode, le modèle, les autorisations, la présence d'une clé, l'état de la dernière tâche et les erreurs du journal pour une issue GitHub. Aucune clé, aucun texte ni écran.
 米洛诊断报告（不含密钥、你说的话和屏幕内容）	Rapport de diagnostic de Milo (ni clés, ni ce que vous avez dit, ni contenu de l'écran)
 屏幕录制：预检 {0}，已看到画面 {1}	Enregistrement de l'écran : pré-vérification {0}, images vues {1}
 米洛运行时只在这台 Mac 上读取你的屏幕、你的声音和你正在使用的应用的文字。	Quand il fonctionne, Milo lit votre écran, votre voix et le texte des applications que vous utilisez — uniquement sur ce Mac.
@@ -848,6 +1070,15 @@ Pick another in 「设置 > 快捷键 > 打开指令框」	Choisissez-en un autr
 密钥被拒绝，请核对地域和密钥。	Clé refusée. Vérifiez la région et la clé.
 暂时无法验证，可检查网络后重试或直接保存。	Vérification impossible pour l'instant. Vérifiez votre connexion et réessayez, ou enregistrez quand même.
 已保存，尚未验证密钥。	Enregistré, mais la clé n'est pas encore vérifiée.
+每 {0} 分钟	Toutes les {0} minutes
+只做一次	Une fois
+每天 {0}	Chaque jour à {0}
+马上就跑	Démarre dans un instant
+下次 {0}	Prochaine : {0}
+停着	Arrêtée
+做成过 {0} 次	Réussie {0} fois
+上次：{0}	Dernière fois : {0}
+上次没做成：{0}	Échec la dernière fois : {0}
 这是演示模型。它是个脚本演示：会展示计划和将要操作的位置，但从不会点击或输入。选一个真正的模型来干活。	Ceci est un modèle de démo. Il suit un script : il montre le plan et les zones où il agirait, mais ne clique ni ne tape jamais. Choisissez un vrai modèle pour travailler.
 {0} 要先填密钥才能用。	{0} a d'abord besoin d'une clé.
 你在 Codex CLI 里登录过 ChatGPT，米洛可以直接用那个订阅，不用密钥。	Vous êtes connecté à ChatGPT dans Codex CLI, donc Milo peut utiliser cet abonnement — aucune clé nécessaire.
@@ -858,10 +1089,14 @@ Pick another in 「设置 > 快捷键 > 打开指令框」	Choisissez-en un autr
 这台 Mac（oMLX）	Ce Mac (oMLX)
 这台 Mac（Ollama）	Ce Mac (Ollama)
 这台 Mac（LM Studio）	Ce Mac (LM Studio)
+本机语音（19129）	Voix locale (19129)
+本机语音（8179）	Voix locale (8179)
+本机军师（18180）	Expert local (18180)
+闲 {0} 秒自动释放	libéré après {0}s d'inactivité
+已就绪	Prêt
 看不了屏幕，不能用	Ne voit pas l'écran, inutilisable
 由服务自己加载	Chargé par le service
 正在加载	Chargement
-在内存里	En mémoire
 内存放不下	Ne tient pas en mémoire
 没加载	Non chargé
 这处服务要密钥，现在还不支持	Ce service nécessite une clé et n'est pas encore pris en charge.
@@ -915,6 +1150,7 @@ Esc 留给“停止”用：连按两下 Esc 总能停下一切。	Esc est rése
 {0} 已经是米洛的另一个快捷键了，换一组吧。	{0} est déjà utilisé par un autre raccourci de Milo. Essayez-en un autre.
 下载已停止。重试。	Téléchargement arrêté. Réessayer.
 米洛无法读取更新检查的响应。请稍后重试。	Milo n'a pas pu lire la réponse de la recherche de mise à jour. Réessayez plus tard.
+请先停下当前任务，米洛将重启以安装更新。	Arrêtez d'abord la tâche en cours. Milo redémarrera pour installer la mise à jour.
 更新检查未完成。请稍后重试。	La recherche de mise à jour n'est pas terminée. Réessayez plus tard.
 下载未完成。请稍后重试。	Le téléchargement n'est pas terminé. Réessayez plus tard.
 此版本未经公证。米洛改为检查了已签名的更新清单和下载文件的 SHA-256。重启后，macOS 会请你重新允许「屏幕录制」、「辅助功能」和「麦克风」。	Cette version n'est pas notarisée. Milo a vérifié à la place le manifeste de mise à jour signé et le SHA-256 du fichier téléchargé. Après le redémarrage, macOS vous redemandera d'autoriser « Enregistrement de l'écran », « Accessibilité » et « Microphone ».
@@ -947,7 +1183,10 @@ Esc 留给“停止”用：连按两下 Esc 总能停下一切。	Esc est rése
 已停下	Arrêté
 还没有连上你的 AI 服务器，到设置里填地址和密钥。	Pas encore connecté à votre serveur IA. Allez dans Réglages et saisissez l'adresse et la clé.
 模型这次什么都没说，再问一遍试试。	Le modèle n'a rien dit cette fois. Réessayez.
+\n- 现在是在说话，不是打字：每次一两句，口语，不用列表、表格和符号。	\n- Vous parlez, vous n'écrivez pas : une ou deux phrases à chaque fois, à l'oral, sans listes, tableaux ni symboles.
+\n用户的设备：	\nAppareils de l'utilisateur :
 （现在没连上）	(non connecté pour l'instant)
+\n记住的事：\n	\nMémoire :\n
 看看这张图。	Regardez cette image.
 做完	Terminé
 记住用户说的一件关于自己的事，一句短话。	Mémorisez une chose que l'utilisateur a dite sur lui-même, en une phrase courte.
@@ -988,7 +1227,6 @@ ERROR: 没有这个工具	ERREUR : aucun outil de ce type
 搜说过的话	Rechercher dans les messages
 还没有聊过。	Aucune conversation.
 没有找到。	Aucun résultat.
-删掉	Supprimer
 {0}，{1}。点一下开始说话	{0}, {1}. Touchez pour parler
 新对话	Nouvelle conversation
 {0}。点一下开始说话	{0}. Touchez pour parler
@@ -996,7 +1234,6 @@ ERROR: 没有这个工具	ERREUR : aucun outil de ce type
 派给别的设备	Transférer à un autre appareil
 让{0}	Laisser {0}
 在线	En ligne
-没连上	Non connecté
 派给{0}，{1}	Transférer à {0}, {1}
 去掉这张照片	Retirer cette photo
 加照片	Ajouter une photo
@@ -1013,7 +1250,6 @@ https://你的服务器/ai/v1/	https://votre-serveur/ai/v1/
 正在连…	Connexion…
 保存并试一下	Enregistrer et tester
 嗓音	Voix
-试听	Écouter
 你好，我是{0}，今天想先做哪一件？	Bonjour, je suis {0}. Que voulez-vous faire en premier aujourd'hui ?
 打字时也念回答	Lire aussi les réponses à voix haute quand vous écrivez
 面对面说话时总会念	Toujours lire à voix haute quand vous parlez en personne
@@ -1039,96 +1275,3 @@ https://你的服务器/ai/v1/	https://votre-serveur/ai/v1/
 改成打字	Passer à l'écrit
 打断它	L'interrompre
 结束	Terminer
-系统	Système
-未选	Aucun
-未开	Désact.
-选择或加载{0}	Choisir ou charger {0}
-语音模型	Voix
-去「模型 › 语音」选择与加载	Choisir et charger dans Modèle › Voix
-操作模型	Action
-军师模型	Expert
-难题、拆步骤	Défis & étapes
-开口念话	Lecture vocale
-连不上 {0}。看看语音服务开着没有。	Impossible de joindre {0}. Vérifiez que le serveur vocal est lancé.
-加载失败：{0}	Échec du chargement : {0}
-本地{0}	Local{0}
-本机默认	Local par défaut
-ChatGPT 语音	Voix ChatGPT
-仅显示文字	Texte seul
-休眠待命	En veille
-本地 · {0}	Local · {0}
-ChatGPT 会员	Abonnement ChatGPT
-本机系统	Système
-OpenAI 云端	OpenAI cloud
-操作模型（看屏幕、动手）	Modèle d'action (voit et clique)
-模型来源	Source du modèle
-本地 / 自建	Local / Auto-hébergé
-会员订阅	Abonnement
-云端 API	API cloud
-操作服务	Serveur d'action
-名字，比如：4090 显卡机	Nom, ex. PC 4090
-支持 Seppia、oMLX、Ollama、LM Studio 等。外部机器请用 https 或转到本机端口。	Compatible Seppia, oMLX, Ollama, LM Studio, etc. Utilisez https ou un tunnel local pour une machine distante.
-当前模型名	Modèle actif
-订阅方式	Abonnement
-大脑连接与高级选项	Connexion au cerveau et options avancées
-大脑地址	Adresse du cerveau
-当本机大脑地址没有响应时，用你选的操作模型和密钥自动启动。	Lance automatiquement un cerveau local avec votre modèle d'action et votre clé si l'adresse ne répond pas.
-现在用的军师	Expert actuel
-军师模型（难题、拆步骤）	Modèle expert (défis et étapes)
-启用军师模型	Activer le modèle expert
-平时由操作模型干活；遇到难题、拆长任务或卡住时才请教军师。只发文字，不发屏幕画面。	Le modèle d'action gère le quotidien ; l'expert n'est consulté qu'en cas de blocage ou de tâche longue. Texte seul, sans capture.
-军师来源	Source de l'expert
-云端服务商	Fournisseur cloud
-军师服务	Serveur expert
-名字，比如：M3 Ultra DeepSeek	Nom, ex. M3 Ultra DeepSeek
-支持纯文本大模型（如 DeepSeek），无需视觉能力。支持本机端口或 https 地址。	Prend en charge les modèles texte seul (comme DeepSeek), sans vision. Ports locaux ou https uniquement.
-加载并设为军师	Charger et définir comme expert
-设为军师	Définir comme expert
-正在看军师服务上有哪些模型…	Vérification des modèles sur le serveur expert…
-军师模型名	Nom du modèle expert
-军师服务商	Fournisseur expert
-现在用的语音	Voix actuelle
-语音模型（开口念话）	Modèle vocal (lecture vocale)
-打开后米洛会边显示文字边开口回复；语音模型独立选择与加载，不影响操作和军师。	Lit les réponses à voix haute avec le texte. Choisi et chargé indépendamment des modèles Action et Expert.
-语音来源	Source vocale
-语音服务	Serveur vocal
-名字，比如：ZONOS3 语音机	Nom, ex. serveur ZONOS3
-兼容 OpenAI /v1/audio/speech，支持 SSE 流式念话与 token 统计。仅允许本机或 https。	Compatible OpenAI /v1/audio/speech ; gère le streaming SSE et les tokens. Localhost ou https uniquement.
-预热加载	Charger le modèle
-正在检查语音服务状态…	Vérification du serveur vocal…
-模型名与采样率	Modèle et fréquence
-音色	Voix
-由你自己的语音服务器生成，文字不上公网。休眠时首次出声可先点「预热加载」，连不上时自动退回苹果自带声音。	Généré par votre serveur vocal sans envoi en ligne. Cliquez sur Charger le modèle pour le réveiller ; bascule sur la voix du Mac sinon.
-通过你登录过的 Codex CLI 走 ChatGPT 会员语音，不用密钥，连不上时自动退回苹果自带声音。	Utilise la voix ChatGPT via Codex CLI sans clé API ; bascule sur la voix du Mac en cas d'échec.
-在本机朗读：无需密钥，什么都不会离开你的电脑。	Parle sur ce Mac : sans clé, rien ne quitte votre ordinateur.
-用你的 OpenAI 密钥在云端边生成边播放。	Diffuse l'audio depuis le cloud avec votre clé OpenAI.
-需要保存 OPENAI_API_KEY（见下方「全部 API 密钥」）。	Nécessite OPENAI_API_KEY (voir Toutes les clés API ci-dessous).
-接上以后，有合适的工具它会直接用，不用去屏幕上点。会改东西的工具先问你一声。	Une fois connectés, Milo utilise les outils directement au lieu de cliquer. Ceux qui modifient des données demandent d'abord.
-全部 API 密钥	Toutes les clés API
-密钥保存在系统钥匙串中，仅在启动本机大脑时作为环境变量传入，不写入日志也不上传。	Stockées dans le trousseau système et passées uniquement en variables d'environnement au cerveau local ; jamais journalisées ni envoyées.
-已保存	Enregistrée
-粘贴密钥（{0}）	Coller la clé ({0})
-模型选择与加载	Modèles et chargement
-本机语音（19129）	Voix locale (19129)
-本机语音（8179）	Voix locale (8179)
-本机军师（18180）	Expert local (18180)
-闲 {0} 秒自动释放	libéré après {0}s d'inactivité
-已就绪	Prêt
-\n- 现在是在说话，不是打字：每次一两句，口语，不用列表、表格和符号。	\n- Vous parlez, vous n'écrivez pas : une ou deux phrases à chaque fois, à l'oral, sans listes, tableaux ni symboles.
-\n用户的设备：	\nAppareils de l'utilisateur :
-\n记住的事：\n	\nMémoire :\n
-按键	Touches
-本地服务	Local
-系统语音	Système
-语音模型设置	Modèle vocal
-请先停下当前任务，米洛将重启以安装更新。	Arrêtez d'abord la tâche en cours. Milo redémarrera pour installer la mise à jour.
-会复制应用与 macOS 版本、模式、模型名、各项权限状态、是否已保存密钥、最近一次任务状态及大脑日志报错行，方便提 GitHub issue。不含密钥、你说的话和屏幕内容。	Copie les versions de l'app et de macOS, le mode, le modèle, les autorisations, la présence d'une clé, l'état de la dernière tâche et les erreurs du journal pour une issue GitHub. Aucune clé, aucun texte ni écran.
-纯开源免费（个人及年营收 100 万美元以下团队）；年营收超 100 万美元需商业授权（通过下方留言或 GitHub 联系获取授权邮箱协商）。上游 Freefall 保留 MIT 许可。	Open source et gratuit pour particuliers et entités jusqu'à 1 M USD de CA annuel ; licence commerciale requise au-delà de 1 M USD (contact ci-dessous ou GitHub). Freefall d'origine reste sous licence MIT.
-纯开源 · 纯免费 · 谨防非正版木马病毒	Open source · Gratuit · Méfiez-vous des copies non officielles
-米洛纯开源、纯免费，能看屏幕并操作电脑。切勿下载任何非正版或第三方修改版，极易遭遇木马病毒、恶意插件与窃密风险！请仅从唯一官方渠道 github.com/xijie-su/milo/releases 下载并在安装前核对 SHA-256 校验值。	Milo est 100 % open source et gratuit, avec accès à l'écran et aux clics. Ne téléchargez jamais de copies non officielles (risque élevé de chevaux de Troie, virus et plugins malveillants) ! Téléchargez uniquement depuis github.com/xijie-su/milo/releases et vérifiez le SHA-256.
-许可协议：个人及年营收 100 万美元以下团队免费开源；年营收超过 100 万美元的商业机构须通过邮件协商商业授权（在「设置 › 关于 › 留言给开发者」或 GitHub 联系获取授权邮箱）。	Licence : gratuit et open source pour un usage personnel et les entités jusqu'à 1 000 000 USD de CA annuel. Au-delà de 1 000 000 USD, une licence commerciale par e-mail est requise (contact via Réglages › À propos › Écrire au développeur ou GitHub).
-正版安全与开源协议确认	Confirmation d'origine officielle et de licence
-米洛纯开源、纯免费，切勿下载非正版以免遭遇木马病毒或恶意插件。个人及年营收 100 万美元以下团队免费开源；年营收超 100 万美元需通过邮件协商商业授权（应用内「关于 › 留言」或 GitHub 获取邮箱）。	Milo est open source et gratuit : évitez toute copie non officielle (risque de virus/plugins malveillants). Gratuit jusqu'à 1 M USD de CA annuel ; licence commerciale par e-mail au-delà (via À propos › Écrire ou GitHub).
-我已确认米洛来自官方正版渠道，并同意上述许可协议	Je confirme la source officielle et j'accepte la licence
-同意开源与商业许可协议	Accepter la licence open source et commerciale
-勾选确认官方正版渠道，并同意个人与年营收 100 万美元以下免费开源、超过 100 万美元需商业授权条款。	Confirmez la source officielle et acceptez la gratuité jusqu'à 1 M USD de CA et la licence commerciale au-delà.

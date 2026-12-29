@@ -1,5 +1,7 @@
+以后到点就自动做“{0}”吗？	¿Hago “{0}” yo solo a partir de ahora, cuando toque?
 任务：{0}\n用户后来说：{1}\n你最后这样做成的：\n{2}	Tarea: {0}\nLuego el usuario dijo: {1}\nAsí es como lo lograste:\n{2}
 没看懂这是在做什么，没记下来。换个说法再教一遍？	No entendí qué estabas haciendo, así que no lo guardé. ¿Me lo enseñas de otra manera?
+任务：{0}\n你做过的动作：\n{1}	Tarea: {0}\nLo que hiciste:\n{1}
 用户说：{0}	El usuario dijo: {0}
 （没看内容）	(sin contenido visible)
 在「{0}」里输入{1}	Escribe {1} en «{0}»
@@ -23,7 +25,9 @@
 按 {0}	Pulsa {0}
 改好了，{0}，一共{1}步。	Listo, {0}, {1} pasos en total.
 学会了，{0}，一共{1}步。哪里不对现在告诉我。	Aprendido, {0}, {1} pasos en total. Dime ahora si algo no está bien.
+好，有事再叫我。	De acuerdo. Llámame cuando me necesites.
 在	Sí
+要我一直记住“{0}”吗？	¿Recuerdo siempre “{0}”?
 这台电脑没装 {0}，请先装好并登录。	{0} no está instalado en este ordenador. Instálalo e inicia sesión primero.
 请先打开 WorkBuddy 国际版登录。	Abre primero la app WorkBuddy AI e inicia sesión.
 你的 WorkBuddy 账号用不了“{0}”这个模型，请换一个。	Tu cuenta de WorkBuddy no puede usar el modelo «{0}». Elige otro.
@@ -35,8 +39,18 @@ WorkBuddy 还没登录：在 设置 › 模型 里点“登录 WorkBuddy”。	A
 传话程序没有在运行	La app de mensajería no se está ejecutando
 传话中断了，那边做没做完不清楚	El mensaje se cortó, no sé si terminó del otro lado
 传话程序没有回话	La app de mensajería no respondió
+那时我正忙着别的	en ese momento estaba con otra cosa
+那时你正在用电脑	en ese momento estabas usando el ordenador
+那时的模式不让我动手	el modo no me deja actuar
+这件事做过两次了，我记成了做法“{0}”，下次直接照着来。	Ya lo he hecho dos veces, así que guardé el método como “{0}”. La próxima vez lo sigo directamente.
+记成做法了：{0}。下次照着做。	Guardado como método: {0}. La próxima vez lo sigo.
+那时看不到屏幕（锁屏或没开录屏）	en ese momento no veía la pantalla (bloqueada o sin compartir)
+那时电脑没开着	el ordenador no estaba encendido
+半路停下了	Se detuvo a medias
+到点了，我来做“{0}”。	Es la hora. Hago “{0}”.
 这一步要你点一下允许，我等着。	Aquí tienes que tocar «Permitir». Te espero.
 这件事没做完，原因写在屏幕上。	Esta tarea no se completó. El motivo está en la pantalla.
+“{0}”到点了没做成：{1}。	“{0}” tocaba, pero no se pudo: {1}.
 这件事有好几步，我先理一理。	Son varios pasos; primero los ordeno.
 点{0}	Toca {0}
 双击{0}	Haz doble clic en {0}

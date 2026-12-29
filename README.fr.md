@@ -27,7 +27,7 @@ Dites-le ou écrivez-le. Milo regarde l'écran, touche, tape et passe d'une appl
 |  | Ce que vous avez | Il faut |
 |---|---|---|
 | **Android** | Pilote le téléphone, Milo flottant, voix, mode apprentissage | Android 11 ou plus récent. Ni root ni ADB |
-| **Mac** | Pilote le Mac en arrière-plan ou avec vous, voix, mode apprentissage | macOS 14 ou plus récent, puce Apple |
+| **Mac** | Pilote le Mac en arrière-plan ou avec vous, voix, mode apprentissage, automatisations, mémoire longue, chansons | macOS 14 ou plus récent, puce Apple |
 | **Windows** (préversion) | Pilote le PC sous vos yeux, Milo flottant, voix. Pas encore de mode apprentissage ni d'envoi de tâches | Windows 10 version 2004 ou plus récent, 64 bits |
 | **iPhone** | Discussion, voix et envoi de tâches à vos autres appareils. Apple n'autorise pas une application à en piloter d'autres | iOS 18 ou plus récent, à compiler vous-même dans Xcode |
 
@@ -69,7 +69,7 @@ Milo et Freefall partagent le dossier `~/.freefall` ; ne les lancez pas ensemble
 ## Documentation
 
 - [Premiers pas](docs/getting-started.md) · [Connecter une IA](docs/connect-ai.md) · [Relier Milo à autre chose](docs/integrate.md) (en anglais)
-- [Comment ça marche](docs/how-it-works.md) · [Questions fréquentes](docs/faq.md) · [Contribuer](CONTRIBUTING.md) · [Sécurité](SECURITY.md) · [Changements](CHANGELOG.md)
+- [Comment ça marche](docs/how-it-works.md) · [Questions fréquentes](docs/faq.md) · [Contribuer](CONTRIBUTING.md) · [Sécurité](SECURITY.md) · [Changements](CHANGELOG.md) · [Bugs corrigés](docs/fixed-bugs.md)
 
 ## Aide et collaboration
 

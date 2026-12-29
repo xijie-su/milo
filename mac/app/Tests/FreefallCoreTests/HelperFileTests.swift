@@ -8,7 +8,7 @@ import Testing
         defer { try? FileManager.default.removeItem(at: dir) }
         let file = HelperFile(directory: dir)
         #expect(file.load() == Helpers())
-        var h = Helpers(expert: .init(url: "https://a.example/v1", model: "big"), tools: [.init(name: "t", command: "/usr/bin/python3 /x y.py")])
+        var h = Helpers(expert: .init(url: "https://a.example/v1", model: "big"), tools: [.init(name: "t", command: "/usr/bin/python3 /x y.py")], singing: .init(voice: "gentle"))
         h.tools?[0].on = false
         try file.save(h)
         #expect(file.load() == h)
@@ -30,5 +30,16 @@ import Testing
         #expect(BrainLaunch.brainKeyAccounts(provider: "演示", liveProvider: "x", expert: Helpers.ownServerKey) == ["OPENAI_API_KEY", Helpers.ownServerKey])
         // 从外壳带进来的同名变量不算数。
         #expect(BrainLaunch.childEnvironment(base: [Helpers.ownServerKey: "stale"], keys: [:])[Helpers.ownServerKey] == nil)
+    }
+}
+
+@Suite struct EarsFileTests {
+    @Test func theBrainCanReadHowLongToListenOn() throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? FileManager.default.removeItem(at: dir) }
+        try EarsFile(stay: 60, sameVoice: false).save(in: dir)
+        let d = try JSONSerialization.jsonObject(with: Data(contentsOf: dir.appendingPathComponent("ears.json"))) as? [String: Any]
+        #expect(d?["stay"] as? Int == 60 && d?["same_voice"] as? Bool == false)
+        #expect(EarsFile.choices.contains(EarsFile.usual))
     }
 }

@@ -7,12 +7,14 @@ import json
 import math
 from types import SimpleNamespace
 
+import numpy as np
 import pytest
 
 from brain_host import as_brain_host
 from freefall.brain.prompt import app_tip
 from freefall.commands import parse_line
 from freefall.decide.local import LocalDecider
+from freefall.live import local
 from freefall.live.local import RATE, LocalEars, addressed
 from freefall.safety.gate import SafetyGate
 from freefall.server.session import LiveStartError
@@ -93,9 +95,8 @@ def test_while_teaching_everything_said_is_the_explanation():
 
 def test_utterances_wake_window_and_replacing_a_running_task():
     async def run():
-        now = [0.0]
         s = FakeSession(["米洛", "打开计算器", "打开备忘录", "米洛，打开备忘录", "停止", "停止"])
-        ears = LocalEars(s, clock=lambda: now[0], pause_s=0.01)
+        ears = LocalEars(s, pause_s=0.01)
         await ears.hear(tone(0.5))
         await ears.hear(tone(0.5))  # within the window: no wake word needed
         await ears.hear(tone(0.5))  # the window closed with that request
@@ -114,11 +115,10 @@ def test_utterances_wake_window_and_replacing_a_running_task():
 
 def test_the_wake_window_ends():
     async def run():
-        now = [0.0]
         s = FakeSession(["米洛", "打开计算器"])
-        ears = LocalEars(s, clock=lambda: now[0], pause_s=0.01)
+        ears = LocalEars(s, pause_s=0.01)
         await ears.hear(tone(0.5))
-        now[0] = 9.0
+        play(ears, quiet(9))
         await ears.hear(tone(0.5))
         assert s.log == ["say"]
         await ears.close()
@@ -311,3 +311,111 @@ def test_the_answer_is_heard_once(monkeypatch, script, hands_free, heard):
     asyncio.run(go())
     # The app reads every `say` it gets: the command line and its event are one utterance.
     assert list(dict.fromkeys(said)) == heard
+
+
+# ---- the conversation goes on (ears.json)
+
+
+@pytest.fixture
+def people(monkeypatch):
+    """What is heard is written as "who: words"; the voice is worked out from who."""
+    who = []
+
+    def print_of(_pcm, _rate):
+        v = [0.0] * 4
+        v["abcd".index(who.pop(0))] = 1.0
+        return np.array(v), 2.0
+
+    monkeypatch.setattr(local.speaker, "print_of", print_of)
+    return who
+
+
+def talk(tmp_path, people, lines, **settings):
+    (tmp_path / local.FILE_NAME).write_text(json.dumps(settings))
+    s = FakeSession([x[3:] for x in lines])
+    s.cfg = SimpleNamespace(data_dir=str(tmp_path))
+    people += [x[0] for x in lines]
+    return s, LocalEars(s, pause_s=0.01)
+
+
+def test_called_once_the_same_person_goes_on_without_the_name(tmp_path, people):
+    async def run():
+        s, ears = talk(tmp_path, people, ["a: 米洛，打开计算器", "a: 算七乘以八", "b: 晚上吃什么", "a: 嗯……", "a: 再加上九"], stay=30)
+        for _ in range(3):
+            await ears.hear(tone(0.5))
+        play(ears, quiet(20))  # someone else's words and a pause do not close it
+        for _ in range(2):
+            await ears.hear(tone(0.5))
+        assert [x for x in s.log if x != "live.state"] == ["打开计算器", "算七乘以八", "再加上九"] and ears.unnamed
+        play(ears, quiet(31))
+        s.texts, people[:] = ["打开备忘录", "米洛，打开备忘录"], ["a", "a"]
+        await ears.hear(tone(0.5))
+        assert "打开备忘录" not in s.log
+        await ears.hear(tone(0.5))
+        assert s.log[-1] == "打开备忘录" and not ears.unnamed
+        await ears.close()
+
+    asyncio.run(run())
+
+
+def test_the_seconds_count_only_when_there_is_time_to_speak(tmp_path, people):
+    async def run():
+        s, ears = talk(tmp_path, people, ["a: 米洛，打开计算器", "a: 算七乘以八", "a: 好了"], stay=30)
+        await ears.hear(tone(0.5))
+        s.busy = True
+        play(ears, quiet(60))
+        await ears.hear(tone(0.5))  # at work: the name is needed, except to stop it
+        assert s.log == ["打开计算器"] and ears.left == 30
+        s.busy = False
+        play(ears, quiet(5))
+        await asyncio.sleep(0)
+        assert ears.awake() and s.log[-1] == "live.state"
+        await ears.close()
+
+    asyncio.run(run())
+
+
+def test_somebody_else_who_calls_is_listened_to_from_then_on(tmp_path, people):
+    async def run():
+        s, ears = talk(tmp_path, people, ["a: 米洛", "b: 米洛，几点了", "a: 打开计算器", "b: 明天呢", "b: 没事了", "b: 后天呢"], stay=30)
+        for _ in range(6):
+            await ears.hear(tone(0.5))
+        assert [x for x in s.log if x != "live.state"] == ["say", "几点了", "明天呢", "say"]
+        await ears.close()
+
+    asyncio.run(run())
+
+
+def test_any_voice_may_go_on_when_the_settings_say_so(tmp_path, people):
+    async def run():
+        s, ears = talk(tmp_path, people, ["a: 米洛，几点了", "b: 明天呢"], stay=30, same_voice=False)
+        await ears.hear(tone(0.5))
+        await ears.hear(tone(0.5))
+        assert s.log == ["几点了", "明天呢"]
+        await ears.close()
+
+    asyncio.run(run())
+
+
+@pytest.mark.parametrize("text, over", [("没事了", True), ("好了，没事了。", True), ("谢谢，你休息吧", True), ("That's all.", True), ("Ok, bye!", True),
+                                        ("没事了就关机", False), ("好了没有", False), ("不用了，换成蓝色", False), ("休息五分钟后提醒我", False), ("say goodbye to Tom", False)])
+def test_what_ends_a_conversation(text, over):
+    assert bool(local.REST.match(text)) == over
+
+
+def voiced(pitch, tilt, seconds=2.0):
+    """A buzz through fixed resonances: enough for two different "people"."""
+    t = np.arange(int(RATE * seconds)) / RATE
+    y = sum(np.sin(2 * np.pi * pitch * k * t * (1 + 0.01 * np.sin(5 * t))) * k**-tilt * (1 + np.cos(k * pitch / 300)) for k in range(1, 40) if k * pitch < 7000)
+    y = y * (0.6 + 0.4 * np.sin(2 * np.pi * 3 * t)) + np.random.default_rng(1).standard_normal(len(t)) * 0.01
+    return (y / np.abs(y).max() * 9000).astype(np.int16).tobytes()
+
+
+def test_the_voice_model_runs_and_tells_voices_apart():
+    speaker = pytest.importorskip("onnxruntime") and local.speaker
+    a, again, b = speaker.print_of(voiced(110, 1.0), RATE), speaker.print_of(voiced(112, 1.0, 1.2), RATE), speaker.print_of(voiced(240, 0.4), RATE)
+    v = speaker.Voice()
+    assert v.is_same(a)  # nobody yet
+    v.learn(a, calling=True)
+    assert v.is_same(again) and v.likeness(again) > v.likeness(b)
+    assert speaker.print_of(bytes(100), RATE) is None and v.is_same(None)

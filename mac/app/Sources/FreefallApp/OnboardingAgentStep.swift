@@ -100,7 +100,7 @@ extension OnboardingView {
                     .font(.system(.callout, weight: .bold))
                     .foregroundStyle(OB.ink)
             }
-            Text(L("米洛纯开源、纯免费，能看屏幕并操作电脑。切勿下载任何非正版或第三方修改版，极易遭遇木马病毒、恶意插件与窃密风险！请仅从唯一官方渠道 github.com/xijie-su/milo/releases 下载并在安装前核对 SHA-256 校验值。"))
+            Text(L("米洛纯开源、纯免费，能看屏幕并操作电脑。切勿下载任何非正版或第三方修改版，极易遭遇木马病毒、恶意插件与窃密风险！官方下载只有两处：国内 modelscope.cn/models/xijie233333/milo，国外 github.com/xijie-su/milo/releases。安装前核对 SHA-256 校验值。"))
                 .font(.caption)
                 .foregroundStyle(OB.ink)
                 .fixedSize(horizontal: false, vertical: true)

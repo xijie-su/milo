@@ -58,6 +58,8 @@ pub mod ev {
     pub const AX_QUERY: &str = "ax.query";
     pub const SCREEN_WANTED: &str = "screen.wanted";
     pub const APP_VOICE: &str = "app.voice";
+    pub const SONG: &str = "song";
+    pub const WORK: &str = "work";
     pub const LEARN_STATE: &str = "learn.state";
 }
 
@@ -83,7 +85,7 @@ pub const CLIENT_TO_BRAIN: [&str; 20] = [
     ev::DRAW_EVENT,
     ev::LEARN_SAW,
 ];
-pub const BRAIN_TO_CLIENT: [&str; 18] = [
+pub const BRAIN_TO_CLIENT: [&str; 20] = [
     ev::SESSION_CREATED,
     ev::LABEL_UPDATED,
     ev::COMMANDS,
@@ -101,6 +103,8 @@ pub const BRAIN_TO_CLIENT: [&str; 18] = [
     ev::AX_QUERY,
     ev::SCREEN_WANTED,
     ev::APP_VOICE,
+    ev::SONG,
+    ev::WORK,
     ev::LEARN_STATE,
 ];
 

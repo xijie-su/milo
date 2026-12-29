@@ -1,5 +1,28 @@
 # Changes
 
+## 1.1.0
+
+2026-12-29. What each bug looked like, why it happened and how it was fixed: [docs/fixed-bugs.md](docs/fixed-bugs.md) · [每个毛病的样子、原因和改法](docs/fixed-bugs.zh-CN.md)
+
+New:
+
+- **Mac and Android: keep talking.** Say the name once and go on for 30 seconds after each answer; only the person who called is followed.
+- **Mac: automations.** “Every morning at 8 …”, “in 20 minutes remind me …”: split into steps, done by itself, and the way that worked is kept as a method for next time.
+- **Mac: long memory (off until you switch it on).** What you told Milo and what it did for you on earlier days, on this Mac only; every entry can be deleted.
+- **Mac: songs and covers,** with your own singing server. A cover begins after a few seconds; “cover what is playing” mutes the original and sings along with it to the end.
+- **Mac: Create.** Pictures and videos made by your WorkBuddy, ChatGPT or Google plan, or by your own machine.
+- **Mac: its own volume.** The speaker button changes how loud Milo speaks and sings, not the Mac.
+- **Mac: old covers, recordings and leftovers are cleared by themselves;** Settings shows how much is kept and for how long.
+
+Fixed:
+
+- **Mac:** songs that never started; a task that vanished at the first key press; an own song passed off as a cover; songs piling up; wrong answers to “is it ready?”; “play a song” taken for a cover; tokens at the bottom standing still; methods with guessed places; leftover files.
+- **All:** the note about official downloads names both places, ModelScope and GitHub.
+
+新功能：喊一次名字接着聊（Mac、安卓）；自动化任务、长记忆、唱歌和翻唱、创作页、单独的音量、旧文件自动清理（Mac）。
+
+修好的：唱歌没反应；一碰键盘任务就没了；自编一首冒充翻唱；歌越排越多；问进度答不对；“放歌”变成翻唱；底部 token 不动；做法里乱写位置；残留文件越攒越多（Mac）。官方下载两处都写（所有版本）。
+
 ## 1.0.0
 
 The first public version. 第一个公开版本。

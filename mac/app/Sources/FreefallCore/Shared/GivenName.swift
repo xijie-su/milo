@@ -39,6 +39,21 @@ public enum GivenName {
     }
 }
 
+/// 喊过一次名字之后（`~/.freefall/ears.json`，src/freefall/live/local.py）：接着听多少秒（0 是每句都要喊），是不是只听同一个人。
+public struct EarsFile: Codable, Equatable, Sendable {
+    public static let choices = [0, 30, 60, 120], usual = 30
+    public var stay: Int
+    public var same_voice: Bool
+    public init(stay: Int = usual, sameVoice: Bool = true) { (self.stay, same_voice) = (stay, sameVoice) }
+
+    public func save(in directory: URL) throws {
+        let url = directory.appendingPathComponent("ears.json")
+        if let d = try? Data(contentsOf: url), (try? JSONDecoder().decode(EarsFile.self, from: d)) == self { return }
+        try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true, attributes: [.posixPermissions: 0o700])
+        try JSONEncoder().encode(self).write(to: url, options: .atomic)
+    }
+}
+
 /// 现在的名字写给大脑看（`~/.freefall/name.json`，src/freefall/names.py）：换了人、改了名，下一句话就按新的来。
 public struct NameFile: Sendable {
     public let url: URL

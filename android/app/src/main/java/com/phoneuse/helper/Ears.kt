@@ -38,7 +38,7 @@ internal class Ears(private val listener: Listener) {
 
         /** 没在等人说话时，听到了一句话的开头：是不是在叫它。 */
         suspend fun called(id: Int, head: String, startedAt: Long): Boolean
-        suspend fun said(id: Int, text: String, startedAt: Long)
+        suspend fun said(id: Int, text: String, startedAt: Long, pcm: ByteArray)
         fun unreachable()
     }
 
@@ -71,7 +71,7 @@ internal class Ears(private val listener: Listener) {
             for ((id, pcm, startedAt, called) in finished) {
                 if (called?.await() == false) continue
                 val text = transcribe(pcm, com.phoneuse.i18n.Lang.speechTag, CalledName.hint())
-                if (text == null) listener.unreachable() else listener.said(id, text, startedAt)
+                if (text == null) listener.unreachable() else listener.said(id, text, startedAt, pcm)
             }
         }
         Log.i(TAG, "ears open, echo canceller=${echo?.enabled}")

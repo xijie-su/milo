@@ -132,7 +132,13 @@ OpenAI 格式的都行：DeepSeek、Kimi、GLM、OpenRouter，或者你自己的
 麦克风没开起来，关掉再点一次米洛。	The mic didn't turn on. Turn it off and tap Milo again.
 纯开源 · 纯免费 · 安装使用前请确认	Open Source · Free · Read Before Using
 米洛纯开源、纯免费，具备看屏与操作手机的能力。切勿从第三方网站、网盘或群文件下载非正版安装包，极易遭遇木马病毒、恶意插件与窃密远控风险！	Milo is 100% open source and free, and can see and control your phone. Never download unofficial APKs from third-party sites or chats — high risk of trojans, viruses, and malicious plugins!
-唯一官方下载渠道：github.com/xijie-su/milo/releases（安装前请核对 SHA-256 校验值）。	Official source ONLY: github.com/xijie-su/milo/releases (verify SHA-256 before installing).
+官方下载只有两处：国内 modelscope.cn/models/xijie233333/milo，国外 github.com/xijie-su/milo/releases（安装前请核对 SHA-256 校验值）。	Official sources ONLY: github.com/xijie-su/milo/releases / modelscope.cn/models/xijie233333/milo (verify SHA-256 before installing).
 许可协议：个人及年营收 100 万美元以下团队免费开源；年营收超过 100 万美元的商业机构须通过邮件协商商业授权（在「设置 › 关于 › 留言给开发者」或 GitHub 联系获取授权邮箱）。上游 OpenPhoneUse 保留 MIT 许可。	License: Free & open source for individuals and entities up to USD $1M annual revenue; entities over $1M require a commercial license via email (contact via Settings > About > Write to the developer or GitHub). Upstream OpenPhoneUse remains MIT.
 我已确认米洛来自官方正版渠道，并同意上述许可协议	I confirm Milo is from the official source and agree to the license terms
 同意并开始使用	Agree & Start
+喊一次名字之后	After you say the name
+每句话都要先喊名字	Say the name every time
+接着听 {0} 秒	Listen on for {0} seconds
+只听刚才喊它的那个人	Only the person who called
+它答完，在这段时间里接着说就行。说“没事了”就结束。	Once it has answered, just keep talking within this time. Say “never mind” to finish.
+旁边别人说的话它不接。声音只在手机上比对，不存下来。	It ignores what others nearby say. Voices are compared on the phone only and never saved.

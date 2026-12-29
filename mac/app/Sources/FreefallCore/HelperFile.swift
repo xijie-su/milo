@@ -43,12 +43,34 @@ public struct Helpers: Codable, Equatable, Sendable {
         }
     }
 
+    /// 唱歌服务。有这一项，大脑才多一件“唱歌”的工具（src/freefall/singing.py）。
+    public struct Singing: Codable, Equatable, Sendable {
+        public static let usual = "http://127.0.0.1:19131/v1", original = "original"
+        public var url: String
+        /// 谁的嗓子：空的跟着人物，`original` 是模型自己的歌手。
+        public var voice: String?
+        public init(url: String = usual, voice: String? = nil) { (self.url, self.voice) = (url, voice) }
+    }
+
+    /// 创作服务。有这一项，大脑才多“画图”和“做视频”两件工具（src/freefall/studio.py）。
+    public struct Studio: Codable, Equatable, Sendable {
+        public static let usual = "http://127.0.0.1:19132/v1"
+        public var url: String
+        public init(url: String = usual) { self.url = url }
+    }
+
     public var expert: Expert?
     public var tools: [Tools]?
+    public var singing: Singing?
+    public var studio: Studio?
+    /// 长记忆（src/freefall/long_memory.py）。
+    public var long_memory: Bool?
 
-    public init(expert: Expert? = nil, tools: [Tools]? = nil) {
+    public init(expert: Expert? = nil, tools: [Tools]? = nil, singing: Singing? = nil, studio: Studio? = nil) {
+        self.studio = studio
         self.expert = expert
         self.tools = tools
+        self.singing = singing
     }
 
     /// 你自己的服务器的密钥，存在钥匙串里的名字（大脑 config.py 的 "expert"）。

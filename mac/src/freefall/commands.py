@@ -675,6 +675,7 @@ class LineParser:
     prose: list[str] = field(default_factory=list)
     space: str = PIXELS
     elements: Any = None  # the element table shown to the model this turn
+    tools: Any = ()  # names of the connected tools shown to the model this turn
 
     def __post_init__(self) -> None:
         if self.space not in COORDINATE_SPACES:
@@ -705,6 +706,7 @@ class LineParser:
             if not rest or re.fullmatch(r"[A-Za-z0-9_-]+", rest) and rest.lower() not in VERBS:
                 return []
             line = rest
+        line = self._bare_tool(line)
         if self.space == NORM1000:
             # Validate on the grid (0..1000 inclusive), then convert.
             p = parse_line(line, width=GRID + 1, height=GRID + 1, index=self.count, elements=self.elements)
@@ -718,6 +720,15 @@ class LineParser:
             return []
         self.count += 1
         return [p]
+
+    def _bare_tool(self, line: str) -> str:
+        """`sing {"title": ...}` for `tool sing {"title": ...}`: a tool whose name reads like a
+        command is often written without the word tool. As prose it was dropped, and the model
+        wrote the same line again on every turn."""
+        m = re.match(r"\s*`?([\w.-]+)\s*(\{.*\})\s*`?\s*$", line)
+        if m is None or m.group(1) not in self.tools or m.group(1).lower() in VERBS:
+            return line
+        return f"tool {m.group(1)} {m.group(2)}"
 
 
 def parse_all(

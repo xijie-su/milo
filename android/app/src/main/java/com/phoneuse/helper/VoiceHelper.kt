@@ -6,6 +6,8 @@ import android.media.AudioManager
 import android.os.Build
 import android.os.SystemClock
 import android.util.Log
+import com.phoneuse.voice.Speaker
+import com.phoneuse.voice.Talker
 import com.phoneuse.i18n.Lang
 import com.phoneuse.i18n.cn
 import com.phoneuse.app.AppGraph
@@ -39,13 +41,14 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * “米洛”：浮在其他应用上面的语音助理，用的是自己的 AI 和自己的语音识别。
  *
  * 平时待命，喊“米洛”才接话：“米洛，打开计算器”一口气说完，或者喊一声等它答应再说。做到一半喊“米洛”改口、补充；
- * 干活时单说“停下”也管用。只有刚答应了、刚反问了用户、或刚点了球，才有几秒钟不用喊名字，这几秒里听到的话先由
- * [GATEKEEPER] 判断是不是在吩咐它。锁屏、通话、打开本程序时不听。界面用悬浮球。只在主线程使用。
+ * 干活时单说“停下”也管用。喊过一次，它每次答完再听 [stay] 这么久，接着说就行；设成 0 就只有刚答应了、刚反问了用户、
+ * 或刚点了球那几秒不用喊。这段时间里只听刚才喊它的那个人（[talker]），话再由 [GATEKEEPER] 判断是不是在吩咐它。锁屏、通话、打开本程序时不听。界面用悬浮球。只在主线程使用。
  */
 internal object VoiceHelper : FloatingBubble.Actions, Ears.Listener {
     const val NAME = "米洛"
@@ -91,6 +94,14 @@ internal object VoiceHelper : FloatingBubble.Actions, Ears.Listener {
     /** 到这时为止开口的话，不用喊名字。 */
     private var openUntil = 0L
     private var openMs = 0L
+
+    /** 到这时为止还没开始“多听一会儿”：刚答应、刚反问的那几秒。 */
+    private var earlyUntil = 0L
+
+    /** 喊一次名字之后，它每次答完再听多久；0 是每句都要喊。 */
+    private var stay = 0L
+    private var sameVoice = true
+    private val talker = Talker()
 
     /** 上一件事做完的时刻。 */
     private var taskEndedAt = 0L
@@ -151,6 +162,7 @@ internal object VoiceHelper : FloatingBubble.Actions, Ears.Listener {
             scope.launch { com.phoneuse.usage.DailyCount.used(service) }
             shown.notice(cn("现在可以直接说。以后先喊“{0}”，比如“{0}，打开计算器”。").named())
         }
+        talker.forget()
         wake()
         _leaveApp.tryEmit(Unit)
     }
@@ -197,9 +209,14 @@ internal object VoiceHelper : FloatingBubble.Actions, Ears.Listener {
             ReadAloud.speaking.collect {
                 spokeAt = now()
                 // 它说完了，才开始等人开口。
-                if (!it && mode.value == Mode.AWAKE) openUntil = maxOf(openUntil, now() + openMs)
+                if (!it && mode.value == Mode.AWAKE) {
+                    openUntil = maxOf(openUntil, now() + openMs)
+                    earlyUntil = maxOf(earlyUntil, now() + minOf(openMs, ANSWER_MS))
+                }
             }
         }
+        launch { AppGraph.settings.stayListening.collect { stay = it * 1_000L } }
+        launch { AppGraph.settings.sameVoiceOnly.collect { sameVoice = it } }
         launch { askAloud() }
         launch { inbox.serve() }
         launch {
@@ -229,9 +246,10 @@ internal object VoiceHelper : FloatingBubble.Actions, Ears.Listener {
     }
 
     /** 接下来这一会儿，说话不用先喊名字。 */
-    private fun wake(ms: Long = LISTEN_MS) {
-        openMs = ms
-        openUntil = now() + ms
+    private fun wake(ms: Long = LISTEN_MS, longer: Long = stay) {
+        openMs = maxOf(ms, longer)
+        openUntil = now() + openMs
+        earlyUntil = now() + ms
         mode.value = Mode.AWAKE
     }
 
@@ -266,17 +284,17 @@ internal object VoiceHelper : FloatingBubble.Actions, Ears.Listener {
         mine
     }.await()
 
-    override suspend fun said(id: Int, text: String, startedAt: Long) {
+    override suspend fun said(id: Int, text: String, startedAt: Long, pcm: ByteArray) {
         val done = scope.launch {
             if (id <= handled) return@launch
             handled = id
-            bubble?.heard(keep = decide(text, startedAt, byName = id == namedId))
+            bubble?.heard(keep = decide(text, startedAt, byName = id == namedId, pcm))
         }
         done.join()
     }
 
     /** 处理一句话；返回它是不是对助理说的。 */
-    private suspend fun decide(text: String, startedAt: Long, byName: Boolean): Boolean {
+    private suspend fun decide(text: String, startedAt: Long, byName: Boolean, pcm: ByteArray): Boolean {
         if (ownVoice(text, startedAt)) return false.also { Log.i(TAG, "helper heard itself") }
         val words = Spoken.of(text) ?: return false
         val awake = startedAt <= openUntil
@@ -285,6 +303,12 @@ internal object VoiceHelper : FloatingBubble.Actions, Ears.Listener {
         // The words themselves only when asked for: adb shell setprop log.tag.HelperText DEBUG
         if (Log.isLoggable("HelperText", Log.DEBUG)) Log.d("HelperText", text)
         if (learner != null) return heardWhileLearning(words, text)
+        val calling = byName || words is Spoken.Wake || words is Spoken.Words && words.named
+        val at = app
+        val who = if (at == null || !sameVoice || stay == 0L || !calling && !awake) null else withContext(Dispatchers.Default) { Speaker.printOf(at, pcm) }
+        val same = who != null && talker.known && talker.isSame(who)
+        if (!calling && words !is Spoken.Stop && !talker.isSame(who)) return false.also { Log.i(TAG, "helper: somebody else, ${talker.likeness(who!!)}") }
+        if (calling) talker.learn(who, calling = true)
         when (words) {
             Spoken.Stop -> if (busy || ReadAloud.speaking.value) halt() else return false
             Spoken.Close -> close()
@@ -312,16 +336,17 @@ internal object VoiceHelper : FloatingBubble.Actions, Ears.Listener {
                 val sure = named || answersCard(words.text) || busy && Spoken.interjects(words.text)
                 if (!sure) {
                     val began = now()
-                    val state = if (busy) told("正在做事：$task", "working on: $task") else told("刚答应了用户，正等用户开口", "has just answered and is waiting for the user to speak")
+                    val state = if (busy) told("正在做事：$task", "working on: $task") else told("刚答应或回答了用户，用户可能接着说", "has just answered the user, who may go on")
                     val verdict = runner.quickAnswer(GATEKEEPER, told("助理现在：$state\n听到：${words.text}", "The assistant now: $state\nHeard: ${words.text}"), if (busy) 20_000 else 2_500)?.trim()?.take(1)
                     Log.i(TAG, "helper gate=$verdict ${now() - began}ms")
-                    if (verdict == "N" || verdict == null && busy) return false
+                    if (verdict == "N" || verdict == null && (busy || !same && startedAt > earlyUntil)) return false
                     if (verdict == "S") return true.also { halt() }
                 }
+                if (!calling) talker.learn(who)
                 act(words.text)
                 if (learner != null) return true
                 // 收下了就去做，只多等几秒，看还有没有补充。
-                wake(GOING_ON_MS)
+                wake(GOING_ON_MS, longer = 0)
                 openMs = 0
             }
         }
@@ -579,8 +604,8 @@ internal object VoiceHelper : FloatingBubble.Actions, Ears.Listener {
         val plain = ReadAloud.plain(answer)
         bubble?.reply(plain)
         say(Spoken.aloud(plain))
-        // 反问了用户，就等着听回答。
-        if (plain.trimEnd().lastOrNull() in setOf('？', '?')) wake(ANSWER_MS)
+        // 反问了用户，就等着听回答；没问，也等着听他接着说。
+        if (stay > 0 || plain.trimEnd().lastOrNull() in setOf('？', '?')) wake(ANSWER_MS)
     }
 
     private fun say(text: String) {
@@ -650,6 +675,7 @@ internal object VoiceHelper : FloatingBubble.Actions, Ears.Listener {
         learner != null -> true.also { learned() }
         ReadAloud.speaking.value -> true.also { ReadAloud.stop() }
         mode.value != Mode.AWAKE -> true.also {
+            talker.forget() // 点球的不一定是刚才那个人。
             wake()
             bubble?.notice(cn("我在听。"))
         }

@@ -7,13 +7,14 @@ struct SettingsView: View {
     @AppStorage(DailyCount.offKey) private var countOff = false
     @State private var letter = DeveloperNote()
     enum Pane: String, CaseIterable, Identifiable {
-        case general, models, voice, usage, safety, shortcuts, privacy, about
+        case general, models, studio, voice, usage, safety, shortcuts, privacy, about
         var id: String { rawValue }
         var title: String {
             switch self {
             case .general: return L("通用")
             case .voice: return L("语音")
             case .models: return L("模型")
+            case .studio: return L("创作")
             case .usage: return L("用量")
             case .safety: return L("安全")
             case .shortcuts: return L("快捷键")
@@ -26,6 +27,7 @@ struct SettingsView: View {
             case .general: return "slider.horizontal.3"
             case .voice: return "waveform"
             case .models: return "cpu"
+            case .studio: return "paintpalette.fill"
             case .usage: return "chart.bar.fill"
             case .safety: return "shield.fill"
             case .shortcuts: return "command"
@@ -66,6 +68,7 @@ struct SettingsView: View {
                 switch pane ?? .general {
                 case .general: general
                 case .models: models
+                case .studio: StudioView(state: state)
                 case .usage: usage
                 case .safety: safety
                 case .privacy: privacy
@@ -95,7 +98,7 @@ struct SettingsView: View {
     }
 
     /// 表单的卡片是系统的浅灰，底用纯白；用量页的卡片是白的，底用淡色。
-    private var page: Color { pane == .usage ? P.ground : Color.dynamic(0xFFFFFF, 0x0C1010) }
+    private var page: Color { pane == .usage || pane == .studio ? P.ground : Color.dynamic(0xFFFFFF, 0x0C1010) }
 
     private func sideRow(_ p: Pane) -> some View {
         let on = (pane ?? .general) == p
@@ -116,7 +119,7 @@ struct SettingsView: View {
     var usage: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
-                TokenPanel(state.tokens)
+                TimelineView(.periodic(from: .now, by: 1)) { _ in TokenPanel(state.tokens) }
                 Text(L("只算这台电脑问模型用掉的，记在本机的 ~/.freefall/usage.json，只有数字，没有说过的话。")).font(T.callout).foregroundStyle(P.ink2).padding(.horizontal, 4)
             }
             .padding(.horizontal, 20).padding(.top, 6).padding(.bottom, 24)
@@ -125,6 +128,7 @@ struct SettingsView: View {
 
     var general: some View {
         Form {
+            AutomationSection(state: state)
             Section(header: FormHeader(L("行为"))) {
                 LanguageRow()
                 LabeledContent(L("输入模式")) {
@@ -436,6 +440,21 @@ struct SettingsView: View {
                 Text(L("按住说话键时麦克风会打开，实时模式开启期间保持打开。所选的麦克风被拔掉后会回退到系统默认。"))
                     .font(T.callout).foregroundStyle(P.ink2)
             }
+            Section(header: FormHeader(L("实时模式"))) {
+                Picker(L("喊一次名字之后"), selection: $state.ears.stay) {
+                    ForEach(EarsFile.choices, id: \.self) { n in
+                        Text(n == 0 ? L("每句话都要先喊名字") : L("接着听 \(n) 秒")).tag(n)
+                    }
+                }
+                Toggle(isOn: $state.ears.same_voice) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text(L("只听刚才喊它的那个人"))
+                        Text(L("喊一次名字就能一直聊：它答完，在这段时间里接着说就行。说“没事了”就结束。旁边别人说的话它不接；声音只在本机比对，不存下来。"))
+                            .font(T.callout).foregroundStyle(P.ink2)
+                    }
+                }
+                .disabled(state.ears.stay == 0)
+            }
             Section(header: FormHeader(L("语音转文字"))) {
                 Toggle(isOn: Binding(get: { state.voiceLocal }, set: { on in state.setVoiceLocal(on) })) {
                     VStack(alignment: .leading, spacing: 2) {
@@ -591,6 +610,13 @@ struct SettingsView: View {
     }
 
     @ViewState var memoryContents = MemoryStore.Contents()
+    @ViewState var facts: [LongMemoryFile.Fact] = []
+    @ViewState var past = 0
+
+    func readMemory() {
+        memoryContents = state.memory.load()
+        (facts, past) = (state.longMemory.facts(), state.longMemory.past)
+    }
 
     var memorySection: some View {
         Section(header: FormHeader(L("记忆"))) {
@@ -601,7 +627,28 @@ struct SettingsView: View {
                         .font(T.callout).foregroundStyle(P.ink2)
                 }
             }
-            if memoryContents.isEmpty {
+            Toggle(isOn: Binding(get: { state.longMemoryOn }, set: { state.longMemoryOn = $0 })) {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(L("长记忆：一直记得你说过的事，和以前让它做过的事"))
+                    Text(L("姓名、习惯、日期这类你说过的事，和每次让它做了什么、结果怎样，都只记在本机的 ~/.freefall/long-memory.json 中（只有你能读取）。每次只挑有关的几条发给所选模型。密码、验证码、卡号不记。"))
+                        .font(T.callout).foregroundStyle(P.ink2)
+                }
+            }
+            ForEach(facts) { f in
+                LabeledContent(L("记得")) {
+                    HStack {
+                        Text(f.text).font(T.callout).lineLimit(2).textSelection(.enabled)
+                        Button(L("删除")) {
+                            try? state.longMemory.remove(f.id)
+                            readMemory()
+                        }
+                    }
+                }
+            }
+            if past > 0 {
+                Text(L("做过的事记着 \(past) 件，占 \(Int64(state.longMemory.bytes).formatted(.byteCount(style: .file)))。")).font(T.callout).foregroundStyle(P.ink2)
+            }
+            if memoryContents.isEmpty && facts.isEmpty && past == 0 {
                 Text(L("还没有保存的记忆。")).font(T.callout).foregroundStyle(P.ink3)
             } else {
                 ForEach(memoryContents.preferences) { e in
@@ -610,7 +657,7 @@ struct SettingsView: View {
                             Text(e.text).font(T.callout).lineLimit(2).textSelection(.enabled)
                             Button(L("删除")) {
                                 state.forget(e)
-                                memoryContents = state.memory.load()
+                                readMemory()
                             }
                         }
                     }
@@ -621,11 +668,11 @@ struct SettingsView: View {
             }
             Button(L("清空记忆")) {
                 state.clearMemory()
-                memoryContents = state.memory.load()
+                readMemory()
             }
-            .disabled(memoryContents.isEmpty)
+            .disabled(memoryContents.isEmpty && facts.isEmpty && past == 0)
         }
-        .onAppear { memoryContents = state.memory.load() }
+        .onAppear { readMemory() }
     }
 
     /// Per-app notes (#143): the brain keeps them and sends an app's notes

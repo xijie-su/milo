@@ -18,9 +18,10 @@ from io import BytesIO
 
 from PIL import Image
 
-from .. import antigravity, draw, helpers, instant, names, relay
+from .. import antigravity, automations, draw, helpers, instant, long_memory, names, relay, singing, studio
 from ..app_notes import AppNotes
 from ..audio import local_speech
+from ..automations import Automations, Planner
 from ..audio.local_speech import LocalSpeechError, is_local
 from ..audio.early import EarlyTranscriber, early_enabled
 from ..audio.stt import AudioTooLong, MissingSTTKey, SpeechOff, make_stt, voice_stays_local
@@ -36,7 +37,8 @@ from ..clock import SessionClock
 from ..commands import MAX_TYPE_CHARS, quote
 from ..decide import Question, get_decider
 from ..learn import Teacher
-from ..lessons import LessonStore, for_app, for_task, note as lessons_note
+from ..lessons import LessonStore, for_app, for_task, note as lessons_note, title as lesson_title
+from ..long_memory import LongMemory
 from ..providers import get_provider
 from ..redact import error_text, redact
 from ..safety.acting import AgentActing, LockUnavailable
@@ -438,6 +440,15 @@ class Session:
         # Local change: what the user taught (lessons.py), and the learning mode that writes it (learn.py).
         self.lessons = LessonStore.in_data_dir(getattr(cfg, "data_dir", "") or "~/.freefall")
         self.teach = Teacher(self, self.lessons)
+        data_dir = getattr(cfg, "data_dir", "") or "~/.freefall"
+        self.long_memory = LongMemory.in_data_dir(data_dir)  # local change: long_memory.py
+        self.automations = Automations.in_data_dir(data_dir)  # local change: automations.py
+        self.automating = None  # the loop that starts what is due
+        self.automation_step = 5  # seconds between two looks at what is due
+        self.automation_waits = {}  # automation id: why it could not start yet
+        self.side = set()  # methods being written down
+        self.ended = None  # how the last task ended: (task id, title, status, words, what was done, app)
+        self.did = None  # the same of the last one that worked and did something, and when
         self.user_tasks = set()  # task ids the user started in the app (origin "user")
         self.routines = {}  # supplied by this client only, never read from another session
         self.displays = {}  # display id -> session.create display info (origin, size in points)
@@ -561,14 +572,28 @@ class Session:
         if b.expert is not None and not calls:
             told.append(helpers.expert_hint(b.expert.name))
         b.belt, b.allow_tool = self.belt, self.allow_tool
-        b.tools = await self.belt.ready()
+        folder = getattr(self.cfg, "data_dir", "~/.freefall")
+        b.tools = {
+            **await self.belt.ready(),
+            **singing.tools(folder, self.emit),
+            **studio.tools(folder, self.emit),
+            **long_memory.tools(folder, self.long_memory, self.user_words, self.approve),
+            **automations.tools(Planner(self.automations, self.user_words, self.approve, self.keep_method)),
+        }
+        b.hints.append(f"It is {time.strftime('%A %Y-%m-%d %H:%M')} on the user's computer.")
+        if long_memory.on(folder) and (hint := await asyncio.to_thread(self.long_memory.hint, task)):
+            b.hints.append(hint)
+            b.private_hints.append(hint)  # in the prompt, never in the run log
         if b.tools:
             told.append(helpers.CALLS_TOOLS_HINT if calls else helpers.tools_hint(b.tools))
         b.go_long = lambda: self.go_long(b)
-        listed = helpers.is_complex(task)
+        steps = b.automation.get("steps") if b.automation else None
+        listed = bool(steps) or helpers.is_complex(task)
         if listed:
             self.go_long(b)
-            if b.expert is not None:
+            if steps:
+                b.steps.set(steps)
+            elif b.expert is not None:
                 if self.ears is not None:
                     await self.emit("say", text=say("这件事有好几步，我先理一理。"))
                 others = relay.devices() if not self.local else []
@@ -671,6 +696,8 @@ class Session:
             **({"owner_proof": self.owner_proof} if self.owner_proof else {}),
         )
         await self.emit("computer.label.updated", label=self.status)
+        if self.automating is None and not self.local and self.ws is not None:
+            self.automating = asyncio.create_task(self.automate())
         if self.warming is None and split_spec(self.cfg.provider)[0] in WARM_VENDORS:
             self.warming = asyncio.create_task(self.warm_provider())
 
@@ -998,6 +1025,7 @@ class Session:
                 # The same for the front app's bundle id: a report without
                 # it (another app in front in Private mode) is unknown.
                 self.state.pop("frontmost_bundle", None)
+                self.state.pop("song", None)  # the same: without it no song is being made or played
                 self.state.update(d)
                 # It names the app in front whenever keys go there. A report without it (an app just
                 # coming forward) is worth waiting for the next one (dispatch.fresh_front).
@@ -1278,6 +1306,125 @@ class Session:
         self._history.append((self.clock.now(), self.mode, t.title[:300], outcome[:400], t.id in self.user_tasks))
         del self._history[:-TASK_HISTORY]
 
+    def user_words(self):
+        """The user's own words that led to the running task; None when they did not start it."""
+        if self.current not in self.user_tasks or self.current in self.relayed:
+            return None
+        t = self.tasks.get(self.current)
+        return " ".join([t.title if t else "", *(q for q, _, user in self.history if user)])
+
+    async def note_end(self, b, t, result):
+        """Local change: the long memory, and the same thing done a second time is kept as a method."""
+        front, done = self.state.get("frontmost_app"), result.status == "done"
+        words = result.summary or " ".join(getattr(b, "said", [])[-2:]) or result.status
+        doing = list(getattr(b, "worked", ()))
+        self.ended = (t.id, t.title, result.status, words, doing, [front] if isinstance(front, str) else [])
+        if done and doing:
+            self.did = (self.ended, self.clock.now())
+        if t.id not in self.user_tasks or t.id in self.relayed:
+            return
+        before = False
+        if long_memory.on(self.long_memory.path.parent):
+            before = done and await asyncio.to_thread(self.long_memory.done_before, t.title)
+            await asyncio.to_thread(self.long_memory.add, t.title, words, done)
+        if before and len(doing) >= 4 and not getattr(b, "taught", False) and not self.teach.busy():
+            self.side.add(job := asyncio.create_task(self.keep_method(told=True)))
+            job.add_done_callback(self.side.discard)
+
+    async def keep_method(self, id=None, told=False):
+        """The way the last task was done, kept as a method (lessons.py), and as that of this automation."""
+        if self.did is None or self.clock.now() - self.did[1] > HISTORY_TTL_S:
+            return "Nothing was just done whose way could be kept."
+        _, title, _, answer, did, apps = self.did[0]
+
+        async def write():
+            a = self.automations.get(id) if id else None
+            kept = await self.teach.from_run(a["task"] if a else title, did, apps, a["title"] if a else "", (a or {}).get("steps") or (), answer)
+            if kept is None:
+                return
+            if a:
+                self.automations.change(a["id"], lesson=kept.id)
+            name = lesson_title(kept.text)
+            words = say("这件事做过两次了，我记成了做法“{0}”，下次直接照着来。", name) if told else say("记成做法了：{0}。下次照着做。", name)
+            await self.emit("say", text=words)
+
+        if told:
+            await write()
+        else:  # it is written down while the model goes on with its sentence
+            self.side.add(job := asyncio.create_task(write()))
+            job.add_done_callback(self.side.discard)
+        return "It is being written down and will be there for next time. Finish now with one short sentence."
+
+    async def automate(self):
+        """Local change: starts what is due (automations.py), one at a time."""
+        while True:
+            await asyncio.sleep(self.automation_step)
+            try:
+                await self.run_due()
+            except asyncio.CancelledError:
+                raise
+            except Exception as exc:
+                log(f"automation: {type(exc).__name__}: {error_text(exc)[:200]}")
+
+    def cannot_automate(self, a):
+        """Why it has to wait, or None."""
+        if self.turn_busy() or self.teach.on:
+            return say("那时我正忙着别的")
+        if not a.get("run") and automations.quiet_seconds() < automations.QUIET_S:
+            return say("那时你正在用电脑")
+        if self.mode in ("guide", "dry-run"):
+            return say("那时的模式不让我动手")
+        return None
+
+    async def run_due(self):
+        now = time.time()
+        a = self.automations.due(now)
+        if a is None:
+            return
+        name = a["title"]
+        if a.get("say"):
+            self.automations.began(a, now)
+            if now - a["next"] <= automations.LATE_S or a.get("run"):
+                await self.emit("say", text=a["say"])
+                self.automations.ended(a["id"], True, a["say"])
+            return
+        late = not a.get("run") and now - a["next"] > automations.LATE_S
+        why = None if late else self.cannot_automate(a)
+        if why is None and not late:
+            await self.wake_screen()
+            if self.frame_hold() is not None:
+                why = say("那时看不到屏幕（锁屏或没开录屏）")
+        if why is not None:
+            self.automation_waits[a["id"]] = why
+            return
+        why = self.automation_waits.pop(a["id"], None)
+        self.automations.began(a, now)
+        if late:
+            why = why or say("那时电脑没开着")
+            self.automations.ended(a["id"], None, why)
+            if not a.get("every"):
+                await self.emit("say", text=say("“{0}”到点了没做成：{1}。", name, why))
+            return
+        await self.emit("say", text=say("到点了，我来做“{0}”。", name))
+        self.ended = None
+        await self.start(a["task"], automation=a)
+        task = self.current
+        await asyncio.wait({self.job})
+        end = self.ended if self.ended and self.ended[0] == task else None
+        ok = None if end is None or end[2] in ("asked", "stopped") else end[2] == "done"
+        if end is None and task not in self.stopped:
+            ok = False
+        a = self.automations.ended(a["id"], ok, end[3] if end else say("半路停下了"))
+        if a is None:  # deleted meanwhile
+            return
+        if ok and not a.get("lesson"):
+            kept = await self.teach.from_run(a["task"], end[4], end[5], a["title"], a.get("steps") or (), end[3])
+            if kept is not None:
+                self.automations.change(a["id"], lesson=kept.id)
+        elif ok is False and a.get("lesson") and a["fails"] >= 2:  # that way no longer works: find it anew
+            self.lessons.drop(a["lesson"])
+            self.automations.change(a["id"], lesson=None, fails=0)
+
     def turn_busy(self):
         """True while a planner task or a Live `act` owns the single turn."""
         return self.stopping or self.acting or (self.job is not None and not self.job.done())
@@ -1297,7 +1444,7 @@ class Session:
             envs = self.cfg.key_envs.get(vendor) or [vendor.upper() + "_API_KEY"]
             raise MissingKey(vendor, envs[0], self.platform)
 
-    async def start(self, text, mode=None, provider=None, decider=None, key=None, user=False, relayed=False):
+    async def start(self, text, mode=None, provider=None, decider=None, key=None, user=False, relayed=False, automation=None):
         """user=True only for tasks the user started in the app (typed, spoken,
         re-activated user task): their origin is "user" and the app may
         remember them. Live delegation, MCP clients and model-added tasks are not."""
@@ -1318,7 +1465,7 @@ class Session:
         # Instant commands ("scroll down", "next tab", ...) run without a model.
         # A task re-activated from the list or sent to a named provider is
         # always planned by the model.
-        if routine is None and key is None and provider is None:
+        if routine is None and key is None and provider is None and automation is None:
             # Browser shortcuts need the app input goes to: the target, else
             # the app the client reports in front (None when it does not say).
             front = self.state.get("frontmost_app")
@@ -1340,6 +1487,7 @@ class Session:
         except Exception:
             self.mode = previous
             raise
+        b.automation = automation
         if routine is None:
             self.use_lessons(b, text)
         t = self.tasks.activate(key) if key else self.tasks.add(text, activate=True)
@@ -1354,9 +1502,11 @@ class Session:
         else:
             self.relayed.discard(t.id)
             if self.ears is not None and not b.cfg.guide:
-                from ..live.local import HANDS_FREE_HINT
+                from ..live.local import HANDS_FREE_HINT, UNNAMED_HINT
 
                 b.hints.append(HANDS_FREE_HINT)
+                if getattr(self.ears, "unnamed", False):
+                    b.hints.append(UNNAMED_HINT)
         self.stopped.discard(t.id)
         self.asked.discard(t.id)
         self.current = t.id
@@ -1384,7 +1534,13 @@ class Session:
     def use_lessons(self, b, request):
         """What the user taught that this request sounds like, and later what was taught in the app it gets to."""
         lessons = self.lessons.all()
-        now = for_task(request, lessons)
+        now = [x for x in lessons if x.id == b.automation.get("lesson")] if b.automation else for_task(request, lessons)
+        b.taught = bool(now)
+        if b.automation:
+            hint = automations.hint(b.automation, now[0].text if now else None)
+            b.hints.append(hint)
+            b.private_hints.append(hint)
+            return
         if hint := lessons_note(now):
             b.hints.append(hint)
             b.private_hints.append(hint)  # in the prompt, never in the run log
@@ -1505,6 +1661,7 @@ class Session:
                         else f"not finished ({result.status})"
                     )
                 self.remember(t, outcome)
+                await self.note_end(b, t, result)
             # "asked": the model put a question to the user (spoken as a say
             # line); the user answers with a new request. Not a failure.
             if result.status == "done" and not b.cfg.guide and t.id not in self.relayed:
@@ -1991,6 +2148,9 @@ class Session:
             cleanup.push_async_callback(self.live_stop, notify=False)
             cleanup.push_async_callback(self.teach.close)
             cleanup.push_async_callback(self.belt.close)
+            for job in (self.automating, *self.side):
+                if job is not None:
+                    job.cancel()
             if self.warming and not self.warming.done():
                 self.warming.cancel()  # a half-started app-server is closed by shared_client
                 with suppress(asyncio.CancelledError):

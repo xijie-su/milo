@@ -16,8 +16,9 @@ struct PopoverView: View {
     @ViewState private var boxHeight: CGFloat = 0
     @ViewState private var scrollHeight: CGFloat = 0
     @ViewState private var activityHeight: CGFloat = 0
-    @ViewState private var today = 0
     @ViewState private var expertLabel: String?
+    @ViewState private var volumeOpen = CommandLine.arguments.contains("--volume")
+    @ObservedObject private var volume = OwnVolume.shared
     @FocusState var askFocused: Bool
 
     /// The controller for the popover or the floating window. AppKit places
@@ -35,6 +36,7 @@ struct PopoverView: View {
         VStack(spacing: 0) {
             VStack(spacing: 10) {
                 header
+                if volumeOpen { VolumeRow().card(10, radius: 18) }
                 if let note = state.brainNote, state.status != .connected { brainProblem(note).card(12, radius: 18) }
                 if let offer = state.modelOffer { modelOffer(offer) }
                 askField
@@ -64,10 +66,8 @@ struct PopoverView: View {
         .onChange(of: boxHeight - scrollHeight + activityHeight) { _, h in if resizable { onNaturalHeight(h) } }
         .background(StageLight(state.secretary, strength: 0.85))
         .onAppear {
-            today = state.tokens.last(1).last?.total ?? 0
             expertLabel = state.helpers.load().expert.flatMap { $0.model ?? $0.spec }
         }
-        .onChange(of: state.recent.count) { _, _ in today = state.tokens.last(1).last?.total ?? 0 }
     }
 
     private var activity: some View {
@@ -164,6 +164,13 @@ struct PopoverView: View {
             }
             .accessibilityElement(children: .combine)
             Spacer(minLength: 0)
+            Button { withAnimation(Theme.Motion.snappy) { volumeOpen.toggle() } } label: {
+                Image(systemName: volume.icon).font(.system(size: 13, weight: .medium)).foregroundStyle(volume.level == 0 ? P.cutaway : volumeOpen ? P.canopy : P.ink)
+                    .frame(width: 32, height: 32).glass(Circle())
+            }
+            .buttonStyle(.plain)
+            .help(L("音量：只管我自己的声音"))
+            .accessibilityLabel(L("音量"))
             Button(action: openSettings) {
                 Image(systemName: "slider.horizontal.3").font(.system(size: 13, weight: .medium)).foregroundStyle(P.ink)
                     .frame(width: 32, height: 32).glass(Circle())
@@ -428,7 +435,11 @@ struct PopoverView: View {
             Button { state.wantedPane = .usage; openSettings() } label: {
                 HStack(spacing: 5) {
                     Image(systemName: "chart.bar.fill").font(.system(size: 10)).foregroundStyle(P.canopy)
-                    Text(L("今天 \(TokenText.short(today)) token")).monospacedDigit()
+                    // 大脑随时在记账，念话的也算：开着就每秒看一次，不等别的东西变。
+                    TimelineView(.periodic(from: .now, by: 1)) { _ in
+                        let n = state.tokens.last(1).last?.total ?? 0
+                        Text(L("今天 \(TokenText.full(n)) token")).monospacedDigit().contentTransition(.numericText()).animation(.default, value: n)
+                    }
                 }
             }
             .buttonStyle(LinkButton()).help(L("看用量"))
@@ -461,6 +472,26 @@ private struct BoxSize: ViewModifier {
             content.frame(minWidth: 340, idealWidth: 360, maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
         } else {
             content.frame(width: 360).frame(maxHeight: maximumHeight).fixedSize(horizontal: false, vertical: true)
+        }
+    }
+}
+
+/// 米洛自己的音量。小喇叭点一下静音，再点一下回到原来那么响。
+struct VolumeRow: View {
+    @ObservedObject private var volume = OwnVolume.shared
+
+    var body: some View {
+        HStack(spacing: 8) {
+            Button { volume.toggle() } label: {
+                Image(systemName: volume.icon).font(.system(size: 13)).foregroundStyle(volume.level == 0 ? Theme.Palette.cutaway : Theme.Palette.canopy)
+                    .frame(width: 26, height: 22).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .help(volume.level == 0 ? L("取消静音") : L("静音"))
+            .accessibilityLabel(volume.level == 0 ? L("取消静音") : L("静音"))
+            Slider(value: $volume.level, in: 0...1).controlSize(.small).tint(Theme.Palette.canopy).accessibilityLabel(L("音量"))
+            Text(verbatim: "\(Int((volume.level * 100).rounded()))%").font(T.callout).monospacedDigit().foregroundStyle(Theme.Palette.ink2)
+                .frame(width: 40, alignment: .trailing)
         }
     }
 }

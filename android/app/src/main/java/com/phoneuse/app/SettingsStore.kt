@@ -374,6 +374,20 @@ class SettingsStore internal constructor(
         store.edit { it[WEB_SEARCH] = v }
     }
 
+    /** 喊一次名字之后，它每次答完再听多少秒；0 是每句都要喊（helper/VoiceHelper.kt）。 */
+    val stayListening: Flow<Int> = store.data.map { it[STAY_LISTENING] ?: 30 }
+
+    suspend fun setStayListening(v: Int) {
+        store.edit { it[STAY_LISTENING] = v }
+    }
+
+    /** 这段时间里只听刚才喊它的那个人。 */
+    val sameVoiceOnly: Flow<Boolean> = store.data.map { it[SAME_VOICE_ONLY] ?: true }
+
+    suspend fun setSameVoiceOnly(v: Boolean) {
+        store.edit { it[SAME_VOICE_ONLY] = v }
+    }
+
     suspend fun setMemoryEnabled(v: Boolean) {
         store.edit { it[MEMORY_ON] = v }
     }
@@ -508,6 +522,8 @@ class SettingsStore internal constructor(
         private val LICENSE_ACCEPTED = booleanPreferencesKey("license_accepted")
         private val WEB_SEARCH = booleanPreferencesKey("web_search")
         private val MEMORY_ON = booleanPreferencesKey("memory_enabled")
+        private val STAY_LISTENING = intPreferencesKey("stay_listening")
+        private val SAME_VOICE_ONLY = booleanPreferencesKey("same_voice_only")
         private val AUTO_REMEMBER = booleanPreferencesKey("auto_remember")
         private val CALL_NAME = stringPreferencesKey("call_name")
         private val POLITE = booleanPreferencesKey("polite")

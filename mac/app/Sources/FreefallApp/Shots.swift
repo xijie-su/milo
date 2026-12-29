@@ -10,6 +10,10 @@ enum Shots {
     static let suite = "ai.freefall.app.shots"
     /// 出图用的样例账本；平时没有。
     nonisolated(unsafe) static var tokens: TokenBook?
+    /// 出图用的样例作品；`--works 文件夹` 里的图当小图。
+    @MainActor static var studio: Studio?
+    /// `--studio-tab video`：创作页开在哪一栏。
+    @MainActor static var studioTab: StudioView.Tab?
 
     /// Sample settings go to a throwaway suite. They used to go to the user's
     /// own settings: a shot of the dry-run page left the real install on the
@@ -23,6 +27,11 @@ enum Shots {
 
     static func run(name: String, argv: [String]) {
         isolateSettings()
+        // 帮手和唱歌的设置也用样子货，不读用户自己的。
+        let sampleDir = FileManager.default.temporaryDirectory.appendingPathComponent("milo-shots")
+        try? FileManager.default.createDirectory(at: sampleDir, withIntermediateDirectories: true)
+        try? HelperFile(directory: sampleDir).save(Helpers(expert: .init(url: "http://127.0.0.1:18180/v1", model: "deepseek-v4.1-flash"), singing: .init()))
+        AppState.memoryDirectory = sampleDir
         let app = NSApplication.shared
         app.setActivationPolicy(.accessory)
         if let i = argv.firstIndex(of: "--theme"), i + 1 < argv.count {
@@ -40,6 +49,13 @@ enum Shots {
         if let i = argv.firstIndex(of: "--usage"), i + 1 < argv.count { book = TokenBook.read(URL(fileURLWithPath: argv[i + 1])) }
         tokens = book
         if let i = argv.firstIndex(of: "--pane"), i + 1 < argv.count { state.wantedPane = SettingsView.Pane(rawValue: argv[i + 1]) }
+        let pictures = argv.firstIndex(of: "--works").flatMap { i in i + 1 < argv.count ? try? FileManager.default.contentsOfDirectory(at: URL(fileURLWithPath: argv[i + 1]), includingPropertiesForKeys: nil) : nil } ?? []
+        let done = pictures.sorted { $0.path < $1.path }.enumerated().map { n, u in (Studio.Work(id: "w\(n)", kind: u.lastPathComponent.contains(".film.") ? "video" : "image", stage: "done", title: u.deletingPathExtension().lastPathComponent.replacingOccurrences(of: ".film", with: "")), NSImage(contentsOf: u)) }
+        MainActor.assumeIsolated {
+            if let i = argv.firstIndex(of: "--studio-tab"), i + 1 < argv.count { studioTab = StudioView.Tab(rawValue: argv[i + 1]) }
+            studio = Studio(sample: [.init(id: "now", kind: "image", stage: "making", title: L("雨后的小镇"), progress: 0.6, seconds: 21)] + done.map(\.0),
+                            thumbs: Dictionary(done.compactMap { w, i in i.map { (w.id, $0) } }, uniquingKeysWith: { a, _ in a }))
+        }
         if let i = argv.firstIndex(of: "--model-tab"), i + 1 < argv.count { state.wantedModelTab = ModelRoleTab(rawValue: argv[i + 1]) }
         (state.provider, state.model) = ("本地", "qwen4-35b-a3b")
         (state.voiceOn, state.voiceEngine, state.voiceServer) = (true, .local, VoiceServer(url: "http://127.0.0.1:19129/v1", model: "zonos3-small", rate: 44_100))

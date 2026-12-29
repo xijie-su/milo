@@ -19,7 +19,8 @@ from io import BytesIO
 
 from . import names
 from .audio.utterance import is_stop
-from .lessons import LessonStore, apps_of, heads, holds_secret, parse, steps, title
+from .commands import quote
+from .lessons import Lesson, LessonStore, apps_of, heads, holds_secret, parse, steps, title
 from .orders import orders
 from .types import Frame, Message
 from .words import code, language, say
@@ -122,6 +123,11 @@ WRITER = f"""你是电脑助理“米洛”。用户刚刚在电脑上亲手做�
 FIXER = f"""你是电脑助理“米洛”。下面是你记下的一份做法，和用户刚说的更正。照用户说的改好，没提到的原样留着。
 {_FORM}"""
 
+FROM_RUN = f"""你是电脑助理“米洛”。你刚刚自己做成了一件事，以后还要一遍一遍照着做。下面是任务和你真正做过的动作（按先后）。
+把走通的那条路写成做法：拆成清楚的步骤，多余的、试错的、绕路的去掉，每步写上怎么知道这步成了。
+{_FORM}
+如果动作里看不出是怎么做成的，只回答：不用记"""
+
 FROM_WORK = f"""你是电脑助理“米洛”。你刚做成一件事，中途用户插过话。先判断用户的话里有没有以后还用得上的东西：指出你做错了、说明该点哪个、该找谁、有什么规矩。
 只是催促、夸奖、闲聊、问进度，或只改了这一次的内容，就只回答三个字：不用记
 有用得上的，才把这件事的正确做法记下来，下次一开始就按用户说的来。
@@ -171,6 +177,15 @@ def from_work() -> str:
 If it was only hurrying, praise, chat, asking how far you are, or a change to this one time, answer only: NOTHING
 Otherwise write down the right way to do it, so that next time it goes the way the user said from the start.
 {_form()}"""
+
+
+def from_run() -> str:
+    if code() == "zh":
+        return FROM_RUN
+    return f"""You are "Milo", a computer assistant. You have just done something by yourself that you will do again and again. Below are the task and what you really did, in order.
+Write down the way that worked: clear steps, without slips, trial and error and detours, each with how to tell that it worked.
+{_form()}
+If what you did does not show how it worked, answer only: NOTHING"""
 
 
 @dataclass
@@ -439,10 +454,7 @@ class Teacher:
         try:
             if not quiet:
                 await s.emit("learn.state", state="writing")
-            async with asyncio.timeout(WRITE_S):
-                answer = await self.ask(how, text, images)
-            if lesson := parse(answer, apps or (apps_of(old.text) if old else ()), called):
-                kept = await asyncio.to_thread(self.store.keep, lesson, old)
+            kept = await self._note(how, text, images, apps, old, called)
         except asyncio.CancelledError:
             raise
         except Exception as exc:
@@ -460,6 +472,27 @@ class Teacher:
             await s.emit("say", text=say("改好了，{0}，一共{1}步。", title(kept.text), steps(kept.text)))
         else:
             await s.emit("say", text=say("学会了，{0}，一共{1}步。哪里不对现在告诉我。", title(kept.text), steps(kept.text)))
+
+    async def _note(self, how, text, images, apps, old, called) -> Lesson | None:
+        async with asyncio.timeout(WRITE_S):
+            answer = await self.ask(how, text, images)
+        if lesson := parse(answer, apps or (apps_of(old.text) if old else ()), called):
+            return await asyncio.to_thread(self.store.keep, lesson, old)
+        return None
+
+    async def from_run(self, task: str, did: list[str], apps=(), called: str = "", steps=(), answer: str = "") -> Lesson | None:
+        """The way something just worked, kept as a lesson (automations.py). None when there is nothing to keep.
+        `steps` were the plan, `answer` is what was said at the end: they often name the place a bare "press button" does not."""
+        if not did or self.on or self.busy():
+            return None
+        task = "\n".join([task, *(f"{n}. {x}" for n, x in enumerate(steps, 1))])
+        told = say("任务：{0}\n你做过的动作：\n{1}", task, "\n".join([*did[-60:], *([f"say {quote(answer[:600])}"] if answer else [])]))
+        self.writing = asyncio.create_task(self._note(from_run(), told[:9000], [], apps, None, called))
+        try:
+            return await asyncio.shield(self.writing)
+        except Exception as exc:
+            print(f"keeping a method: {type(exc).__name__}", flush=True)  # never what was done
+            return None
 
     async def ask(self, how: str, text: str, images: list[Frame]) -> str:
         """The session's own model, with a plain question instead of a turn of a task."""

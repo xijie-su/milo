@@ -7,6 +7,7 @@ user profile's ACLs, and every request must carry that token.
 """
 
 import asyncio
+import contextlib
 import functools
 import hashlib
 import hmac
@@ -15,6 +16,7 @@ import json
 import logging
 import os
 import secrets
+import socket
 import struct
 import sys
 import tempfile
@@ -285,6 +287,19 @@ def ws_logger() -> logging.Logger:
     return log
 
 
+def drop_dead_sockets(directory):
+    """Local change: control sockets of brains that ended without cleaning up. One that still answers is left alone."""
+    for path in directory.glob("control-*.sock"):
+        with contextlib.closing(socket.socket(socket.AF_UNIX)) as s:
+            s.settimeout(0.2)
+            try:
+                s.connect(str(path))
+            except ConnectionRefusedError:
+                path.unlink(missing_ok=True)
+            except OSError:
+                pass
+
+
 async def serve(host, port, cfg):
     hub = Hub(cfg, owner_token=take_owner_token())
     path = socket_path(port)
@@ -293,6 +308,7 @@ async def serve(host, port, cfg):
         if sys.platform == "win32":
             control = await _start_windows_control(hub, path)
         else:
+            drop_dead_sockets(path.parent)
             control = await asyncio.start_unix_server(hub.control, path)
         async with control:
             try:

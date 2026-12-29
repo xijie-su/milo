@@ -143,6 +143,58 @@ llama-server -m Muse-Glimmer-1.5-30B-INT4-Q4_K.gguf --mmproj mmproj.gguf --image
 八位助理各有各的声音：安娜 `gentle`、艾琳 `bright`、里昂 `calm`、伊森 `butler`、芙蕾雅 `bright`、克拉拉 `gentle`、奥斯卡 `deep`、菲利克斯 `warm`。
 你的服务要认得这些名字，或者在米洛里另挑一个。
 
+## 唱歌（可选）
+
+说“唱首歌给我听”，看屏幕的模型写词，唱歌服务作曲，再换成助理自己的嗓子唱出来，三维头像跟着对口型。Mac 版在 **设置 › 模型 › 唱歌** 打开。
+
+我们用的是 [ACE-Step 1.5 XL Turbo](https://github.com/ace-step/ACE-Step-1.5) 作曲、BS-RoFormer 分开人声和伴奏、Seed-VC 换嗓，跑在一台 M4 Max（128 GB）上，一直占着约 32 GB 内存。8 句词的歌（52 秒）不换嗓约 20 秒做好，换嗓再加 30 到 40 秒。
+
+- ACE-Step 的快速版要把 `shift` 设成 3，用默认的 1 咬字会糊。
+- 一句词给 6 秒左右。给 4 秒，听写只认得出一半的字；给 6 秒，8 成以上。
+- 换嗓别用自动移调，会跑调。男女声差得多时，人声和伴奏一起升降。
+
+米洛的仓库里不带唱歌服务，自己搭一个，有这几个地址就能接：
+
+| 地址 | 做什么 |
+|---|---|
+| `GET /health` | `{"ok": true, "worker_loaded": true, "available_voices": ["calm"]}` |
+| `GET /v1/models` | 有哪些模型 |
+| `POST /v1/songs` | 收 `{"lyrics", "style", "seconds", "language", "voice"}`，回 `{"id", "stage"}` |
+| `POST /v1/covers?voice=calm` | 正文是一首歌的文件，把人声换成这个嗓子 |
+| `POST /v1/covers?voice=calm&live=1` | 可有可无，边听边唱用：正文空着，再把听到的一段段 `POST /v1/songs/<id>/more`（44.1 kHz 双声道 16 位裸样点），最后一段带 `?end=1` |
+| `GET /v1/songs/<id>` | `stage`：`waiting`、`composing`、`splitting`、`singing`、`done`、`failed` |
+| `DELETE /v1/songs/<id>` | 可有可无：这首不要了，别再做 |
+| `GET /v1/cache` | 可有可无：`{"count", "bytes", "days"}`，留着多少；`POST /v1/cache?days=30` 改翻唱留几天，`DELETE /v1/cache` 清掉翻唱 |
+| `GET /v1/songs/<id>/audio?track=mix` | 成品；`track=vocal` 是 24 kHz 单声道人声，用来对口型 |
+| `POST /v1/load`、`POST /v1/unload` | 装进内存、卸下来 |
+
+也能翻唱现成的歌：说出歌名，或者把正在放的、手边的文件给它，词和曲都不变，只换成助理的嗓子。
+翻唱别人的歌只适合自己听，公开发布要先拿到授权。
+
+## 画图和做视频（可选）
+
+Mac 版的**设置 › 创作**，或者打开那里的开关后直接说“画一张……”“把刚才那张改成……”“做一段视频”。谁来做由你选，图片和视频分开选：
+
+| 谁来做 | 图片 | 视频 | 花什么 |
+|---|---|---|---|
+| WorkBuddy 会员（国内版，试验） | 约 25 秒，2048 × 2048，中文字写得对 | MiniMax H3 快速版，5 秒 768p 带声音，约 40 秒 | 一张约 2 积分，5 秒视频约 73 积分 |
+| ChatGPT 会员（装好 Codex 并登录） | 约 60 秒，画得最细 | 没有 | 会员用量 |
+| Google 会员（装好 Antigravity 命令行并登录） | 约 50 秒，人多时排不上 | 只能在它自己的网页里做，米洛帮你复制好那句话、打开网页 | 会员用量 |
+| 自己的机器 | 约 40 秒 | 5 秒 896 × 512 带声音，约 3 分半 | 不花钱 |
+
+以上是 2026 年 12 月 28 日各量一两次的结果。用会员时跑的是各家自己的命令行，只给它出图或做视频这一样本事，米洛不读、不存登录信息。做好的存在“图片/米洛”。
+
+自己的机器我们用一台 M3 Ultra：图片是 Qwen-Image-2.1 Turbo（[mflux](https://github.com/mflux-community/mflux)，8 步），视频是 MiniMax H3 的 4 步加速版（[pi-H3-MLX](https://github.com/vanch007/pi-H3-MLX)）。
+H3 的许可不包括欧盟、英国、韩国和美国，先看清楚再用。米洛的仓库里不带这个服务，自己搭一个，有这几个地址就能接：
+
+| 地址 | 做什么 |
+|---|---|
+| `GET /health` | `{"ok": true, "can": ["image", "video"]}` |
+| `POST /v1/works` | 收 `{"kind": "image", "prompt", "shape": "square", "large", "seconds", "title", "pictures": [base64], "from": "编号"}`，回 `{"id", "stage"}`；`shape` 还可以是 `wide`、`tall`，带 `pictures` 或 `from` 就是改图、让图动起来 |
+| `GET /v1/works`、`GET /v1/works/<id>` | `stage`：`waiting`、`making`、`done`、`failed`；`progress` 是 0 到 1 |
+| `GET /v1/works/<id>/file`、`/thumb` | 成品（PNG 或 MP4）、小图 |
+| `DELETE /v1/works/<id>` | 不要了 |
+
 ## token 用了多少，在哪看
 
 **设置 › 用量**。Mac 上三个模型分开算：看屏幕动手、军师、声音，各自读入多少、写出多少、叫了几次、平均多少秒。

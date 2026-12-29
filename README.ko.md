@@ -27,7 +27,7 @@
 |  | 기능 | 필요한 것 |
 |---|---|---|
 | **Android** | 폰 조작, 떠 있는 Milo, 음성, 학습 모드 | Android 11 이상. 루팅도 ADB도 필요 없음 |
-| **Mac** | 백그라운드에서 또는 함께 Mac 조작, 음성, 학습 모드 | macOS 14 이상, Apple 실리콘 |
+| **Mac** | 백그라운드에서 또는 함께 Mac 조작, 음성, 학습 모드, 자동 작업, 장기 기억, 노래 | macOS 14 이상, Apple 실리콘 |
 | **Windows** (미리보기) | 보는 앞에서 PC 조작, 떠 있는 Milo, 음성. 학습 모드와 기기 간 일 넘기기는 아직 없음 | Windows 10 버전 2004 이상, 64비트 |
 | **iPhone** | 채팅, 음성, 다른 기기에 일 넘기기. Apple은 앱이 다른 앱을 조작하는 것을 허용하지 않습니다 | iOS 18 이상, Xcode로 직접 빌드 |
 
@@ -69,7 +69,7 @@ Milo와 Freefall은 `~/.freefall` 폴더를 함께 씁니다. 한 Mac에서 동�
 ## 문서
 
 - [시작하기](docs/getting-started.md) · [AI 연결하기](docs/connect-ai.md) · [다른 것과 연결하기](docs/integrate.md) (영어)
-- [작동 방식](docs/how-it-works.md) · [자주 묻는 질문](docs/faq.md) · [참여하기](CONTRIBUTING.md) · [보안](SECURITY.md) · [변경 사항](CHANGELOG.md)
+- [작동 방식](docs/how-it-works.md) · [자주 묻는 질문](docs/faq.md) · [참여하기](CONTRIBUTING.md) · [보안](SECURITY.md) · [변경 사항](CHANGELOG.md) · [고친 버그](docs/fixed-bugs.md)
 
 ## 도움과 협업
 

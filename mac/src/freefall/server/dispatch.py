@@ -528,6 +528,8 @@ def client_to_session(at, frame):
 
 class SessionBrain(Brain):
     recording: Recording | None = None
+    automation = None  # the automation this task belongs to (automations.py)
+    taught = False  # it follows a lesson
     _recoveries = 0
     stops_on_refused_line = False  # _dispatch below stops or recovers on each line
 

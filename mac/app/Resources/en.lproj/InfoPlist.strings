@@ -5,3 +5,4 @@
 "NSSpeechRecognitionUsageDescription" = "When the speech recognition you chose is unavailable, this Mac’s own is used instead; your voice does not leave the Mac.";
 "NSAppleEventsUsageDescription" = "When you ask Milo to work in an app, this is how it controls that app.";
 "NSAccessibilityUsageDescription" = "Milo uses this to click and type for you. Touch the mouse or keyboard and it stops.";
+"NSAudioCaptureUsageDescription" = "When you ask Milo to cover the song that is playing, it listens to that song and sings along. It listens to nothing else.";

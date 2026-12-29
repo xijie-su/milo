@@ -1,5 +1,7 @@
+以后到点就自动做“{0}”吗？	Soll ich „{0}“ künftig zur Zeit von selbst erledigen?
 任务：{0}\n用户后来说：{1}\n你最后这样做成的：\n{2}	Aufgabe: {0}\nDanach sagte der Nutzer: {1}\nSo hast du es am Ende geschafft:\n{2}
 没看懂这是在做什么，没记下来。换个说法再教一遍？	Ich konnte nicht erkennen, was du machst, und habe es nicht gespeichert. Willst du es anders erklären?
+任务：{0}\n你做过的动作：\n{1}	Aufgabe: {0}\nWas du getan hast:\n{1}
 用户说：{0}	Nutzer sagt: {0}
 （没看内容）	(kein Inhalt erkannt)
 在「{0}」里输入{1}	Gib {1} in {0} ein
@@ -23,7 +25,9 @@
 按 {0}	Drücke {0}
 改好了，{0}，一共{1}步。	Erledigt, {0} — {1} Schritte insgesamt.
 学会了，{0}，一共{1}步。哪里不对现在告诉我。	Alles gelernt, {0} — {1} Schritte insgesamt. Sag mir jetzt, wenn etwas nicht stimmt.
+好，有事再叫我。	Gut. Rufen Sie mich, wenn Sie mich brauchen.
 在	Ja
+要我一直记住“{0}”吗？	Soll ich mir „{0}“ dauerhaft merken?
 这台电脑没装 {0}，请先装好并登录。	{0} ist auf diesem Computer nicht installiert. Bitte zuerst installieren und anmelden.
 请先打开 WorkBuddy 国际版登录。	Bitte zuerst die App WorkBuddy AI öffnen und anmelden.
 你的 WorkBuddy 账号用不了“{0}”这个模型，请换一个。	Dein WorkBuddy-Konto kann das Modell „{0}“ nicht nutzen. Bitte ein anderes wählen.
@@ -35,8 +39,18 @@ WorkBuddy 还没登录：在 设置 › 模型 里点“登录 WorkBuddy”。	W
 传话程序没有在运行	Die Messenger-App läuft nicht
 传话中断了，那边做没做完不清楚	Die Übertragung ist abgebrochen — ob die andere Seite fertig ist, weiß ich nicht
 传话程序没有回话	Die Messenger-App hat nicht geantwortet
+那时我正忙着别的	ich war gerade mit etwas anderem beschäftigt
+那时你正在用电脑	Sie haben den Computer gerade benutzt
+那时的模式不让我动手	der Modus lässt mich nichts tun
+这件事做过两次了，我记成了做法“{0}”，下次直接照着来。	Das war das zweite Mal, darum habe ich den Weg als „{0}“ behalten. Nächstes Mal gehe ich direkt danach.
+记成做法了：{0}。下次照着做。	Als Anleitung behalten: {0}. Nächstes Mal folge ich ihr.
+那时看不到屏幕（锁屏或没开录屏）	ich konnte den Bildschirm nicht sehen (gesperrt oder nicht freigegeben)
+那时电脑没开着	der Computer war nicht an
+半路停下了	Unterwegs abgebrochen
+到点了，我来做“{0}”。	Es ist so weit. Ich erledige „{0}“.
 这一步要你点一下允许，我等着。	Hier musst du auf Erlauben tippen. Ich warte.
 这件事没做完，原因写在屏幕上。	Diese Aufgabe ist nicht fertig geworden. Der Grund steht auf dem Bildschirm.
+“{0}”到点了没做成：{1}。	„{0}“ war fällig, ging aber nicht: {1}.
 这件事有好几步，我先理一理。	Das sind mehrere Schritte, ich ordne sie kurz.
 点{0}	Tippe auf {0}
 双击{0}	Doppelklicke auf {0}

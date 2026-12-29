@@ -798,7 +798,7 @@ private fun LicenseSafetyDialog(onAccept: () -> Unit) {
                     color = c.text,
                 )
                 Text(
-                    cn("唯一官方下载渠道：github.com/xijie-su/milo/releases（安装前请核对 SHA-256 校验值）。"),
+                    cn("官方下载只有两处：国内 modelscope.cn/models/xijie233333/milo，国外 github.com/xijie-su/milo/releases（安装前请核对 SHA-256 校验值）。"),
                     Modifier.padding(top = 8.dp),
                     fontSize = 13.5.sp,
                     lineHeight = 19.sp,

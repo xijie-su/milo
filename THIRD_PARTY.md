@@ -7,6 +7,7 @@ Milo stands on two MIT-licensed projects. Their copyright notices stay in place.
 | `mac/`, `windows/` | [Freefall](https://github.com/walidboulanouar/freefall) | Freefall contributors | MIT, [`mac/LICENSE`](mac/LICENSE) |
 | `android/` | [OpenPhoneUse](https://github.com/joungminsung/OpenPhoneUse) 1.0.0-beta.1 | joungminsung | MIT, [`android/LICENSE`](android/LICENSE) |
 | Common Chinese words in `names.txt` (`mac/src/freefall/`, `android/app/src/main/resources/`) | [jieba](https://github.com/fxsjy/jieba) word frequencies | Sun Junyi | MIT |
+| Telling voices apart: `mac/src/freefall/audio/speaker.onnx`, also inside the Android app | CAM++ from [3D-Speaker](https://github.com/modelscope/3D-Speaker), converted to ONNX at half precision | Alibaba | Apache-2.0 |
 
 Milo is not run by, or affiliated with, either of them.
 

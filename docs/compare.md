@@ -8,16 +8,16 @@ buttons, asking first: the hardest parts are theirs. Without them there would be
 
 This compares the versions we started from, Freefall 0.3.0 and OpenPhoneUse 1.0.0 Beta 1. Both keep moving, so look at their own pages for today's state.
 
-| | Freefall 0.3.0 | OpenPhoneUse 1.0.0 Beta 1 | Milo 1.0.0 |
+| | Freefall 0.3.0 | OpenPhoneUse 1.0.0 Beta 1 | Milo 1.1.0 |
 |---|---|---|---|
 | Runs on | Mac; Windows and Linux previews | Android | Android, Mac; Windows preview; iPhone if you build it |
 | App languages | English | English, Korean | Chinese, English, Japanese, Korean, Spanish, French, German, Russian |
-| Calling it | Hold a shortcut, or live voice | Open it, then type or talk | Also by saying its name |
+| Calling it | Hold a shortcut, or live voice | Open it, then type or talk | Also by saying its name, once for a whole conversation |
 | Looks like | A pointer that flies | A chat in an app | Eight 3D assistants with faces; names and voices can be changed |
 | Models at work | A main one, and one for quick decisions | One | One each for the screen, for advice and for speech |
 | Local models | Can be connected | Can be connected | Can be connected, and the rules Qwen4, Muse and small Qwen3.5 models need are in the code |
 | Between devices | Each on its own | Each on its own | The phone can pass a job to the computer, and back |
-| Teaching it | No | Routines by time and place | Routines by time and place (phone), and it learns a job you show it once |
+| Teaching it | No | Routines by time and place | By time (phone, Mac) and by place (phone), and it learns a job you show it once |
 | Usage | Times every step | Shows how much of a plan is used | Tokens, requests and average time for each model |
 | Counting users | No | No, and no server at all | Once a day, [can be turned off](../PRIVACY.md) |
 

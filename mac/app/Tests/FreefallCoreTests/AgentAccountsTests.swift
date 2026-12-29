@@ -158,4 +158,12 @@ import Testing
             if case .manual(let p) = cli.route { #expect(BrainLaunch.provider(named: p).keyAccount != nil) }
         }
     }
+
+    /// 要的东西一出来就停：后面那半分钟不等（MemberStudio 拿图就是这样）。
+    @Test func aProgramIsStoppedOnceItSaidEnough() {
+        let t = Date()
+        let r = CLIProbe.run("/bin/sh", ["-c", "echo made; sleep 20; echo late"], environment: ["PATH": "/usr/bin:/bin"], directory: "/tmp", timeout: 25,
+                             enough: { $0.contains("made") })
+        #expect(r?.exitCode == 0 && r?.output == "made\n" && Date().timeIntervalSince(t) < 10)
+    }
 }

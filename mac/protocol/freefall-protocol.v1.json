@@ -76,7 +76,7 @@
           "live.start", "live.stop", "ax.result", "ax.elements", "memory.set", "answer.insert", "draw.event", "routines.set", "learn.saw",
           "session.created", "computer.label.updated", "computer.commands", "computer.safety.started",
           "computer.safety.finished", "confirm.request", "ink.draw", "say", "task.updated", "clock.report", "error",
-          "live.state", "live.transcript", "live.activity", "ax.query", "app.voice", "screen.wanted", "learn.state"
+          "live.state", "live.transcript", "live.activity", "ax.query", "app.voice", "song", "work", "screen.wanted", "learn.state"
         ]},
         "id": {"type": "string", "minLength": 1, "maxLength": 128},
         "session": {"type": ["string", "null"], "maxLength": 128},
@@ -117,6 +117,8 @@
         {"if": {"properties": {"type": {"const": "live.activity"}}}, "then": {"$ref": "#/$defs/BrainEnvelope", "properties": {"data": {"$ref": "#/$defs/LiveActivity"}}}},
         {"if": {"properties": {"type": {"const": "ax.query"}}}, "then": {"$ref": "#/$defs/BrainEnvelope", "properties": {"data": {"$ref": "#/$defs/AXQuery"}}}},
         {"if": {"properties": {"type": {"const": "app.voice"}}}, "then": {"$ref": "#/$defs/BrainEnvelope", "properties": {"data": {"$ref": "#/$defs/AppVoice"}}}},
+        {"if": {"properties": {"type": {"const": "song"}}}, "then": {"$ref": "#/$defs/BrainEnvelope", "properties": {"data": {"$ref": "#/$defs/Song"}}}},
+        {"if": {"properties": {"type": {"const": "work"}}}, "then": {"$ref": "#/$defs/BrainEnvelope", "properties": {"data": {"$ref": "#/$defs/Work"}}}},
         {"if": {"properties": {"type": {"const": "screen.wanted"}}}, "then": {"$ref": "#/$defs/BrainEnvelope", "properties": {"data": {"$ref": "#/$defs/ScreenWanted"}}}},
         {"if": {"properties": {"type": {"const": "learn.state"}}}, "then": {"$ref": "#/$defs/BrainEnvelope", "properties": {"data": {"$ref": "#/$defs/LearnState"}}}}
       ]
@@ -298,7 +300,8 @@
                      "description": "The focused element of the target app (the frontmost app without a target): what Space or Return would press. title is its name (title, description, placeholder, help, else its nearest named ancestor); context is the title and text of the dialog around it. Never a value.",
                      "properties": {"role": {"type": "string"}, "title": {"type": "string"}, "context": {"type": "string"}, "after_cmd": {"type": "string", "description": "cmd_id of the last command the client had run when it read this focus; the brain ignores a focus read that a later focus-moving command may have made stale."}, "selected_all": {"type": "boolean", "description": "True when it is a text of several lines and all of it is selected, so that the next key or text replaces everything. Absent: no, or unknown."}}},
         "frames_held": {"type": "string", "maxLength": 200, "description": "Present while the client has held every frame for about 2 s because it cannot hide a password field or has no Accessibility access: the reason. The brain starts no turn and Live acts on nothing until it is gone and a newer frame arrives."},
-        "frames_held_since": {"type": "number", "description": "Session clock time the hold began."}
+        "frames_held_since": {"type": "number", "description": "Session clock time the hold began."},
+        "song": {"type": "string", "maxLength": 200, "description": "One line about the song asked for last: still being made, playing now, or why it could not be made. The planner answers from it when the user asks how far the song is. Absent: none."}
       },
       "examples": [{"held": [], "frontmost_app": null, "pointer": {"x": 600, "y": 400}}]
     },
@@ -478,6 +481,39 @@
       "properties": {"text": {"type": "string"}},
       "examples": [{"text": "This is a dry run."}]
     },
+    "Song": {
+      "x-events": ["song"], "x-direction": "brain-to-client", "x-swift": "SongEvent",
+      "description": "A song the model wrote for the user, or (cover) one that exists, to be sung in the assistant's voice. The app asks the user's own singing server for it and plays it (only sent when the settings name one).",
+      "type": "object",
+      "required": ["title", "lyrics", "style", "seconds", "language"],
+      "additionalProperties": false,
+      "properties": {
+        "title": {"type": "string"},
+        "lyrics": {"type": "string"},
+        "style": {"type": "string"},
+        "seconds": {"type": "number"},
+        "language": {"type": "string"},
+        "cover": {"type": "string", "description": "The song to cover: the path of a sound file on this computer, `playing` (what the computer plays now, `seconds` of it, 0 for all), or `id:` and the number of an earlier cover. Absent: a new song."}
+      },
+      "examples": [{"title": "Old song", "lyrics": "", "style": "", "seconds": 90, "language": "", "cover": "playing"}, {"title": "Evening wind", "lyrics": "[Verse]\\nThe street lamps wake one by one", "style": "slow ballad, piano", "seconds": 40, "language": "en"}]
+    },
+    "Work": {
+      "x-events": ["work"], "x-direction": "brain-to-client", "x-swift": "WorkEvent",
+      "description": "A picture or a short film for the user. The app asks the user's own studio server for it, saves it under Pictures as the title and opens it (only sent when the settings name one).",
+      "type": "object",
+      "required": ["what", "title", "prompt", "shape", "large", "seconds"],
+      "additionalProperties": false,
+      "properties": {
+        "what": {"enum": ["image", "video"]},
+        "title": {"type": "string"},
+        "prompt": {"type": "string"},
+        "shape": {"enum": ["square", "wide", "tall"]},
+        "large": {"type": "boolean"},
+        "seconds": {"type": "number", "description": "Length of the film."},
+        "picture": {"type": "string", "description": "Path of the picture to edit, or the one the film begins with."}
+      },
+      "examples": [{"what": "image", "title": "Red umbrella 1228-180500", "prompt": "An old man under a red paper umbrella", "shape": "square", "large": false, "seconds": 5}, {"what": "video", "title": "Fox 1228-180700", "prompt": "The fox runs down the beach", "shape": "wide", "large": false, "seconds": 5, "picture": "/Users/me/Pictures/fox.png"}]
+    },
     "AppVoice": {
       "x-events": ["app.voice"], "x-direction": "brain-to-client",
       "description": "The user asked for another voice in words; the app picks it.",
@@ -557,6 +593,7 @@
         "provider": {"type": ["string", "null"]},
         "fps": {"type": ["number", "null"]},
         "audio_rate": {"type": "integer"},
+        "attentive": {"type": "boolean", "description": "Hands-free voice on the user's own machines: the conversation goes on, no name is needed right now."},
         "error": {"type": "string"}
       },
       "examples": [{"on": true, "provider": "fake-live", "fps": 1, "audio_rate": 24000}]

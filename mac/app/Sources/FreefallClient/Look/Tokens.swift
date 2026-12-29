@@ -127,6 +127,9 @@ public enum TokenText {
         return cut(Double(n) / 1e8) + L(" 亿")
     }
 
+    /// 1,234,567：一个一个跳得出来。
+    public static func full(_ n: Int) -> String { n.formatted(.number.grouping(.automatic).locale(Words.locale)) }
+
     public static func day(_ d: Date, now: Date = Date()) -> String {
         if Calendar.current.isDate(d, inSameDayAs: now) { return L("今天") }
         var c = Calendar(identifier: .gregorian)
@@ -216,7 +219,8 @@ public struct TokenPanel: View {
             VStack(alignment: .leading, spacing: 14) {
                 title(L("今天"))
                 HStack(alignment: .firstTextBaseline, spacing: 8) {
-                    Text(TokenText.short(today.total)).font(.system(size: 48, weight: .bold, design: .rounded)).foregroundStyle(P.ink).contentTransition(.numericText())
+                    Text(TokenText.full(today.total)).font(.system(size: 48, weight: .bold, design: .rounded)).monospacedDigit().foregroundStyle(P.ink)
+                        .lineLimit(1).minimumScaleFactor(0.5).contentTransition(.numericText()).animation(.default, value: today.total)
                     Text("token").font(.system(size: 17, weight: .semibold)).foregroundStyle(P.ink2)
                 }
                 HStack(spacing: 0) {

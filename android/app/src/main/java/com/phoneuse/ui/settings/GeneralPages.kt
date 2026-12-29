@@ -184,6 +184,8 @@ internal fun VoicePage(settings: SettingsStore, onBack: () -> Unit, modifier: Mo
     val voice by settings.voiceLanguage.collectNow(SettingsStore.DEFAULT_VOICE_LANGUAGE)
     val dictationWait by settings.dictationWaitSeconds.collectNow(SettingsStore.DEFAULT_DICTATION_WAIT_SECONDS)
     val readAloud by settings.readAloud.collectNow(false)
+    val stay by settings.stayListening.collectNow(30)
+    val sameVoice by settings.sameVoiceOnly.collectNow(true)
     val context = LocalContext.current
     val tone by settings.voiceTone.collectNow("")
     val server by VoiceTones.server.collectAsState()
@@ -205,6 +207,11 @@ internal fun VoicePage(settings: SettingsStore, onBack: () -> Unit, modifier: Mo
             NavRow(PuIcons.Mic, tr("Speak by voice", "음성으로 말하기"), label(VOICE_LABELS, voice), onClick = { choice = Choice.VOICE }, first = true, anchor = "voice.language")
             NavRow(PuIcons.Clock, tr("Dictation wait time", "받아쓰기 대기 시간"), label(DICTATION_WAIT_LABELS, dictationWait), onClick = { choice = Choice.DICTATION_WAIT }, anchor = "voice.wait")
         }
+        Section(cn("喊一次名字之后"))
+        Group {
+            NavRow(PuIcons.Mic, label(STAY_LABELS, stay), "", onClick = { choice = Choice.STAY }, sub = cn("它答完，在这段时间里接着说就行。说“没事了”就结束。"), first = true, anchor = "voice.stay")
+            if (stay > 0) SwitchRow(PuIcons.Person, cn("只听刚才喊它的那个人"), cn("旁边别人说的话它不接。声音只在手机上比对，不存下来。"), sameVoice) { v -> scope.launch { settings.setSameVoiceOnly(v) } }
+        }
         Section(tr("It speaks", "읽어 주기"))
         Group {
             NavRow(PuIcons.Chat, cn("音色"), tones.firstOrNull { it.first == tone }?.second ?: tones.first().second, onClick = { choice = Choice.TONE }, sub = cn("点一个就能听到，听着好就留下"), first = true, anchor = "voice.tone")
@@ -217,6 +224,7 @@ internal fun VoicePage(settings: SettingsStore, onBack: () -> Unit, modifier: Mo
             tr("Dictation wait time", "받아쓰기 대기 시간"), DICTATION_WAIT_LABELS, dictationWait, { choice = null },
             note = tr("How long the mic waits for your first word. In the chat box and the floating panel it also waits this long through a pause.", "마이크가 첫마디를 기다리는 시간이에요. 채팅 입력창과 플로팅 패널에서는 말하다 멈췄을 때도 이만큼 기다려요."),
         ) { seconds -> scope.launch { settings.setDictationWaitSeconds(seconds) } }
+        Choice.STAY -> ChoiceDialog(cn("喊一次名字之后"), STAY_LABELS, stay, { choice = null }) { v -> scope.launch { settings.setStayListening(v) } }
         Choice.TONE -> ToneDialog(tones, tone, { choice = null; ReadAloud.stop() }) { v ->
             scope.launch { settings.setVoiceTone(v) }
             ReadAloud.speak(context, VoiceTones.sample(context), Lang.speechTag, VoiceTone.parse(v))
