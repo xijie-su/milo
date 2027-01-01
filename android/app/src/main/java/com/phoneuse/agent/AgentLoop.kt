@@ -178,6 +178,14 @@ class AgentLoop(
     enablePlans: Boolean = false,
     private val lookupModel: ModelClient? = null,
     private val prefetchLaunch: Boolean = true,
+    /**
+     * How many screenshots stay in the input before the older ones are cut, all at once. 1 = only the newest, the way
+     * providers with their own prompt cache are served. The user's own server can only go on from an input that has
+     * grown at its end: cutting one old picture every step made it read the whole run again, 4 of the 10 s of a step.
+     */
+    private val keepPictures: Int = 1,
+    /** 玩游戏的节奏，和 [executor] 里的是同一个；null = 不管。 */
+    private val pace: Pace? = null,
 ) {
     private val helper = helperModel?.let { Helper(it, executor) }
 
@@ -273,14 +281,33 @@ class AgentLoop(
         // Only results that carry a screen (ToolResult.screen) count, never text that merely looks like one.
         var screenAt = -1
         var shownScreen: CompressedScreen? = null
+        // Screens not yet cut to their digest (see keepPictures), and the last reminder that stayed in the input.
+        val stale = ArrayList<Pair<Int, CompressedScreen>>()
+        var reminded: String? = null
+
+        /** Cuts every old screen and picture at once, and what was thought about them. */
+        fun tidy() {
+            for ((at, seen) in stale) input[at] = elideScreen(input[at], seen)
+            stale.clear()
+            for (i in input.indices) if (input[i] is InputItem.UserImage) input[i] = InputItem.UserText(OMITTED_SCREENSHOT)
+            if (keepPictures > 1) model.forgetThinking(input.filterIsInstance<InputItem.FunctionCall>().dropLast(THOUGHTS_KEPT).map { it.callId })
+        }
         val transfers = TransferHarness()
         fun addOutput(item: InputItem, screen: CompressedScreen?) {
             if (screen != null) {
-                shownScreen?.let { if (screenAt >= 0) input[screenAt] = elideScreen(input[screenAt], it) }
+                shownScreen?.let { if (screenAt >= 0) stale += screenAt to it }
+                if (keepPictures <= 1) {
+                    for ((at, seen) in stale) input[at] = elideScreen(input[at], seen)
+                    stale.clear()
+                } else if (stale.sumOf { it.second.shownText.length } > STALE_CHARS) tidy()
                 screenAt = input.size
                 shownScreen = screen
             }
             input += if (screen != null) transfers.observed(item, screen) else item
+        }
+        fun addPicture(bytes: ByteArray) {
+            if (input.count { it is InputItem.UserImage } >= keepPictures) tidy()
+            input += InputItem.UserImage(Base64.getEncoder().encodeToString(bytes), "image/jpeg", executor.imageDetail)
         }
         // Where the run has been: a revisited screen says so, and the same step going round in a loop is named,
         // then refused (see ScreenJournal).
@@ -307,7 +334,8 @@ class AgentLoop(
             current = observed.screen ?: throw Fail(tr("Error: couldn't read the screen", "오류: 화면을 읽지 못했어요"))
             journal.revisit(0, "start", observed.screen)
             addOutput(InputItem.UserText(observed.output), observed.screen)
-            observed.screenshot?.let { addImage(input, it) }
+            observed.screenshot?.let(::addPicture)
+            pace?.saw(observed.screen, unmoved = false)?.let { input += InputItem.DeveloperText(it) }
             addTips(input, observed.screen, tipped)
         }
 
@@ -322,6 +350,7 @@ class AgentLoop(
          */
         fun compact(keepSteps: Int): Boolean {
             val keepFrom = stepStarts.getOrNull(stepStarts.size - keepSteps) ?: return false
+            if (keepPictures > 1) tidy()
             val names = input.filterIsInstance<InputItem.FunctionCall>().associate { it.callId to it.name }
             val lastPlan = input.indexOfLast { it is InputItem.FunctionOutput && names[it.callId] == PlanModule.NAME }
             val out = ArrayList<InputItem>(input.size)
@@ -377,6 +406,7 @@ class AgentLoop(
         while (true) {
             val steered = addSteering(input)
             if (steered) {
+                pace?.instructed()
                 transfers.instructionChanged()
                 planner = null
                 plans?.discardCorrection()
@@ -393,7 +423,11 @@ class AgentLoop(
             var turn: ModelTurn
             val acceptedInputChars: Int
             while (true) {
-                val request = observations.requestInput(input)
+                val request = if (keepPictures <= 1) observations.requestInput(input) else {
+                    // Said once and left there: a reminder that is gone from the next input makes that one a different input.
+                    observations.reminder?.takeIf { it != reminded }?.let { reminded = it; input += InputItem.DeveloperText(it) }
+                    input
+                }
                 val next = try {
                     streamTurn(request, planner, step == 1 && lookup != null && !steered, watch.takeIf { restarts < Speculation.MAX_RESTARTS },
                         if (plans == null || step != 1 || current != null || deviceUsed || attached) null else { directive ->
@@ -451,6 +485,7 @@ class AgentLoop(
                 }
             }
             if (turn.calls.singleOrNull()?.name != ModelPlans.UI) plans?.discardCorrection()
+            turn = turn.copy(calls = TouchCalls.oneMove(turn.calls.map(TouchCalls::unwrapped), current) { it.name in SINGLE })
             val runs = runnable(turn.calls)
             // A call after finish won't run, including when steering supersedes that finish.
             val finishAt = runs.indexOfFirst { it.name == "finish" }
@@ -567,6 +602,7 @@ class AgentLoop(
                 val actionId = if (call.name !in QUIET_TOOLS) progress.start(description, call) else null
 
                 val screenBefore = current
+                val lookBefore = current?.look
                 val before = current?.packageName
                 toolNames += call.name
                 if (call.name == "delegate" && helper != null) {
@@ -618,7 +654,9 @@ class AgentLoop(
                 input += call
                 val from = screenBefore.takeIf { call.name in LOOP_GUARDED }
                 addOutput(InputItem.FunctionOutput(call.callId, annotate(output, step, journalAction, result.screen, from)), result.screen)
-                result.screenshot?.let { addImage(input, it) }
+                result.screenshot?.let(::addPicture)
+                pace?.saw(result.screen, unmoved = call.name in TIP_ACTIONS && lookBefore != null && result.screen?.look?.same(lookBefore) == true)
+                    ?.let { input += InputItem.DeveloperText(it) }
                 result.screen?.let { current = it }
                 result.card?.let { emit(AgentEvent.Card(it)) }
                 result.remembered?.let { emit(AgentEvent.Remembered(it)) }
@@ -911,13 +949,6 @@ class AgentLoop(
         }
     }
 
-    private fun addImage(input: MutableList<InputItem>, bytes: ByteArray) {
-        for (i in input.indices) {
-            if (input[i] is InputItem.UserImage) input[i] = InputItem.UserText(OMITTED_SCREENSHOT)
-        }
-        input += InputItem.UserImage(Base64.getEncoder().encodeToString(bytes), "image/jpeg", executor.imageDetail)
-    }
-
     /**
      * How an action is kept in an app tip. Typed text never is: type_text becomes "입력" plus the field's hint or
      * name, and a field that looks like a code or secret (OTP, PIN, 인증번호, ...) is left out. A link keeps only
@@ -1051,7 +1082,7 @@ class AgentLoop(
         /** Starts the note sent when the screen changed while the model was deciding (see [Speculation]). */
         const val SCREEN_CHANGED = "# Screen changed while you were deciding (act on this one)\n"
 
-        val QUIET_TOOLS = setOf("finish", "show_card", "remember", "forget", "delegate", PlanModule.NAME, StepNoteModule.NAME)
+        val QUIET_TOOLS = setOf("finish", "show_card", "remember", "forget", "delegate", PlanModule.NAME, StepNoteModule.NAME, GamePlanModule.NAME)
 
         /** Actions that make up an app tip: the ones that change the screen. */
         val TIP_ACTIONS = setOf("tap", "long_press", "type_text", "scroll", "swipe", "pinch", "rotate", "two_finger_swipe", "press_key", "open_app", "open_uri", "batch")
@@ -1074,6 +1105,9 @@ class AgentLoop(
         /** Never tipped: this app and the system UI. */
         val NO_TIP_PACKAGES = setOf("com.phoneuse", "com.android.systemui")
         const val STEERING_PREFIX = "User instruction: "
+        /** Text of old screens that may wait for the next cut (see [keepPictures]), and the calls whose thinking a cut leaves whole. */
+        const val STALE_CHARS = 20_000
+        const val THOUGHTS_KEPT = 2
         const val OMITTED_SCREENSHOT = "[earlier screenshot omitted]"
         const val PHOTO_MARK = HistoryBuilder.PHOTO_MARK
         val TARGET_KEYS = listOf("package", "name", "uri", "key", "text", "path", "to_dir", "from")

@@ -986,6 +986,7 @@ Pick another in 「设置 > 快捷键 > 打开指令框」	Pick another in Setti
 模型正忙，或额度用完了	The model is busy or out of quota
 模型太久没回话	The model took too long
 连不上模型	Could not reach the model
+模型暂时用不了，它那边出错了	The model isn't available right now
 一分钟后再试	Try again in a minute
 和大脑断开了，正在重连	Lost the brain. Reconnecting
 米洛和大脑断开了	Milo lost its connection to the brain

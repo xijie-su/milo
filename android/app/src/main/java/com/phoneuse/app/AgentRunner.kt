@@ -16,6 +16,7 @@ import com.phoneuse.agent.LongTask
 import com.phoneuse.agent.PlanModule
 import com.phoneuse.i18n.cn
 import com.phoneuse.agent.AgentPrompt
+import com.phoneuse.agent.Pace
 import com.phoneuse.agent.RoutineAccess
 import com.phoneuse.routine.RoutineRun
 import com.phoneuse.routine.RoutineSystem
@@ -489,6 +490,7 @@ class AgentRunner(
                 null
             }
             st.model = backend.selection.main
+            val pace = Pace()
             val options = ModelOptions(
                 // Routines run on the chosen model too: a scheduled run has nobody to rescue it from a weaker one.
                 backend.selection.main,
@@ -512,7 +514,7 @@ class AgentRunner(
                 personalization, policy.inject, policy.offerRemember, webSearch,
                 AgentPrompt.instructions(vision.format, images),
             )
-            val model = backend.client(options.copy(useSocket = true), http)
+            val model = backend.client(options.copy(useSocket = true, thinkingNow = if (backend.mode == AuthMode.COMPATIBLE) pace::limit else null), http)
             // The fast helper (delegate): the provider's light model at low effort, unless the run already uses it
             // (a provider without a light model has no helper).
             val light = backend.lightModel
@@ -594,6 +596,7 @@ class AgentRunner(
                     leaveOut = if (source != Source.VOICE) emptySet() else if (several) NOT_FOR_VOICE - PlanModule.NAME else NOT_FOR_VOICE,
                     expert = expert,
                     handsOff = handsOff,
+                    pace = pace,
                 ).also {
                     // A suggestion's prompt came from screen text, so the run is third-party from its first step;
                     // so is a run with MCP tools, whose descriptions the server wrote (and may change any time).
@@ -602,6 +605,8 @@ class AgentRunner(
                 },
                 updates.queue,
                 instructions = instructions,
+                keepPictures = if (backend.mode == AuthMode.COMPATIBLE) OWN_MODEL_PICTURES else 1,
+                pace = pace,
                 onTimings = { Log.i(TAG, "timing ${it.format()}") },
                 helperModel = helperModel,
                 appTips = if (policy.appTips) {
@@ -1111,6 +1116,9 @@ class AgentRunner(
 
         /** Seen once: 45,000 tokens in circles, a minute of silence. The longest useful thinking measured was under 4,000. */
         const val RUNAWAY_THINKING = 6_000
+
+        /** Screenshots the user's own server keeps before the old ones are cut (see AgentLoop.keepPictures). */
+        const val OWN_MODEL_PICTURES = 6
 
         /** The long tail of tools a spoken request never needs: reading them took half a second of every step. */
         val NOT_FOR_VOICE = setOf(

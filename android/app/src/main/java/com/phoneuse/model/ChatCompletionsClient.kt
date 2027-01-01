@@ -58,6 +58,10 @@ class ChatCompletionsClient(
     private val callReasoning = ConcurrentHashMap<String, String>()
     private val turns = AtomicInteger()
 
+    override fun forgetThinking(callIds: Collection<String>) {
+        for (id in callIds) callReasoning.computeIfPresent(id) { _, r -> if (r.length <= THINKING_TAIL) r else "…" + r.takeLast(THINKING_TAIL) }
+    }
+
     override suspend fun next(
         instructions: String,
         input: List<InputItem>,
@@ -97,7 +101,7 @@ class ChatCompletionsClient(
             if (usage) put("stream_options", buildJsonObject { put("include_usage", true) })
             effort?.let {
                 put("reasoning_effort", it)
-                options.thinkingLimit?.let { limit -> put("thinking_budget_tokens", limit) }
+                (options.thinkingNow?.invoke() ?: options.thinkingLimit)?.let { limit -> put("thinking_budget_tokens", limit) }
             }
         }.toString()
 
@@ -378,6 +382,9 @@ class ChatCompletionsClient(
     companion object {
         private val JSON_MEDIA_TYPE = "application/json".toMediaType()
         private const val ERROR_BODY_LIMIT = 500
+
+        /** What stays of old thinking: its end, where the decision is. Not nothing: some servers refuse a turn that lost its thinking. */
+        private const val THINKING_TAIL = 200
 
         /** baseUrl|model pairs that rejected reasoning_effort; it is not sent to them again this session. */
         private val noEffort: MutableSet<String> = ConcurrentHashMap.newKeySet()

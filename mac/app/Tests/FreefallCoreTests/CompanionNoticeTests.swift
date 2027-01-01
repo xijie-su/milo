@@ -27,6 +27,9 @@ import Testing
     @Test func aLongModelErrorGetsAPlainLineAndTheCardKeepsTheReason() {
         let quota = "Task failed: ProviderError: HTTP 429 from api.example.com: rate limit reached for requests"
         #expect(CompanionNotice.error(code: "task", message: quota).short == "The model is busy or out of quota")
+        let down = "Model call failed (ollama:m): Try again in a minute or pick another model. (the model call failed after one retry: HTTP 502 from 127.0.0.1)"
+        #expect(CompanionNotice.error(code: "error", message: down).short == "The model isn't available right now")
+        #expect(CompanionNotice.error(code: "error", message: down).full == down)  // it already says what to do
         let key = "Task failed: ProviderError: HTTP 401 from api.example.com: invalid api key provided [redacted]"
         let n = CompanionNotice.error(code: "task", message: key)
         #expect(n.short.contains("key") && n.full == key + ". Re-enter the key in Settings > Models.")

@@ -180,6 +180,34 @@ class ChatCompletionsClientTest {
         assertEquals("Look for the button.", assistant["reasoning_content"]!!.jsonPrimitive.content)
     }
 
+    // The server goes on from the last input only while it is the same but for its end, so old thinking is cut in one go, not each step.
+    @Test fun oldThinkingKeepsOnlyItsEndOnceForgotten() = runBlocking {
+        val long = "x".repeat(900) + "so tap Play."
+        server.enqueue(sse("""{"choices":[{"delta":{"reasoning_content":"$long"}}]}""", """{"choices":[{"delta":{"tool_calls":[{"index":0,"id":"k1","function":{"name":"tap","arguments":"{}"}}]},"finish_reason":"tool_calls"}]}"""))
+        val c = client("own-model")
+        val call = c.next("i", listOf(InputItem.UserText("go")), listOf(tool)) {}.calls.single()
+        server.takeRequest()
+        c.forgetThinking(listOf("k1", "never-seen"))
+        server.enqueue(sse("""{"choices":[{"delta":{"content":"ok"},"finish_reason":"stop"}]}"""))
+        c.next("i", listOf(InputItem.UserText("go"), call, InputItem.FunctionOutput("k1", "OK")), listOf(tool)) {}
+        val kept = bodyOf(server.takeRequest())["messages"]!!.jsonArray[2].jsonObject["reasoning_content"]!!.jsonPrimitive.content
+        assertEquals(201, kept.length)
+        assertTrue(kept.endsWith("so tap Play."))
+    }
+
+    @Test fun theThinkingLimitOfTheMomentWinsAndTheEffortStays() = runBlocking {
+        var now: Int? = 250
+        val c = ChatCompletionsClient(endpoint(), "k", ModelOptions("m", fast = false, effort = "max", thinkingLimit = 6000, thinkingNow = { now }), http)
+        suspend fun sent() = c.next("i", listOf(InputItem.UserText("go")), emptyList()) {}.let { bodyOf(server.takeRequest()) }
+        repeat(2) { server.enqueue(sse("""{"choices":[{"delta":{"content":"ok"},"finish_reason":"stop"}]}""")) }
+        val quick = sent()
+        now = null
+        val deep = sent()
+        assertEquals("250", quick["thinking_budget_tokens"]!!.jsonPrimitive.content)
+        assertEquals("6000", deep["thinking_budget_tokens"]!!.jsonPrimitive.content)
+        assertEquals(quick["reasoning_effort"], deep["reasoning_effort"])
+    }
+
     @Test fun aProviderWithoutReasoningContentGetsNone() = runBlocking {
         server.enqueue(sse("""{"choices":[{"delta":{"tool_calls":[{"index":0,"id":"p1","function":{"name":"tap","arguments":"{}"}}]},"finish_reason":"tool_calls"}]}"""))
         val c = client()

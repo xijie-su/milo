@@ -36,7 +36,8 @@ internal class StepObservations(private var enabled: Boolean, private val fromHe
     }
 
     private fun issue(stepId: Int, source: String, screen: CompressedScreen, treeOnly: Boolean, targetLabel: String?): String? {
-        pending = if (!enabled || screen.captureBlocked || (treeOnly && screen.elements.values.none { it.visibleToUser })) {
+        // In a game nobody reads a line on every move, and writing one took a tenth of the time of a turn.
+        pending = if (!enabled || screen.captureBlocked || screen.drawn || (treeOnly && screen.elements.values.none { it.visibleToUser })) {
             null
         } else {
             Pending(stepId, source, screen, UUID.randomUUID().toString(), treeOnly, targetLabel)

@@ -196,6 +196,7 @@ internal object LiveDeviceController : DeviceController {
     override suspend fun confirmationSnapshot(): ScreenSnapshot = ready().confirmationSnapshot()
     override suspend fun preview(areas: List<com.phoneuse.screen.Bounds>): ScreenSnapshot = device().preview(areas)
     override suspend fun screenshot(limits: ImageLimits): Screenshot? = ready().screenshot(limits)
+    override suspend fun pictureLook(limits: ImageLimits) = ready().pictureLook(limits)
     override suspend fun canCaptureScreen(): Boolean = ready().canCaptureScreen()
     override suspend fun clickMenu(node: UiNode): Boolean = readyToAct().clickMenu(node)
     override suspend fun tap(x: Int, y: Int): Boolean = readyToAct().tap(x, y)

@@ -1180,7 +1180,11 @@ final class AppState: ObservableObject {
             self?.demoSaid = text
             self?.showAnswer(text)
         }
-        s.events.label = { [weak self] l in self?.label = BuddyState(label: l.label) }
+        s.events.label = { [weak self] l in
+            guard let self else { return }
+            self.label = BuddyState(label: l.label)
+            if self.answerIsProblem, l.label == "Thinking" { self.answer = nil; self.answerIsProblem = false }  // 又开工了，上次的错收掉
+        }
         // The companion shows the brain's resting Listening only while the
         // mic is open; the stall stop (`checkMicrophoneAudio`) closes it too.
         s.microphoneOpen = { [weak self] in self.map { $0.listening || $0.live } ?? false }

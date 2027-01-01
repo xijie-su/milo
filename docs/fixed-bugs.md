@@ -5,6 +5,42 @@
 Every bug that gets fixed is written down here: what you saw, why it happened, what was changed. Newest first.
 If you see one of these, check first that you have the latest version. If it is still there, tell us in **Settings › About › Write to the developer** or open an issue.
 
+## 1.2.0 (2027-01-01)
+
+### Mac
+
+- **“Something went wrong” popped up next to the avatar without a reason, and sometimes stayed there.**
+  Why: right after an error Milo goes back to idle, which cleared the reason before it was drawn, so only the bare word was left. There was a single chance to take that word away; when it was missed, the word stayed.
+  Now: the bubble gives the reason, stays at least 5 seconds and then goes away by itself. It goes at once when you click the avatar or when Milo starts on something new, and Milo keeps checking that no old text is left while it is idle.
+- **When the model server was broken, all it said was “That did not work”.**
+  Why: replies such as “not running” or a graphics card error were not recognised.
+  Now: it says that the model isn't available right now.
+- **The “What happened” card in the window was still there while the next task ran.**
+  Why: only its Close button took it away.
+  Now: it goes when new work starts.
+
+### Android
+
+- **In card and board games every step took about ten seconds, and turns ran out.**
+  Why, four things. Each step replaced the previous screenshot in the record; your own model can only go on from a beginning that has not changed, so it read everything again, and longer each time.
+  Every touch waited a fixed second or more. Picking several cards waited after each one. And every step was thought through from the start.
+  Now: old screenshots are cut a few at a time; the picture itself is watched, and the wait ends when it stands still; the touches of one move run back to back; the game is thought through once at the start and then played at a glance, until two touches in a row change nothing.
+- **In a game a touch that worked was reported as “no visible change” or “loop”, and pressing Play a third time was refused.**
+  Why: games list no controls, and only the list was compared. It is always empty.
+  Now: screens without a list are compared by their picture. A ticking clock is not a change, a raised card is.
+- **While others were playing, it looked and asked again and again.**
+  Why: it could not tell when its turn came.
+  Now: at the start it names the button that shows only on its turn, and looks again when that button is back. If it named the wrong one, it stops waiting for it.
+- **One move took several steps, and sometimes the cards were picked but not played.**
+  Why: the model sent several touches at once and only the first ran (right in ordinary apps, where one tap changes the screen).
+  Now: on a screen that is only a picture, the touches of one answer are one move and run back to back. A touch wrapped once too often is understood too.
+- **The opening was thought about for so long that the first turn ran out.**
+  Why: thinking had no limit at the start, and took over fifteen seconds.
+  Now: about eight seconds at most, at the start and when stuck.
+- **In a game it tried to tap by element number and lost a step.**
+  Why: games have no numbers, and the error did not say so.
+  Now: it says that only positions work.
+
 ## 1.1.0 (2026-12-29)
 
 ### Mac

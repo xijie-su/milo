@@ -38,8 +38,8 @@ import SwiftUI
         @Published var tailOnLeft = true
     }
 
-    /// 旁边那段字是谁的：米洛说的、听到你说的，还是正在做什么。
-    enum Kind { case said, heard, status }
+    /// 旁边那段字是谁的：米洛说的、听到你说的、哪里没成，还是正在做什么。
+    enum Kind { case said, heard, problem, status }
 
     let look = Look()
     let state: AppState
@@ -50,6 +50,10 @@ import SwiftUI
     private var watch: Set<AnyCancellable> = []
     private var tick: Timer?
     private var textUntil = Date.distantPast
+    /// 闲下来后，状态字到这时就收。
+    private var fadeAt: Date?
+    /// 字收掉的时刻；收完一会儿整个小窗口也变透明，画面没跟上也不会留一块。
+    private var emptyAt = Date.distantPast
     private var talking = false
     private var busyAt = Date()
 
@@ -80,6 +84,13 @@ import SwiftUI
         m.$bubble.removeDuplicates().receive(on: DispatchQueue.main).sink { [weak self] b in
             guard let self, let b else { return }  // 旁边的字自己计时，中文念得比原来的 3 秒久
             self.say(b.text, yours: b.style == .transcript)
+        }.store(in: &watch)
+        m.$problem.removeDuplicates().receive(on: DispatchQueue.main).sink { [weak self] b in
+            if let b { self?.failed(b.text) }
+        }.store(in: &watch)
+        look.$text.removeDuplicates().sink { [weak self] t in
+            guard let self else { return }
+            if t.isEmpty { self.emptyAt = Date() } else { self.bubble.alphaValue = 1 }
         }.store(in: &watch)
         state.$live.removeDuplicates().receive(on: DispatchQueue.main).sink { [weak self] on in self?.look.live = on }.store(in: &watch)
         state.$learning.removeDuplicates().receive(on: DispatchQueue.main).sink { [weak self] now in
@@ -217,6 +228,7 @@ import SwiftUI
         let through = state.mode == .drive && (s == .working || s == .thinking)
         if body.ignoresMouseEvents != through { body.ignoresMouseEvents = through }
         OwnWindows.set(body.windowNumber, ignoresMouseEvents: through)
+        if look.kind == .problem, s == .thinking || s == .working || s == .waiting { textUntil = .distantPast }  // 又忙起来了，上次的错不用再看
         showStatus()
     }
 
@@ -230,17 +242,27 @@ import SwiftUI
             look.text = state.learning == "watching" ? L("正在看你做，做完点我一下") : L("正在记下来…")
             return
         }
-        let quiet = look.state == .idle || (look.live && look.state == .listening)
-        guard quiet, was == .status, !look.text.isEmpty else {
-            look.text = quiet ? "" : BuddyState.shown(label.isEmpty ? look.state.word : label)
-            return
-        }
-        // 两步之间有一瞬间算闲着：等一小会儿还闲着才收，不然字一没一有地闪。
-        let shown = look.text
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in
-            guard let l = self?.look, l.kind == .status, l.text == shown, l.state == .idle || (l.live && l.state == .listening) else { return }
-            l.text = ""
-        }
+        // 两步之间有一瞬间算闲着：等一小会儿还闲着才收（step），不然字一没一有地闪。
+        if resting, was == .status, !look.text.isEmpty { return }
+        look.text = resting ? "" : BuddyState.shown(label.isEmpty ? look.state.word : label)
+    }
+
+    private var resting: Bool { look.state == .idle || (look.live && look.state == .listening) }
+
+    /// 没做成：说清是什么，留够看的时间，到点自己收；点一下头像也收。
+    func failed(_ why: String) {
+        let t = BuddyState.shown(why.trimmingCharacters(in: .whitespacesAndNewlines))
+        guard !t.isEmpty else { return }
+        look.kind = .problem
+        look.text = t
+        textUntil = Date().addingTimeInterval(max(5, Self.seconds(t, yours: false)))
+    }
+
+    /// 点了头像：旁边的字看过了，收起来。正在念的不收。
+    func hush() {
+        guard !look.speaking, state.learning == "off" else { return }
+        textUntil = .distantPast
+        if resting || look.state == .error || look.state == .done { look.text = "" } else { showStatus() }
     }
 
     func say(_ text: String, yours: Bool) {
@@ -272,6 +294,13 @@ import SwiftUI
             textUntil = .distantPast
             showStatus()
         }
+        // 每一拍都看一眼：闲着还留着状态字就收，漏掉哪次通知都不会一直挂着。
+        if resting, look.kind == .status, !look.text.isEmpty, state.learning == "off" {
+            if let f = fadeAt { if now >= f { look.text = "" } } else { fadeAt = now.addingTimeInterval(0.4) }
+        } else {
+            fadeAt = nil
+        }
+        if look.text.isEmpty, bubble.alphaValue != 0, now.timeIntervalSince(emptyAt) > 0.5 { bubble.alphaValue = 0 }
         let to = Self.gaze(at: NSEvent.mouseLocation, from: body.frame)
         if hypot(to.x - look.gaze.x, to.y - look.gaze.y) > 0.06 { look.gaze = to }
         if !Self.mayTuck(look) { busyAt = now }
@@ -334,7 +363,10 @@ final class PetHostingView: NSHostingView<PetView> {
         pet?.look.pressed = false
         guard from != nil else { return }
         from = nil
-        if holding { pet?.holdEnded() } else if dragging { pet?.dropped() } else { pet?.onClick() }
+        if holding { pet?.holdEnded() } else if dragging { pet?.dropped() } else {
+            pet?.hush()
+            pet?.onClick()
+        }
     }
 
     override func rightMouseDown(with event: NSEvent) {
@@ -404,7 +436,7 @@ struct PetView: View {
     }
 }
 
-/// 米洛旁边的字：它说的是正文，听到你说的带一个话筒，正在做什么带三个跳动的点。
+/// 米洛旁边的字：它说的是正文，听到你说的带一个话筒，没做成带一个红色叹号，正在做什么带三个跳动的点。
 struct PetBubble: View {
     @ObservedObject var look: DesktopPet.Look
 
@@ -414,6 +446,7 @@ struct PetBubble: View {
                 HStack(alignment: .firstTextBaseline, spacing: 7) {
                     switch look.kind {
                     case .heard: Image(systemName: "mic.fill").font(.system(size: 10, weight: .semibold)).foregroundStyle(Theme.Palette.canopy)
+                    case .problem: Image(systemName: "exclamationmark.triangle.fill").font(.system(size: 10, weight: .semibold)).foregroundStyle(Theme.Palette.cutaway)
                     case .status where look.state == .thinking || look.state == .working: Dots()
                     default: EmptyView()
                     }

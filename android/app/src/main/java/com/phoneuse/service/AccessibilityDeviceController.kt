@@ -29,7 +29,9 @@ import com.phoneuse.agent.ServiceUnavailableException
 import com.phoneuse.overlay.HandoffControls
 import com.phoneuse.overlay.HandoffWindows
 import com.phoneuse.screen.ScreenSnapshot
+import com.phoneuse.screen.PictureLook
 import com.phoneuse.screen.ScreenBusy
+import java.util.concurrent.atomic.AtomicReference
 import com.phoneuse.screen.TreeCompressor
 import com.phoneuse.agent.SettleKind
 import android.os.SystemClock
@@ -235,8 +237,55 @@ class AccessibilityDeviceController(
 
     override suspend fun canCaptureScreen(): Boolean = capture(copyPixels = false) == ShotResult.Allowed
 
+    /** The capture [pictureLook] just took, for the screenshot that follows it: the system gives only about three a second. */
+    private class Looked(val at: Long, val touches: Int, val bitmap: Bitmap, val covered: Rect?)
+    private val looked = AtomicReference<Looked?>()
+
+    override suspend fun pictureLook(limits: ImageLimits): PictureLook? {
+        val s = service()
+        // The dock stays where it is: hiding it for every look would make it blink three times a second.
+        val covered = overlay?.covered()
+        val at = SystemClock.uptimeMillis()
+        val touches = userTouches()
+        val bitmap = (shoot(s, copyPixels = true) as? ShotResult.Ok)?.bitmap ?: return null
+        val look = lookOf(bitmap, covered)
+        looked.getAndSet(Looked(at, touches, bitmap, covered))?.bitmap?.recycle()
+        return look
+    }
+
+    /** The last look as a screenshot: only a moment old, not touched by the user since, and with what the dock covers put back. */
+    private suspend fun lookedJustNow(): ShotResult.Ok? {
+        val last = looked.getAndSet(null) ?: return null
+        if (SystemClock.uptimeMillis() - last.at <= LOOK_REUSE_MS && last.touches == userTouches()) {
+            val covered = last.covered ?: return ShotResult.Ok(last.bitmap)
+            val patch = withContext(Dispatchers.Default) { underDock.picture(service(), covered) }
+            if (patch != null) return ShotResult.Ok(last.bitmap, covered).also { putBack(it.bitmap, patch, covered) }
+        }
+        last.bitmap.recycle()
+        return null
+    }
+
+    private fun putBack(shot: Bitmap, patch: Bitmap, at: Rect) {
+        android.graphics.Canvas(shot).drawBitmap(patch, at.left.toFloat(), at.top.toFloat(), null)
+        patch.recycle()
+    }
+
+    private fun lookOf(bitmap: Bitmap, covered: Rect?): PictureLook {
+        val width = PictureLook.COLUMNS * 6
+        val small = Bitmap.createScaledBitmap(bitmap, width, (width.toLong() * bitmap.height / bitmap.width).toInt().coerceAtLeast(1), true)
+        val argb = IntArray(small.width * small.height)
+        small.getPixels(argb, 0, small.width, 0, 0, small.width, small.height)
+        fun x(v: Int) = (v.toLong() * small.width / bitmap.width).toInt()
+        fun y(v: Int) = (v.toLong() * small.height / bitmap.height).toInt()
+        val look = PictureLook.of(small.width, small.height, argb, covered?.let { Bounds(x(it.left), y(it.top), x(it.right) + 1, y(it.bottom) + 1) })
+        if (small !== bitmap) small.recycle()
+        return look
+    }
+
     override suspend fun screenshot(limits: ImageLimits): Screenshot? {
-        val bitmap = (capture(copyPixels = true) as? ShotResult.Ok)?.bitmap ?: return null
+        val shot = lookedJustNow() ?: capture(copyPixels = true) as? ShotResult.Ok ?: return null
+        val bitmap = shot.bitmap
+        val look = lookOf(bitmap, shot.covered)
         val size = limits.fit(bitmap.width, bitmap.height)
         val scaled = Bitmap.createScaledBitmap(bitmap, size.width, size.height, true)
         val sent = limits.canvas?.let { side ->
@@ -250,37 +299,41 @@ class AccessibilityDeviceController(
         if (sent !== scaled) sent.recycle()
         if (scaled !== bitmap) scaled.recycle()
         bitmap.recycle()
-        return Screenshot(out.toByteArray(), size)
+        return Screenshot(out.toByteArray(), size, look)
     }
 
     private sealed interface ShotResult {
-        class Ok(val bitmap: Bitmap) : ShotResult
+        /** [covered]: where the dock was, when it stayed on the screen. */
+        class Ok(val bitmap: Bitmap, val covered: Rect? = null) : ShotResult
         data object Allowed : ShotResult
         class Error(val code: Int) : ShotResult
     }
 
     @Volatile private var lastCaptureAt = 0L
 
+    /** One picture of the display as it is, dock and all; waits out the system's shortest interval. */
+    private suspend fun shoot(s: PhoneUseAccessibilityService, copyPixels: Boolean): ShotResult {
+        var requested = SystemClock.uptimeMillis()
+        val first = takeScreenshotOnce(s, copyPixels)
+        val result = if (first is ShotResult.Error && first.code == AccessibilityService.ERROR_TAKE_SCREENSHOT_INTERVAL_TIME_SHORT) {
+            // Only wait the remaining interval. A fresh, successful capture is still mandatory.
+            val elapsed = SystemClock.uptimeMillis() - lastCaptureAt
+            delay((345L - elapsed).coerceIn(12L, 345L))
+            requested = SystemClock.uptimeMillis()
+            val retry = takeScreenshotOnce(s, copyPixels)
+            if (retry is ShotResult.Error && retry.code == AccessibilityService.ERROR_TAKE_SCREENSHOT_INTERVAL_TIME_SHORT) {
+                delay(350L)
+                requested = SystemClock.uptimeMillis()
+                takeScreenshotOnce(s, copyPixels)
+            } else retry
+        } else first
+        if (result !is ShotResult.Error) lastCaptureAt = requested
+        return result
+    }
+
     private suspend fun capture(copyPixels: Boolean): ShotResult {
         val s = service()
-        val run: suspend () -> ShotResult = {
-            var requested = SystemClock.uptimeMillis()
-            val first = takeScreenshotOnce(s, copyPixels)
-            val result = if (first is ShotResult.Error && first.code == AccessibilityService.ERROR_TAKE_SCREENSHOT_INTERVAL_TIME_SHORT) {
-                // Only wait the remaining interval. A fresh, successful capture is still mandatory.
-                val elapsed = SystemClock.uptimeMillis() - lastCaptureAt
-                delay((345L - elapsed).coerceIn(12L, 345L))
-                requested = SystemClock.uptimeMillis()
-                val retry = takeScreenshotOnce(s, copyPixels)
-                if (retry is ShotResult.Error && retry.code == AccessibilityService.ERROR_TAKE_SCREENSHOT_INTERVAL_TIME_SHORT) {
-                    delay(350L)
-                    requested = SystemClock.uptimeMillis()
-                    takeScreenshotOnce(s, copyPixels)
-                } else retry
-            } else first
-            if (result !is ShotResult.Error) lastCaptureAt = requested
-            result
-        }
+        val run: suspend () -> ShotResult = { shoot(s, copyPixels) }
         val o = overlay ?: return run()
         // Only whether it may look: what is on top does not matter.
         if (!copyPixels) return run()
@@ -291,10 +344,7 @@ class AccessibilityDeviceController(
             val patch = under.await()
             when {
                 shot !is ShotResult.Ok -> shot.also { patch?.recycle() }
-                patch != null -> shot.also {
-                    android.graphics.Canvas(it.bitmap).drawBitmap(patch, covered.left.toFloat(), covered.top.toFloat(), null)
-                    patch.recycle()
-                }
+                patch != null -> ShotResult.Ok(shot.bitmap, covered).also { putBack(it.bitmap, patch, covered) }
                 else -> {
                     shot.bitmap.recycle()
                     o.hiddenForCapture(run)
@@ -693,6 +743,12 @@ class AccessibilityDeviceController(
 
     override suspend fun settleQuick(baseline: String?, kind: SettleKind): QuickSettle {
         val start = SystemClock.uptimeMillis()
+        if (kind == SettleKind.PICTURE) {
+            // Only what was read before the action is dropped; no event would come to end a wait here.
+            settledSample = null
+            minStart = start
+            return QuickSettle("picture", 0)
+        }
         val (quick, full) = policies(kind, quick = true)
         val scale = SettleSpeed.scale
         val how = settle(quick.scaled(scale), baseline) + awaitAppWindow()
@@ -703,13 +759,13 @@ class AccessibilityDeviceController(
     /** The policy for [kind] (quick or full) and the full one. */
     private fun policies(kind: SettleKind, quick: Boolean): Pair<SettlePolicy, SettlePolicy> {
         val full = when (kind) {
-            SettleKind.ACTION -> SETTLE
+            SettleKind.ACTION, SettleKind.PICTURE -> SETTLE
             SettleKind.APP -> APP_SETTLE
             SettleKind.LINK -> LINK_SETTLE
         }
         if (!quick) return full to full
         return when (kind) {
-            SettleKind.ACTION -> QUICK_SETTLE
+            SettleKind.ACTION, SettleKind.PICTURE -> QUICK_SETTLE
             SettleKind.APP -> QUICK_APP_SETTLE
             SettleKind.LINK -> QUICK_LINK_SETTLE
         } to full
@@ -801,6 +857,9 @@ class AccessibilityDeviceController(
         /** How long a window with nothing in it is waited for (a page not laid out yet). */
         const val BLANK_WAIT_MS = 1000L
         const val PICTURE_MS = 900L
+
+        /** How old the last look at the picture may be to be sent as the screenshot. */
+        const val LOOK_REUSE_MS = 450L
         const val LONG_PRESS_MS = 600L
         const val MIN_GESTURE_MS = 1L
         const val MAX_GESTURE_MS = 10_000L

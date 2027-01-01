@@ -27,6 +27,7 @@ internal object ToolRegistry {
             PeopleModule(d.phone?.callLog, d.phone?.contactAdder, d.gate, d.userGaveContact),
             StepNoteModule(),
             ExpertModule(d.expert),
+            d.pace?.let(::GamePlanModule),
             ConnectorModule(d.connectors, d.confirming, d.claimCounts),
         )
     }

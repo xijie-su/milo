@@ -85,6 +85,8 @@ public struct CompanionNotice: Equatable, Sendable {
             return (L("模型太久没回话"), slowStep)
         } else if lower.contains("connect") || lower.contains("network") || lower.contains("offline") {
             return (L("连不上模型"), networkStep)
+        } else if lower.contains("http 50") || lower.contains("generation failed") || lower.contains("cuda") {
+            return (L("模型暂时用不了，它那边出错了"), quotaStep)
         }
         return nil
     }
@@ -95,7 +97,7 @@ public struct CompanionNotice: Equatable, Sendable {
         let named = ["timeout", "stuck", "max_turns", "unverified", "instant", "insert", "agent_acting", "acting_lock",
                      "audio", "audio_busy", "audio_empty", "capture_start"]
         guard !named.contains(code), let step = modelProblem(full.lowercased())?.step else { return full }
-        let known = [keyStep, quotaStep, slowStep, networkStep, "Re-enter the key", "Wait a minute",
+        let known = [keyStep, quotaStep, slowStep, networkStep, "Re-enter the key", "Wait a minute", "Try again in a minute",
                      L("一分钟后再试"), "Check your connection"]
         if known.contains(where: { full.contains($0) }) { return full }
         return full + (full.hasSuffix(".") || full.hasSuffix("。") ? " " : Words.stop) + step

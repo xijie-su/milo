@@ -89,4 +89,6 @@ class ToolDeps internal constructor(
     val expert: Expert? = null,
     /** The user switched confirmations off (see [HandsOffGate]): no preview card either. */
     val handsOff: Boolean = false,
+    /** 玩游戏的节奏（见 [GamePlanModule]）；null = 不提供这个工具。 */
+    val pace: Pace? = null,
 )

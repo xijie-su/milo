@@ -72,6 +72,7 @@ class ToolSpecsPinTest {
         connectors = connector,
         messaging = MessagingAccess(NotificationTool(stub<NotificationSource>()), SmsTool(stub<SmsSource>())),
         routines = RoutineAccess(null, null),
+        pace = Pace(),
     )
 
     private fun hash(specs: List<ToolSpec>): String {
@@ -114,10 +115,10 @@ class ToolSpecsPinTest {
             "notifications_recent", "dismiss_notifications", "sms_search", "send_sms",
             "update_plan",
             "flashlight", "set_volume", "media_control", "device_status", "recent_calls", "add_contact",
-            "note_outcome",
+            "note_outcome", "game_plan",
             "mcp__notion__search",
         )
         const val BARE_HASH = "1e4bc00aeaa9bf2a9819317d7a5c70f1bc6c17ed0707858a2529a3babb1ccc2b"
-        const val FULL_HASH = "d3531dfcce0ca106b55f66906008adef7c726eeae61af596e4aa1f840fc0ab5a"
+        const val FULL_HASH = "48516e0d4282cbf48c16ac08599c73dc07f6d6184a8140f18ab8aab8cac9cbd1"
     }
 }

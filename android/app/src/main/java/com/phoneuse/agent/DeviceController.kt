@@ -3,6 +3,7 @@ package com.phoneuse.agent
 import com.phoneuse.screen.Bounds
 import com.phoneuse.screen.ImageLimits
 import com.phoneuse.screen.ImageSize
+import com.phoneuse.screen.PictureLook
 import com.phoneuse.screen.ScreenSnapshot
 import com.phoneuse.screen.UiNode
 
@@ -13,10 +14,15 @@ enum class GlobalAction { BACK, HOME, RECENTS, NOTIFICATIONS, QUICK_SETTINGS }
  * (a cold start can sit on a quiet splash screen, so it waits longer); [LINK] a link or intent was opened (waits
  * like [APP], but gives up sooner when nothing happens).
  */
-enum class SettleKind { ACTION, APP, LINK }
+enum class SettleKind {
+    ACTION, APP, LINK,
+
+    /** Acted on a screen that is only a picture: its tree tells nothing, the caller watches the picture itself. */
+    PICTURE,
+}
 
 /** A JPEG and its own size in pixels: what the model's coordinates refer to (see CoordinateSpace). */
-class Screenshot(val jpeg: ByteArray, val size: ImageSize)
+class Screenshot(val jpeg: ByteArray, val size: ImageSize, val look: PictureLook? = null)
 
 data class AppInfo(val packageName: String, val label: String)
 
@@ -38,6 +44,9 @@ interface DeviceController {
     suspend fun preview(areas: List<Bounds>): ScreenSnapshot = snapshot()
     /** The screen scaled to fit [limits]; null on a secure screen. */
     suspend fun screenshot(limits: ImageLimits = ImageLimits()): Screenshot?
+
+    /** 眼下画面的样子，只用来比变没变、停没停；马上再要截图时，拿的就是这一张。null = 比不了。 */
+    suspend fun pictureLook(limits: ImageLimits = ImageLimits()): PictureLook? = null
     /** Whether Android permits a capture now. A probe needs no copy of the image. */
     suspend fun canCaptureScreen(): Boolean = screenshot() != null
 

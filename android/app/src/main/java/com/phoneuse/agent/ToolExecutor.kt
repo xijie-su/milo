@@ -18,6 +18,7 @@ import com.phoneuse.screen.CompressedScreen
 import com.phoneuse.screen.CoordinateRangeException
 import com.phoneuse.screen.CoordinateSpace
 import com.phoneuse.screen.ImageSize
+import com.phoneuse.screen.PictureLook
 import com.phoneuse.screen.ScreenSnapshot
 import com.phoneuse.screen.TreeCompressor
 import com.phoneuse.screen.UiNode
@@ -136,6 +137,8 @@ class ToolExecutor(
     expert: Expert? = null,
     /** 设置里的“完全放手”（见 [HandsOffGate]）：[gate] 已经不问了，这里连“先出预览卡”也免掉。 */
     handsOff: Boolean = false,
+    /** 玩游戏的节奏（见 [Pace]）；null = 不管。 */
+    private val pace: Pace? = null,
 ) {
     /**
      * The gate for every confirmation the setting may skip; send_sms keeps [gate] (it always asks). Decided at each
@@ -219,7 +222,7 @@ class ToolExecutor(
             device, gate, confirming, files, memory, phone, messaging, routines, connectors,
             runTainted = { runThirdParty }, historyTainted = historyTainted, screen = ScreenModule(), context = appContext,
             userFixedSend = ::userFixedSend, userAsked = ::userAsked, userNamed = ::userNamed,
-            userGaveContact = ::userGaveContact, claimCounts = { claimCounts() && !historyTainted }, expert = expert, handsOff = handsOff,
+            userGaveContact = ::userGaveContact, claimCounts = { claimCounts() && !historyTainted }, expert = expert, handsOff = handsOff, pace = pace,
         ),
     )
 
@@ -487,6 +490,8 @@ class ToolExecutor(
                 onFact(ActionFact.ScreenUnavailable)
                 return screenResult("STOPPED: $UNSEEN Nothing was done.", refresh()).copy(fact = ActionFact.ScreenUnavailable)
             }
+            seenLook = current?.look
+            turnNote = null
             val screen = current ?: if (call.name in SCREEN_TOOLS) refresh() else null
             // An app that hides its screen from capture is never operated (see PROTECTED); leaving it is still allowed.
             if (screen != null && call.name in SCREEN_TOOLS &&
@@ -694,9 +699,20 @@ class ToolExecutor(
      */
     private var clickFallback: Pair<Int, Int>? = null
 
+    /** The picture the model saw before the running call; and what to tell it about a turn waited for. */
+    private var seenLook: PictureLook? = null
+    private var turnNote: String? = null
+
+    private val pictures = PictureSettle(
+        { System.nanoTime() / 1_000_000 }, { delay(it) },
+        stop = { steering?.pending() == true || interruptedSinceRead() }, look = { device.pictureLook(vision.limits) },
+    )
+
     /** True when [result] shows exactly the screen [baseline] showed: not even a number moved. */
     private fun unchanged(result: ToolResult, baseline: CompressedScreen?): Boolean {
         val after = result.screen ?: return false
+        // Nothing listed: only the pictures can tell. The one before is the one the model saw.
+        if (after.drawn) return baseline?.drawn == true && after.look?.let { seenLook?.same(it) } == true
         return baseline != null && ScreenJournal.exactPrint(after) == ScreenJournal.exactPrint(baseline)
     }
 
@@ -902,7 +918,11 @@ class ToolExecutor(
                     if (panel != uri) throw StepFail("Settings launch changed")
                 } else if (!device.openUri(uri)) throw StepFail("$tool failed")
             }
-            "wait" -> delay(args.requireInt("ms").coerceIn(0, MAX_WAIT_MS).toLong())
+            "wait" -> {
+                val ms = args.requireInt("ms").coerceIn(0, MAX_WAIT_MS).toLong()
+                val mine = pace?.spot?.takeIf { screenOrNull?.drawn == true }
+                if (mine == null) delay(ms) else pictures.awaitTurn(ms, mine::isMine)
+            }
             else -> throw StepFail("unknown tool $tool")
         }
         return "OK"
@@ -1227,7 +1247,7 @@ class ToolExecutor(
     }
 
     private fun element(index: Int, screen: CompressedScreen): UiNode =
-        screen.elements[index] ?: throw StepFail("no element [$index]")
+        screen.elements[index] ?: throw StepFail("no element [$index]" + if (screen.drawn) ": this app lists none, give x and y of the picture" else "")
 
     private data class Confirmation(val category: RiskCategory, val control: String, val effect: String?) {
         val summary: String get() = effect?.let { "$it\n$control" } ?: control
@@ -1420,6 +1440,10 @@ class ToolExecutor(
                     if (replaying && !sameControl(stepArgs, seen, found)) throw StaleTarget(seen)
                     namedControls[n] = RouteRecorder.Control.of(seen, found)
                     stepArgs = JsonObject(stepArgs + ("index" to JsonPrimitive(found)))
+                } else if (n >= 2 && tool in TOUCHES && acted in TOUCHES && working.drawn && stepArgs.int("index") == null) {
+                    // A picture lists nothing that could have moved: the touches of one move run back to back.
+                    delay(PICTURE_GAP_MS)
+                    working = readNow()
                 } else if (n >= 2) {
                     val next = refresh(afterTool = acted, baseline = working)
                     // A two-finger gesture can change what the app allows to be captured without changing the tree.
@@ -1598,6 +1622,7 @@ class ToolExecutor(
         seenInterruptions = device.interruptions()
         watch = null
         val waitStart = System.nanoTime()
+        val acted = waitStart / 1_000_000
         var remaining = 0L
         // A plan supplies its next expected observation. Never substitute a matching label for
         // stability: require two identical complete trees, then the normal capture and live checks.
@@ -1624,6 +1649,9 @@ class ToolExecutor(
                 return early
             }
         }
+        if (afterTool != null && baseline?.drawn == true && screenshots && protectedApps[baseline.packageName] != true) {
+            pictureScreen(afterTool, acted)?.let { return it }
+        }
         val how = when (afterTool) {
             // Nothing acted (a plain read, or the user had the screen), or "wait" already waited.
             null, "wait" -> {
@@ -1644,6 +1672,29 @@ class ToolExecutor(
         val screen = readTree()
         clock.read(sinceMs(readStart), screen.text.length)
         if (remaining > 0) watch = ScreenWatch(screen.text.hashCode(), remaining, ScreenJournal.fingerprint(screen), revision)
+        return screen
+    }
+
+    /**
+     * After an action on a screen that is only a picture (a game): watches the picture until it holds still and, once the
+     * model has said which button shows only on its turn, until that button is back. Null when the action led to a
+     * screen with a list: that one is waited for the usual way.
+     */
+    private suspend fun pictureScreen(afterTool: String, acted: Long): CompressedScreen? {
+        val start = System.nanoTime()
+        device.settleQuick(null, SettleKind.PICTURE)
+        var how = "picture"
+        if (afterTool != "wait") how += pictures.settle(acted, seenLook, live = pace?.kind == Pace.Kind.LIVE)
+        pace?.spot?.takeIf { afterTool in TOUCHES || afterTool == "wait" }?.let { mine ->
+            val back = pictures.awaitTurn(mine = mine::isMine)
+            turnNote = pace.waited(back)
+            how += if (back) "+turn" else "+noturn"
+        }
+        val readStart = System.nanoTime()
+        val screen = readTree()
+        if (!screen.drawn) return null
+        clock.settled((readStart - start) / 1_000_000, how)
+        clock.read(sinceMs(readStart), screen.text.length)
         return screen
     }
 
@@ -1743,7 +1794,8 @@ class ToolExecutor(
         screenResult(head, refresh(afterTool, baseline))
 
     private suspend fun screenResult(head: String, screen: CompressedScreen, probeOnly: Boolean = false): ToolResult {
-        val prefix = if (head.isEmpty()) "# Screen\n" else "$head\n\n# Screen\n"
+        val said = listOfNotNull(head.ifEmpty { null }, turnNote).joinToString("\n")
+        val prefix = if (said.isEmpty()) "# Screen\n" else "$said\n\n# Screen\n"
         return try {
             // A stable prediction is consumed by the local verifier. Still test capture protection,
             // but avoid taking an image no model will see.
@@ -1753,7 +1805,7 @@ class ToolExecutor(
             val (visible, image) = checkedScreen(screen, capture)
             val result = if (visionOnly) ToolResult(prefix + VisionInput.dimensions(visible), visible, image?.jpeg, null, fact = ActionFact.Read)
             else shown(prefix, visible, image)
-            result.also { it.screen?.userTouches = touches }
+            result.also { it.screen?.userTouches = touches; it.screen?.look = image?.look }
         } catch (e: WithheldScreen) {
             withheldResult(prefix, e.screen)
         }
@@ -1976,6 +2028,10 @@ class ToolExecutor(
         fun labelKey(t: String) = t.lowercase().replace(SPACES, "")
 
         private val SPACES = Regex("\\s+")
+
+        /** Touches that may follow each other at once where the app only draws a picture. */
+        private val TOUCHES = setOf("tap", "long_press", "swipe")
+        private const val PICTURE_GAP_MS = 160L
 
         /** The first line of a step's result when the screen did not change; %s is the usual line ("OK"). */
         private const val NO_CHANGE_HEAD = "%s (no visible change)"

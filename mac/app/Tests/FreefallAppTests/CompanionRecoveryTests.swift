@@ -105,4 +105,20 @@ struct CompanionRecoveryTests {
         s.handle(try Envelope(type: EventType.error, ts: 0, data: JSONValue.from(ErrorEvent(code: "audio_empty", message: "No audio: hold the talk keys"))))
         #expect(state.answer == "The invoice total is 120 EUR." && !state.answerIsProblem)
     }
+
+    @Test func theProblemCardGoesWhenNewWorkStarts() throws {
+        let (state, _, _) = app()
+        let s = session(state)
+        func send(_ label: String) throws { s.handle(try Envelope(type: EventType.labelUpdated, ts: 0, data: JSONValue.from(LabelUpdated(label: label)))) }
+        let message = "Model call failed (ollama:m): Try again in a minute or pick another model. (HTTP 502 from 127.0.0.1)"
+        s.handle(try Envelope(type: EventType.error, ts: 0, data: JSONValue.from(ErrorEvent(code: "error", message: message))))
+        try send("Listening")
+        #expect(state.answer == message && state.answerIsProblem)
+        try send("Thinking")
+        #expect(state.answer == nil && !state.answerIsProblem)
+        state.showAnswer("120 EUR")  // an answer is not a problem: it stays
+        try send("Listening")
+        try send("Thinking")
+        #expect(state.answer == "120 EUR")
+    }
 }

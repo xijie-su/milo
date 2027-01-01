@@ -156,4 +156,52 @@ import Testing
         #expect(!p.body.isVisible && !s.overlay.model.petShown && OwnWindows.pet().isEmpty)
         #expect(!AppState(store: s.defaults).showPet)
     }
+
+    /// 出错和“空闲”几乎同时到：以前只闪一下“出错了”，看不到原因，还可能收不掉。
+    @Test func anErrorSaysWhyAndGoesAwayByItself() async {
+        let (p, s) = await Self.pet()
+        defer { p.show(false) }
+        let m = s.overlay.model
+        m.set(state: .thinking)
+        await Self.pump(0.1)
+        m.showError("It is down")
+        m.setLabel("Idle")
+        await Self.pump(1)
+        #expect(p.look.text == "It is down" && p.look.kind == .problem && p.bubble.alphaValue == 1)
+        await Self.pump(5)
+        #expect(p.look.text.isEmpty && p.bubble.alphaValue == 0)
+    }
+
+    @Test func clickingItOrStartingAgainClearsTheError() async throws {
+        let (p, s) = await Self.pet()
+        defer { p.show(false) }
+        let m = s.overlay.model
+        let v = try #require(p.body.contentView as? PetHostingView)
+        m.showError("The model is down")  // 状态还停在出错上也收得掉
+        await Self.pump(0.2)
+        #expect(p.look.kind == .problem)
+        v.mouseDown(with: Self.event(.leftMouseDown, p))
+        v.mouseUp(with: Self.event(.leftMouseUp, p))
+        await Self.pump(0.2)
+        #expect(p.look.text.isEmpty)
+        m.setLabel("Idle")
+        m.showError("The model is down")
+        m.setLabel("Idle")
+        await Self.pump(0.2)
+        m.setLabel("Thinking")
+        await Self.pump(0.2)
+        #expect(p.look.kind == .status && !p.look.text.isEmpty && p.look.text != "The model is down")
+        m.setLabel("Idle")
+        await Self.pump(0.8)
+        #expect(p.look.text.isEmpty)
+    }
+
+    /// 不管字是怎么留下来的，闲着就会收。
+    @Test func aLeftoverStatusNeverStays() async {
+        let (p, _) = await Self.pet()
+        defer { p.show(false) }
+        (p.look.kind, p.look.text) = (.status, "Something went wrong")
+        await Self.pump(1)
+        #expect(p.look.text.isEmpty)
+    }
 }

@@ -1,6 +1,7 @@
 package com.phoneuse.agent
 
 import com.phoneuse.screen.CompressedScreen
+import com.phoneuse.screen.PictureLook
 
 /**
  * Where the run has been. Only the newest screen is sent in full, so without this a step cannot tell that it has
@@ -18,15 +19,31 @@ class ScreenJournal {
     private class Visit(val screen: Int, val step: Int, val action: String, val exact: Int, val from: Int?)
 
     private val visits = ArrayList<Visit>()
+    private val pictures = ArrayList<PictureLook>()
+
+    /**
+     * 没有控件清单的画面，文字永远是同一行：拿截图的样子区分。以前不区分，打牌每出一手都被说成“画面没变、在兜圈”，
+     * 同一个按钮点第三次还会被拦下。没有截图可比时返回 null：什么都不说。
+     */
+    private fun picture(screen: CompressedScreen): Int? {
+        val look = screen.look ?: return null
+        val known = pictures.indexOfFirst { it.same(look) }
+        if (known >= 0) return known
+        pictures += look
+        return pictures.size - 1
+    }
+
+    /** [print] 加上画面的样子；null = 分不清是不是同一个画面。 */
+    private fun seen(screen: CompressedScreen, print: Int): Int? = if (screen.drawn) picture(screen)?.let { print * 31 + it } else print
 
     /**
      * Records that [action] at [step] led to [screen]. Returns a note when that screen was seen before, naming
      * the earlier steps and actions; null for a new screen.
      */
     fun revisit(step: Int, action: String, screen: CompressedScreen, from: CompressedScreen? = null): String? {
-        val print = fingerprint(screen)
-        val exact = exactPrint(screen)
-        val fromPrint = from?.let(::exactPrint)
+        val print = seen(screen, fingerprint(screen)) ?: return null
+        val exact = seen(screen, exactPrint(screen)) ?: return null
+        val fromPrint = from?.let { seen(it, exactPrint(it)) }
         val before = visits.filter { it.screen == print }
         val same = if (fromPrint == null) emptyList() else visits.filter { it.from == fromPrint && it.action == action && it.exact == exact }
         visits += Visit(print, step, action, exact, fromPrint)
@@ -55,7 +72,7 @@ class ScreenJournal {
      * has twice ended on the same screen. Running it a third time only goes round again.
      */
     fun loopRefusal(action: String, from: CompressedScreen?): String? {
-        val fromPrint = from?.let(::exactPrint) ?: return null
+        val fromPrint = from?.let { seen(it, exactPrint(it)) } ?: return null
         val same = visits.filter { it.from == fromPrint && it.action == action }
         if (same.size < LOOP_ROUNDS || same.map { it.exact }.distinct().size != 1) return null
         return "NOT RUN: loop. $action was already done ${same.size} times on this same screen " +

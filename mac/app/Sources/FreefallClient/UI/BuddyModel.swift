@@ -96,6 +96,8 @@ public final class BuddyModel: ObservableObject {
     /// `pose` when the views were last told to draw it (see `redraws`).
     private var drawn = Pose()
     @Published public var bubble: Bubble?
+    /// 最近一次出错的那句话。状态下一刻就回到空闲，桌面头像靠它把原因留够时间。
+    @Published public private(set) var problem: Bubble?
     @Published public var confirm: Confirm?
     @Published public var micLevel: Double = 0
     @Published public var ink: [Ink] = []
@@ -145,6 +147,7 @@ public final class BuddyModel: ObservableObject {
             Announcer.shared.announce(L("米洛\(labelText.isEmpty ? L("闲着") : BuddyState.shown(labelText))"))
         }
         errorStart = s == .error ? Self.now : nil
+        if s == .error { problem = Bubble(text: labelText, style: .say, start: Self.now) }
         if s == .done { burstStart = Self.now }
         stateReset = (s == .error || s == .done) ? Self.now + 4 : nil
         if s != .waiting, let c = confirm {

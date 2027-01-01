@@ -29,6 +29,12 @@ class CompressedScreen(
     /** The user's touches (DeviceController.userTouches) when the picture of this observation was taken. */
     var userTouches: Int = 0
 
+    /** How the picture sent with this observation looked; null without one. All there is to compare where nothing is listed. */
+    var look: PictureLook? = null
+
+    /** The app lists nothing: a game, or a page that draws itself. */
+    val drawn: Boolean get() = elements.isEmpty() && packageName != null && !captureBlocked
+
     /** What the model reads: [text] with every position in [space]. [text] itself stays in display pixels. */
     val shownText: String by lazy { if (space == null) text else layout?.render(space) ?: text }
 

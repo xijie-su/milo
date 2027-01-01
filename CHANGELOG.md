@@ -1,5 +1,22 @@
 # Changes
 
+## 1.2.0
+
+2027-01-01. What each bug looked like, why it happened and how it was fixed: [docs/fixed-bugs.md](docs/fixed-bugs.md) · [每个毛病的样子、原因和改法](docs/fixed-bugs.zh-CN.md)
+
+New:
+
+- **Android: a plan for games.** On a screen that is only a picture, Milo first settles how the game is played and which button shows on its turn, then plays at a glance, and changes the plan when it does not work.
+
+Fixed:
+
+- **Mac:** the bare “Something went wrong” next to the avatar, which could stay there; now it gives the reason and goes away. A broken model server is named as such.
+- **Android:** ten seconds a step in card games; “no visible change” and “loop” where the touch had worked; asking again and again during the others' turns; tapping by number where there are none.
+
+新功能：玩游戏先定打法，再快看快出，不灵了就换（安卓）。
+
+修好的：头像旁边只写“出错了”、还可能赖着不走，现在写明原因、到点就收（Mac）；打牌一步十来秒；点成了却说没变、兜圈；别人出牌时反复问；按编号点空（安卓）。
+
 ## 1.1.0
 
 2026-12-29. What each bug looked like, why it happened and how it was fixed: [docs/fixed-bugs.md](docs/fixed-bugs.md) · [每个毛病的样子、原因和改法](docs/fixed-bugs.zh-CN.md)

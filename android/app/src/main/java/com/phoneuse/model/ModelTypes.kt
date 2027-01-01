@@ -106,6 +106,8 @@ data class ModelOptions(
     val useSocket: Boolean = false,
     /** Ends thinking that goes round in circles, on servers that take a budget. Not meant to shorten normal thinking. */
     val thinkingLimit: Int? = null,
+    /** 逐步变的上限（打游戏时），null = 用 [thinkingLimit]。 */
+    val thinkingNow: (() -> Int?)? = null,
 )
 
 interface ModelAuth {
